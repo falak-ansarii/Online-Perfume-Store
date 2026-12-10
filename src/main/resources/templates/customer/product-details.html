@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Product Details | Online Perfume Hub</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+      rel="stylesheet">
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#26161A;
+    color:#fff;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.navbar-custom{
+    background:rgba(35,15,18,0.97);
+    border-bottom:1px solid rgba(232,180,168,0.18);
+    padding:14px 0;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(12px);
+}
+
+.logo{
+    font-family:'Cinzel',serif;
+    color:#E8B4A8 !important;
+    font-size:24px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-decoration:none;
+}
+
+.nav-link{
+    color:#F1DDD8 !important;
+    margin-left:18px;
+    font-size:14px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#E8B4A8 !important;
+}
+
+.nav-icon{
+    color:#E8B4A8;
+    font-size:20px;
+    margin-left:18px;
+    text-decoration:none;
+}
+
+.nav-icon:hover{
+    color:#fff;
+}
+
+
+/* ================= PRODUCT SECTION ================= */
+
+.product-section{
+    padding:70px 0;
+}
+
+.product-image-box{
+    min-height:520px;
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(201,130,120,0.16),
+            rgba(36,20,23,0.95)
+        );
+
+    border:1px solid rgba(232,180,168,0.20);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.30);
+}
+
+.product-image-box i{
+    font-size:190px;
+    color:#C98278;
+}
+
+.badge-custom{
+    position:absolute;
+    top:20px;
+    left:20px;
+    background:#C98278;
+    color:#fff;
+    padding:7px 14px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.wishlist-btn{
+    position:absolute;
+    top:18px;
+    right:18px;
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    background:rgba(25,12,15,0.75);
+    color:#E8B4A8;
+    font-size:18px;
+}
+
+.wishlist-btn:hover{
+    background:#C98278;
+    color:#fff;
+}
+
+
+/* ================= PRODUCT INFO ================= */
+
+.product-info{
+    padding:10px 10px 10px 35px;
+}
+
+.product-brand{
+    color:#A98F8A;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:12px;
+    margin-bottom:8px;
+}
+
+.product-title{
+    font-family:'Cinzel',serif;
+    color:#FFF5F2;
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.rating{
+    color:#E8B4A8;
+    font-size:15px;
+    margin-bottom:18px;
+}
+
+.rating span{
+    color:#9F8983;
+    margin-left:6px;
+}
+
+.product-description{
+    color:#CDB7B1;
+    font-size:14px;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.price{
+    color:#E8B4A8;
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+
+/* ================= FEATURES ================= */
+
+.feature-row{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.feature{
+    background:rgba(201,130,120,0.08);
+    border:1px solid rgba(232,180,168,0.18);
+    border-radius:10px;
+    padding:10px 14px;
+    color:#F1DDD8;
+    font-size:12px;
+}
+
+.feature i{
+    color:#E8B4A8;
+    margin-right:6px;
+}
+
+
+/* ================= QUANTITY ================= */
+
+.quantity-box{
+    display:flex;
+    align-items:center;
+    width:max-content;
+    border:1px solid rgba(232,180,168,0.30);
+    border-radius:8px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.quantity-box button{
+    width:40px;
+    height:40px;
+    background:#321B20;
+    color:#E8B4A8;
+    border:none;
+    font-size:18px;
+}
+
+.quantity-box input{
+    width:50px;
+    height:40px;
+    text-align:center;
+    background:#211316;
+    color:#fff;
+    border:none;
+    outline:none;
+}
+
+
+/* ================= BUTTONS ================= */
+
+.btn-cart{
+    background:#C98278;
+    color:#fff;
+    border:none;
+    padding:13px 25px;
+    border-radius:8px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-cart:hover{
+    background:#D9958A;
+    color:#fff;
+    transform:translateY(-2px);
+}
+
+.btn-buy{
+    color:#E8B4A8;
+    background:transparent;
+    border:1px solid #E8B4A8;
+    padding:12px 25px;
+    border-radius:8px;
+    margin-left:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-buy:hover{
+    background:#E8B4A8;
+    color:#281417;
+}
+
+
+/* ================= EXTRA INFO ================= */
+
+.info-box{
+    margin-top:35px;
+    padding:25px;
+    border-radius:15px;
+    background:rgba(50,24,29,0.65);
+    border:1px solid rgba(232,180,168,0.15);
+}
+
+.info-box h5{
+    color:#E8B4A8;
+    font-family:'Cinzel',serif;
+    margin-bottom:18px;
+}
+
+.info-item{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid rgba(232,180,168,0.10);
+    font-size:13px;
+}
+
+.info-item:last-child{
+    border-bottom:none;
+}
+
+.info-item span:first-child{
+    color:#A98F8A;
+}
+
+.info-item span:last-child{
+    color:#F1DDD8;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer{
+    background:#1E1013;
+    border-top:1px solid rgba(232,180,168,0.15);
+    padding:35px 0;
+    margin-top:30px;
+}
+
+.footer-logo{
+    font-family:'Cinzel',serif;
+    color:#E8B4A8;
+    font-size:20px;
+    font-weight:700;
+}
+
+.footer-text{
+    color:#9F8783;
+    font-size:13px;
+    margin-top:8px;
+}
+
+.footer-link{
+    color:#CDB7B1;
+    font-size:13px;
+    text-decoration:none;
+    margin-left:18px;
+}
+
+.footer-link:hover{
+    color:#E8B4A8;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .nav-link{
+        margin-left:0;
+        margin-top:8px;
+    }
+
+    .nav-icon{
+        margin-left:10px;
+    }
+
+    .product-section{
+        padding:40px 0;
+    }
+
+    .product-image-box{
+        min-height:380px;
+    }
+
+    .product-image-box i{
+        font-size:130px;
+    }
+
+    .product-info{
+        padding:30px 5px 10px;
+    }
+
+    .product-title{
+        font-size:32px;
+    }
+
+    .btn-buy{
+        margin-left:0;
+        margin-top:10px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+
+<div class="container">
+
+    <a class="navbar-brand logo" th:href="@{/dashboard}">
+        Online Perfume Hub
+    </a>
+
+
+    <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu">
+
+        <i
+            class="bi bi-list"
+            style="color:#E8B4A8;font-size:25px;">
+        </i>
+
+    </button>
+
+
+    <div class="collapse navbar-collapse" id="navbarMenu">
+
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/dashboard}">
+                    Home
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/perfumes}">
+                    Perfumes
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#">
+                    Gifts
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#">
+                    Offers
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#">
+                    Contact
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-icon" href="#">
+                    <i class="bi bi-search"></i>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-icon" href="#">
+                    <i class="bi bi-bag-heart"></i>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-icon" href="#">
+                    <i class="bi bi-person-circle"></i>
+                </a>
+            </li>
+
+        
+<li class="nav-item"><a class="nav-link" th:href="@{/mood-finder}">Mood Finder</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/allergy-preferences}">Allergy Checker</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/gifting-collection}">Gifts</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/budget-gifts}">Budget Gifts</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/custom-hamper}">Customize Hamper</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/offers}">Offers</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact</a></li>
+</ul>
+
+    </div>
+
+</div>
+
+</nav>
+
+
+
+<!-- ================= PRODUCT ================= -->
+
+<section class="product-section">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+
+    <!-- PRODUCT IMAGE -->
+
+    <div class="col-lg-6">
+
+        <div class="product-image-box">
+
+            <span class="badge-custom">
+                Bestseller
+            </span>
+
+
+            <button class="wishlist-btn">
+
+                <i class="bi bi-heart"></i>
+
+            </button>
+
+
+            <i class="bi bi-droplet-half"></i>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PRODUCT DETAILS -->
+
+    <div class="col-lg-6">
+
+        <div class="product-info">
+
+
+            <div class="product-brand">
+                Signature Collection
+            </div>
+
+
+            <h1 class="product-title">
+                Rose Velvet
+            </h1>
+
+
+            <div class="rating">
+
+                ★★★★★
+
+                <span>
+                    4.8 (124 Reviews)
+                </span>
+
+            </div>
+
+
+            <p class="product-description">
+
+                Rose Velvet is an elegant floral fragrance created
+                for those who love soft, romantic and sophisticated
+                scents. Its delicate character makes it suitable
+                for everyday wear as well as special occasions.
+
+            </p>
+
+
+            <div class="price">
+                ₹2,499
+            </div>
+
+
+
+            <!-- FEATURES -->
+
+            <div class="feature-row">
+
+                <div class="feature">
+
+                    <i class="bi bi-flower1"></i>
+
+                    Floral
+
+                </div>
+
+
+                <div class="feature">
+
+                    <i class="bi bi-droplet"></i>
+
+                    100 ml
+
+                </div>
+
+
+                <div class="feature">
+
+                    <i class="bi bi-gem"></i>
+
+                    Premium
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUANTITY -->
+
+            <div class="quantity-box">
+
+                <button type="button"
+                        onclick="decreaseQty()">
+                    −
+                </button>
+
+
+                <input
+                    type="text"
+                    id="quantity"
+                    value="1"
+                    readonly>
+
+
+                <button type="button"
+                        onclick="increaseQty()">
+                    +
+                </button>
+
+            </div>
+
+
+
+            <!-- BUTTONS -->
+
+            <button class="btn-cart">
+
+                <i class="bi bi-bag-plus"></i>
+
+                Add to Cart
+
+            </button>
+
+
+            <button class="btn-buy">
+
+                Buy Now
+
+            </button>
+
+
+
+            <!-- PRODUCT INFO -->
+
+            <div class="info-box">
+
+                <h5>
+                    Product Information
+                </h5>
+
+
+                <div class="info-item">
+
+                    <span>
+                        Fragrance Type
+                    </span>
+
+                    <span>
+                        Eau de Parfum
+                    </span>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>
+                        Fragrance Family
+                    </span>
+
+                    <span>
+                        Floral
+                    </span>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>
+                        Size
+                    </span>
+
+                    <span>
+                        100 ml
+                    </span>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>
+                        Suitable For
+                    </span>
+
+                    <span>
+                        Women
+                    </span>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>
+                        Availability
+                    </span>
+
+                    <span>
+                        In Stock
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+
+    <div class="col-md-6">
+
+        <div class="footer-logo">
+            Perfume & Gifting Hub
+        </div>
+
+        <div class="footer-text">
+            Luxury fragrances & beautiful gifts,
+            all in one place.
+        </div>
+
+    </div>
+
+
+    <div class="col-md-6 text-md-end mt-3 mt-md-0">
+
+        <a href="#" class="footer-link">
+            About Us
+        </a>
+
+        <a href="#" class="footer-link">
+            Contact
+        </a>
+
+        <a href="#" class="footer-link">
+            Privacy
+        </a>
+
+        <a href="#" class="footer-link">
+            Terms
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+</footer>
+
+
+
+<!-- ================= QUANTITY SCRIPT ================= -->
+
+<script>
+
+function increaseQty(){
+
+    let quantity =
+        document.getElementById("quantity");
+
+    let value =
+        parseInt(quantity.value);
+
+    quantity.value = value + 1;
+}
+
+
+function decreaseQty(){
+
+    let quantity =
+        document.getElementById("quantity");
+
+    let value =
+        parseInt(quantity.value);
+
+    if(value > 1){
+
+        quantity.value = value - 1;
+
+    }
+
+}
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>

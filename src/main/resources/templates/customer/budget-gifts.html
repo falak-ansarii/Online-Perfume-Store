@@ -1,0 +1,3710 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+
+
+<head>
+
+
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+<title>Gift By Budget | Perfume & Gifting Hub</title>
+
+
+
+
+
+<!-- ================= BOOTSTRAP ================= -->
+
+
+
+<link
+
+       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+
+       rel="stylesheet">
+
+
+
+
+
+<!-- ================= BOOTSTRAP ICONS ================= -->
+
+
+
+<link
+
+       rel="stylesheet"
+
+       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+
+
+
+
+<!-- ================= GOOGLE FONTS ================= -->
+
+
+
+<link
+
+       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+
+       rel="stylesheet">
+
+
+
+
+
+<style>
+
+
+
+/* =====================================================
+
+      GENERAL
+
+===================================================== */
+
+
+
+*{
+
+       margin:0;
+
+       padding:0;
+
+       box-sizing:border-box;
+
+}
+
+
+
+
+
+html{
+
+       scroll-behavior:smooth;
+
+}
+
+
+
+
+
+body{
+
+
+
+       font-family:'Poppins',sans-serif;
+
+
+
+       color:#4A2929;
+
+
+
+       min-height:100vh;
+
+
+
+       background:
+
+
+
+           linear-gradient(
+
+               rgba(255,250,246,0.84),
+
+               rgba(255,244,238,0.91)
+
+           ),
+
+
+
+           url('/images/login-page.png')
+
+
+
+           center center / cover fixed no-repeat;
+
+}
+
+
+
+
+
+/* =====================================================
+   NAVBAR - MATCHED TO DASHBOARD
+===================================================== */
+
+.navbar-custom{
+    background: rgba(255,250,246,0.96);
+    border-bottom: 1px solid rgba(184,111,111,0.20);
+    padding: 13px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 4px 18px rgba(90,50,40,0.07);
+}
+
+.navbar-custom .container{
+    max-width: 1380px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.logo{
+    font-family: 'Cinzel',serif;
+    color: #7C4141 !important;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo:hover{ color: #B86F6F !important; }
+
+.navbar-nav{
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: nowrap;
+}
+
+.navbar-nav .nav-item{ white-space: nowrap; }
+
+.navbar-custom .nav-link{
+    color: #654C46 !important;
+    margin: 0 !important;
+    padding: 7px 9px !important;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    transition: 0.3s;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active{ color: #B86F6F !important; }
+
+.navbar-custom .nav-link.active{ font-weight: 600; }
+
+.nav-icon{
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #A66A63 !important;
+    font-size: 20px;
+    margin-left: 3px;
+    text-decoration: none;
+    transition: 0.3s;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.nav-icon:hover{
+    color: #7C4141 !important;
+    background: rgba(184,111,111,0.10);
+    border-radius: 50%;
+    transform: translateY(-2px);
+}
+
+@media(max-width: 991px){
+    .navbar-nav{
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding-top: 10px;
+    }
+    .navbar-custom .nav-link{ padding: 9px 0 !important; }
+    .nav-icon{ margin: 5px 8px 0 0; }
+}
+
+/* =====================================================
+
+      HERO
+
+===================================================== */
+
+
+
+.gift-hero{
+
+
+
+       text-align:center;
+
+
+
+       padding:70px 20px 38px;
+
+
+
+       position:relative;
+
+}
+
+
+
+
+
+.gift-mini{
+
+
+
+       color:#B88945;
+
+
+
+       font-size:12px;
+
+
+
+       letter-spacing:2.5px;
+
+
+
+       text-transform:uppercase;
+
+
+
+       font-weight:600;
+
+
+
+       margin-bottom:10px;
+
+}
+
+
+
+
+
+*.gift-hero* h1{
+
+
+
+       font-family:'Cinzel',serif;
+
+
+
+       color:#5A3535;
+
+
+
+       font-size:44px;
+
+
+
+       font-weight:700;
+
+
+
+       margin-bottom:15px;
+
+}
+
+
+
+
+
+*.gift-hero* h1 span{
+
+
+
+       color:#B86F6F;
+
+}
+
+
+
+
+
+*.gift-hero* p{
+
+
+
+       color:#806B66;
+
+
+
+       max-width:720px;
+
+
+
+       margin:0 auto;
+
+
+
+       font-size:15px;
+
+
+
+       line-height:1.8;
+
+}
+
+
+
+
+
+/* =====================================================
+
+      BUDGET SELECTOR
+
+===================================================== */
+
+
+
+.budget-section{
+
+
+
+       padding:10px 0 35px;
+
+}
+
+
+
+
+
+.budget-section-title{
+
+
+
+       text-align:center;
+
+
+
+       color:#5A3535;
+
+
+
+       font-family:'Cinzel',serif;
+
+
+
+       font-size:24px;
+
+
+
+       margin-bottom:22px;
+
+}
+
+
+
+
+
+.budget-selector{
+
+
+
+       display:flex;
+
+
+
+       justify-content:center;
+
+
+
+       flex-wrap:wrap;
+
+
+
+       gap:15px;
+
+}
+
+
+
+
+
+.budget-tab{
+
+
+
+       min-width:150px;
+
+
+
+       padding:16px 25px;
+
+
+
+       border-radius:14px;
+
+
+
+       border:1px solid rgba(184,111,111,0.28);
+
+
+
+       background:rgba(255,255,255,0.85);
+
+
+
+       color:#7C4141;
+
+
+
+       font-size:16px;
+
+
+
+       font-weight:600;
+
+
+
+       cursor:pointer;
+
+
+
+       transition:0.3s;
+
+
+
+       box-shadow:
+
+           0 7px 20px rgba(90,50,40,0.05);
+
+}
+
+
+
+
+
+.budget-tab:hover{
+
+
+
+       transform:translateY(-3px);
+
+
+
+       border-color:#C98278;
+
+
+
+       box-shadow:
+
+           0 10px 25px rgba(184,111,111,0.12);
+
+}
+
+
+
+
+
+.budget-tab.active{
+
+
+
+       color:#fff;
+
+
+
+       background:
+
+           linear-gradient(
+
+               135deg,
+
+               #B86F6F,
+
+               #D49A91
+
+           );
+
+
+
+       border-color:#B86F6F;
+
+
+
+       box-shadow:
+
+           0 10px 25px rgba(184,111,111,0.22);
+
+}
+
+
+
+
+
+*.budget-tab* small{
+
+
+
+       display:block;
+
+
+
+       font-size:10px;
+
+
+
+       font-weight:400;
+
+
+
+       margin-top:3px;
+
+
+
+       opacity:0.88;
+
+}
+
+
+
+
+
+/* =====================================================
+
+      MAIN HAMPER AREA
+
+===================================================== */
+
+
+
+.hamper-area{
+
+
+
+       max-width:1100px;
+
+
+
+       margin:20px auto 0;
+
+
+
+       padding:0 15px;
+
+}
+
+
+
+
+
+.hamper-wrapper{
+
+
+
+       background:rgba(255,255,255,0.94);
+
+
+
+       border:1px solid rgba(201,164,92,0.23);
+
+
+
+       border-radius:26px;
+
+
+
+       padding:32px;
+
+
+
+       box-shadow:
+
+           0 15px 45px rgba(90,50,40,0.09);
+
+
+
+       overflow:hidden;
+
+}
+
+
+
+
+
+/* =====================================================
+
+      HAMPPER TOP
+
+===================================================== */
+
+
+
+.hamper-top{
+
+
+
+       display:flex;
+
+
+
+       justify-content:space-between;
+
+
+
+       align-items:flex-start;
+
+
+
+       gap:25px;
+
+
+
+       padding-bottom:25px;
+
+
+
+       margin-bottom:25px;
+
+
+
+       border-bottom:1px solid rgba(184,111,111,0.12);
+
+}
+
+
+
+
+
+.hamper-label{
+
+
+
+       display:inline-flex;
+
+
+
+       align-items:center;
+
+
+
+       gap:7px;
+
+
+
+       padding:6px 12px;
+
+
+
+       border-radius:20px;
+
+
+
+       background:rgba(184,111,111,0.10);
+
+
+
+       color:#A66A63;
+
+
+
+       font-size:11px;
+
+
+
+       font-weight:600;
+
+
+
+       margin-bottom:10px;
+
+}
+
+
+
+
+
+*.hamper-top* h2{
+
+
+
+       font-family:'Cinzel',serif;
+
+
+
+       color:#5A3535;
+
+
+
+       font-size:29px;
+
+
+
+       margin:0 0 8px;
+
+}
+
+
+
+
+
+*.hamper-top* p{
+
+
+
+       color:#806B66;
+
+
+
+       font-size:13px;
+
+
+
+       line-height:1.7;
+
+
+
+       margin:0;
+
+
+
+       max-width:650px;
+
+}
+
+
+
+
+
+.hamper-total{
+
+
+
+       min-width:165px;
+
+
+
+       text-align:center;
+
+
+
+       background:
+
+           linear-gradient(
+
+               135deg,
+
+               #F9EDE8,
+
+               #F7E2DC
+
+           );
+
+
+
+       border:1px solid rgba(184,111,111,0.17);
+
+
+
+       border-radius:17px;
+
+
+
+       padding:17px 20px;
+
+}
+
+
+
+
+
+*.hamper-total* small{
+
+
+
+       color:#8B7770;
+
+
+
+       display:block;
+
+
+
+       font-size:11px;
+
+
+
+       margin-bottom:3px;
+
+}
+
+
+
+
+
+*.hamper-total* strong{
+
+
+
+       color:#A66A63;
+
+
+
+       font-size:25px;
+
+
+
+       font-weight:700;
+
+}
+
+
+
+
+
+/* =====================================================
+
+      ITEMS GRID
+
+===================================================== */
+
+
+
+.items-title{
+
+
+
+       color:#5A3535;
+
+
+
+       font-size:17px;
+
+
+
+       font-weight:600;
+
+
+
+       margin-bottom:17px;
+
+}
+
+
+
+
+
+.item-grid{
+
+
+
+       display:grid;
+
+
+
+       grid-template-columns:repeat(4,1fr);
+
+
+
+       gap:15px;
+
+}
+
+
+
+
+
+.item-card{
+
+
+
+       background:#FFF9F5;
+
+
+
+       border:1px solid rgba(184,111,111,0.13);
+
+
+
+       border-radius:16px;
+
+
+
+       padding:19px 15px;
+
+
+
+       transition:0.3s;
+
+
+
+       text-align:center;
+
+}
+
+
+
+
+
+.item-card:hover{
+
+
+
+       transform:translateY(-5px);
+
+
+
+       border-color:rgba(184,111,111,0.35);
+
+
+
+       box-shadow:
+
+           0 10px 25px rgba(90,50,40,0.07);
+
+}
+
+
+
+
+
+.item-icon{
+
+
+
+       width:58px;
+
+
+
+       height:58px;
+
+
+
+       margin:0 auto 12px;
+
+
+
+       border-radius:50%;
+
+
+
+       display:flex;
+
+
+
+       align-items:center;
+
+
+
+       justify-content:center;
+
+
+
+       background:
+
+           linear-gradient(
+
+               135deg,
+
+               rgba(184,111,111,0.13),
+
+               rgba(201,164,92,0.10)
+
+           );
+
+
+
+       color:#A66A63;
+
+
+
+       font-size:25px;
+
+}
+
+
+
+
+
+*.item-card* h5{
+
+
+
+       color:#5A3535;
+
+
+
+       font-size:14px;
+
+
+
+       font-weight:600;
+
+
+
+       margin-bottom:5px;
+
+}
+
+
+
+
+
+*.item-card* p{
+
+
+
+       color:#8B7770;
+
+
+
+       font-size:11px;
+
+
+
+       line-height:1.5;
+
+
+
+       min-height:32px;
+
+
+
+       margin-bottom:9px;
+
+}
+
+
+
+
+
+.item-price{
+
+
+
+       color:#A66A63;
+
+
+
+       font-size:14px;
+
+
+
+       font-weight:700;
+
+}
+
+
+
+
+
+/* =====================================================
+
+      HAMPER BOTTOM
+
+===================================================== */
+
+
+
+.hamper-bottom{
+
+
+
+       display:flex;
+
+
+
+       justify-content:space-between;
+
+
+
+       align-items:center;
+
+
+
+       gap:25px;
+
+
+
+       margin-top:25px;
+
+
+
+       padding-top:22px;
+
+
+
+       border-top:1px solid rgba(184,111,111,0.12);
+
+}
+
+
+
+
+
+.perfect-box{
+
+
+
+       display:flex;
+
+
+
+       flex-wrap:wrap;
+
+
+
+       gap:8px;
+
+
+
+       align-items:center;
+
+}
+
+
+
+
+
+.perfect-title{
+
+
+
+       color:#5A3535;
+
+
+
+       font-size:12px;
+
+
+
+       font-weight:600;
+
+
+
+       margin-right:3px;
+
+}
+
+
+
+
+
+.perfect-tag{
+
+
+
+       background:rgba(184,111,111,0.08);
+
+
+
+       color:#806B66;
+
+
+
+       border:1px solid rgba(184,111,111,0.14);
+
+
+
+       padding:6px 10px;
+
+
+
+       border-radius:20px;
+
+
+
+       font-size:10px;
+
+}
+
+
+
+
+
+.custom-btn{
+
+
+
+       background:
+
+           linear-gradient(
+
+               135deg,
+
+               #B86F6F,
+
+               #D49A91
+
+           );
+
+
+
+       color:#fff;
+
+
+
+       border:none;
+
+
+
+       padding:12px 21px;
+
+
+
+       border-radius:8px;
+
+
+
+       font-size:12px;
+
+
+
+       font-weight:600;
+
+
+
+       text-decoration:none;
+
+
+
+       white-space:nowrap;
+
+
+
+       transition:0.3s;
+
+
+
+       box-shadow:
+
+           0 7px 20px rgba(184,111,111,0.16);
+
+}
+
+
+
+
+
+.custom-btn:hover{
+
+
+
+       background:#9E5959;
+
+
+
+       color:#fff;
+
+
+
+       transform:translateY(-2px);
+
+}
+
+
+
+
+
+/* =====================================================
+
+      VALUE MESSAGE
+
+===================================================== */
+
+
+
+.value-section{
+
+
+
+       margin-top:28px;
+
+
+
+       display:grid;
+
+
+
+       grid-template-columns:repeat(3,1fr);
+
+
+
+       gap:15px;
+
+}
+
+
+
+
+
+.value-card{
+
+
+
+       background:rgba(255,255,255,0.82);
+
+
+
+       border:1px solid rgba(201,164,92,0.18);
+
+
+
+       border-radius:15px;
+
+
+
+       padding:18px;
+
+
+
+       display:flex;
+
+
+
+       align-items:center;
+
+
+
+       gap:14px;
+
+}
+
+
+
+
+
+.value-icon{
+
+
+
+       width:43px;
+
+
+
+       height:43px;
+
+
+
+       border-radius:11px;
+
+
+
+       display:flex;
+
+
+
+       align-items:center;
+
+
+
+       justify-content:center;
+
+
+
+       background:rgba(184,111,111,0.10);
+
+
+
+       color:#A66A63;
+
+
+
+       font-size:18px;
+
+
+
+       flex-shrink:0;
+
+}
+
+
+
+
+
+*.value-card* h6{
+
+
+
+       color:#5A3535;
+
+
+
+       font-size:12px;
+
+
+
+       font-weight:600;
+
+
+
+       margin:0 0 3px;
+
+}
+
+
+
+
+
+*.value-card* p{
+
+
+
+       color:#8B7770;
+
+
+
+       font-size:10px;
+
+
+
+       margin:0;
+
+
+
+       line-height:1.5;
+
+}
+
+
+
+
+
+/* =====================================================
+
+      NOTE
+
+===================================================== */
+
+
+
+.price-note{
+
+
+
+       text-align:center;
+
+
+
+       color:#9A8580;
+
+
+
+       font-size:11px;
+
+
+
+       margin-top:22px;
+
+}
+
+
+
+
+
+/* =====================================================
+
+      FOOTER
+
+===================================================== */
+
+
+
+.footer{
+
+
+
+       background:rgba(250,239,233,0.96);
+
+
+
+       border-top:1px solid rgba(201,164,92,0.22);
+
+
+
+       padding:32px 0;
+
+
+
+       margin-top:60px;
+
+
+
+       text-align:center;
+
+
+
+       color:#8B7770;
+
+
+
+       font-size:13px;
+
+
+
+       box-shadow:
+
+           0 -5px 20px rgba(90,50,40,0.04);
+
+}
+
+
+
+
+
+/* =====================================================
+
+      MOBILE
+
+===================================================== */
+
+
+
+@media(max-width:900px){
+
+
+
+       *.item-grid*{
+
+
+
+           grid-template-columns:repeat(2,1fr);
+
+       }
+
+
+
+
+
+       *.value-section*{
+
+
+
+           grid-template-columns:1fr;
+
+       }
+
+
+
+}
+
+
+
+
+
+@media(max-width:768px){
+
+
+
+       body{
+
+
+
+           background-attachment:scroll;
+
+       }
+
+
+
+
+
+       *.nav-link*{
+
+
+
+           margin-left:0;
+
+
+
+           margin-top:8px;
+
+       }
+
+
+
+
+
+       *.nav-icon*{
+
+
+
+           margin-left:10px;
+
+
+
+           margin-top:8px;
+
+       }
+
+
+
+
+
+       *.gift-hero*{
+
+
+
+           padding:50px 20px 28px;
+
+       }
+
+
+
+
+
+       *.gift-hero* h1{
+
+
+
+           font-size:32px;
+
+       }
+
+
+
+
+
+       *.budget-tab*{
+
+
+
+           min-width:120px;
+
+
+
+           padding:13px 17px;
+
+
+
+           font-size:14px;
+
+       }
+
+
+
+
+
+       *.hamper-wrapper*{
+
+
+
+           padding:22px 17px;
+
+
+
+           border-radius:20px;
+
+       }
+
+
+
+
+
+       *.hamper-top*{
+
+
+
+           flex-direction:column;
+
+       }
+
+
+
+
+
+       *.hamper-top* h2{
+
+
+
+           font-size:24px;
+
+       }
+
+
+
+
+
+       *.hamper-total*{
+
+
+
+           width:100%;
+
+       }
+
+
+
+
+
+       *.hamper-bottom*{
+
+
+
+           flex-direction:column;
+
+
+
+           align-items:flex-start;
+
+       }
+
+
+
+
+
+       *.custom-btn*{
+
+
+
+           width:100%;
+
+
+
+           text-align:center;
+
+       }
+
+
+
+}
+
+
+
+
+
+@media(max-width:500px){
+
+
+
+       *.item-grid*{
+
+
+
+           grid-template-columns:1fr 1fr;
+
+
+
+           gap:10px;
+
+       }
+
+
+
+
+
+       *.item-card*{
+
+
+
+           padding:15px 10px;
+
+       }
+
+
+
+
+
+       *.item-icon*{
+
+
+
+           width:50px;
+
+
+
+           height:50px;
+
+
+
+           font-size:21px;
+
+       }
+
+
+
+
+
+       *.gift-hero* h1{
+
+
+
+           font-size:28px;
+
+       }
+
+
+
+}
+
+
+
+</style>
+
+
+
+</head>
+
+
+
+
+
+<body>
+
+
+
+
+
+<!-- =====================================================
+
+        NAVBAR
+
+===================================================== -->
+
+
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+        <a class="navbar-brand logo" th:href="@{/dashboard}">
+            Perfume &amp; Gifting Hub
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <i class="bi bi-list" style="color:#A66A63;font-size:25px;"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" th:href="@{/dashboard}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/perfumes}">Perfumes</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/mood-finder}">Mood Finder</a></li>
+               <li class="nav-item"><a class="nav-link" th:href="@{/allergy-preferences}">Allergy Checker</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/gifting-collection}">Gifts</a></li>
+                <li class="nav-item"><a class="nav-link active" th:href="@{/budget-gifts}">Budget Gifts</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/offers}">Offers</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/custom-hamper}">Customize Hamper</a></li>
+                <li class="nav-item">
+                    <a class="nav-icon" th:href="@{/wishlist}" title="Wishlist" aria-label="Wishlist">
+                        <i class="bi bi-heart"></i>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-icon" th:href="@{/cart}" title="Cart" aria-label="Cart">
+                        <i class="bi bi-bag-heart-fill"></i>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-icon" th:href="@{/profile}" title="Profile" aria-label="Profile">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+
+
+
+
+<!-- =====================================================
+
+        HERO
+
+===================================================== -->
+
+
+
+<section class="gift-hero">
+
+
+
+<div class="gift-mini">
+
+
+
+       Personalized Gifting Made Easy
+
+
+
+</div>
+
+
+
+
+
+<h1>
+
+
+
+       Find the Perfect Gift
+
+       <span>Within Your Budget</span>
+
+
+
+</h1>
+
+
+
+
+
+<p>
+
+
+
+       Select your budget and discover a beautifully
+
+       planned gifting combination with perfumes,
+
+       flowers, chocolates and thoughtful extras.
+
+
+
+</p>
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- =====================================================
+
+        BUDGET SELECTOR
+
+===================================================== -->
+
+
+
+<section class="budget-section">
+
+
+
+<div class="container">
+
+
+
+
+
+<div class="budget-section-title">
+
+
+
+       Choose Your Budget
+
+
+
+</div>
+
+
+
+
+
+<div class="budget-selector">
+
+
+
+
+
+<button
+
+       class="budget-tab active"
+
+       onclick="showBudget('1000',this)">
+
+
+
+       ₹1000
+
+
+
+       <small>
+
+           Sweet & Simple
+
+       </small>
+
+
+
+</button>
+
+
+
+
+
+<button
+
+       class="budget-tab"
+
+       onclick="showBudget('2000',this)">
+
+
+
+       ₹2000
+
+
+
+       <small>
+
+           Complete Gift
+
+       </small>
+
+
+
+</button>
+
+
+
+
+
+<button
+
+       class="budget-tab"
+
+       onclick="showBudget('3000',this)">
+
+
+
+       ₹3000
+
+
+
+       <small>
+
+           Premium Hamper
+
+       </small>
+
+
+
+</button>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- =====================================================
+
+        HAMPERS
+
+===================================================== -->
+
+
+
+<div class="hamper-area">
+
+
+
+
+
+<!-- ================= ₹1000 ================= -->
+
+
+
+<div
+
+       class="hamper-wrapper budget-content"
+
+       id="budget1000">
+
+
+
+
+
+<div class="hamper-top">
+
+
+
+
+
+<div>
+
+
+
+<span class="hamper-label">
+
+
+
+       <i class="bi bi-stars"></i>
+
+
+
+       Sweet & Simple
+
+
+
+</span>
+
+
+
+
+
+<h2>
+
+
+
+       ₹1000 Gift Combo
+
+
+
+</h2>
+
+
+
+
+
+<p>
+
+
+
+       A charming little gift combination for
+
+       birthdays, small celebrations and simple
+
+       thoughtful surprises.
+
+
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+<div class="hamper-total">
+
+
+
+<small>
+
+       Estimated Total
+
+</small>
+
+
+
+<strong>
+
+       ₹997
+
+</strong>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="items-title">
+
+
+
+       What's Included?
+
+
+
+</div>
+
+
+
+
+
+<div class="item-grid">
+
+
+
+
+
+<!-- PERFUME -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-droplet-half"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Mini Perfume
+
+</h5>
+
+
+
+<p>
+
+       A lovely fragrance for everyday moments
+
+</p>
+
+
+
+<div class="item-price">
+
+       ₹499
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- FLOWERS -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-flower1"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Mini Bouquet
+
+</h5>
+
+
+
+<p>
+
+       A fresh floral touch for the gift
+
+</p>
+
+
+
+<div class="item-price">
+
+       ₹299
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- CHOCOLATE -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-box-heart"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Chocolate Pack
+
+</h5>
+
+
+
+<p>
+
+       A sweet little surprise to complete it
+
+</p>
+
+
+
+<div class="item-price">
+
+       ₹199
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- GIFT WRAP -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-gift"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Gift Packaging
+
+</h5>
+
+
+
+<p>
+
+       Beautifully arranged for gifting
+
+</p>
+
+
+
+<div class="item-price">
+
+       Included
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="hamper-bottom">
+
+
+
+
+
+<div class="perfect-box">
+
+
+
+<span class="perfect-title">
+
+       Perfect For:
+
+</span>
+
+
+
+<span class="perfect-tag">
+
+       Birthday
+
+</span>
+
+
+
+<span class="perfect-tag">
+
+       Small Celebration
+
+</span>
+
+
+
+<span class="perfect-tag">
+
+       Friendship
+
+</span>
+
+
+
+</div>
+
+
+
+
+
+<a
+
+       th:href="@{/custom-hamper}"
+
+       class="custom-btn">
+
+
+
+       <i class="bi bi-gift"></i>
+
+
+
+       Customize This Hamper
+
+
+
+</a>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ================= ₹2000 ================= -->
+
+
+
+<div
+
+       class="hamper-wrapper budget-content d-none"
+
+       id="budget2000">
+
+
+
+
+
+<div class="hamper-top">
+
+
+
+
+
+<div>
+
+
+
+<span class="hamper-label">
+
+
+
+       <i class="bi bi-heart-fill"></i>
+
+
+
+       Complete Gift
+
+
+
+</span>
+
+
+
+
+
+<h2>
+
+
+
+       ₹2000 Celebration Combo
+
+
+
+</h2>
+
+
+
+
+
+<p>
+
+
+
+       A complete and balanced gifting option
+
+       combining fragrance, flowers, chocolates
+
+       and a beautiful gift box.
+
+
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+<div class="hamper-total">
+
+
+
+<small>
+
+       Estimated Total
+
+</small>
+
+
+
+<strong>
+
+       ₹1,946
+
+</strong>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="items-title">
+
+
+
+       What's Included?
+
+
+
+</div>
+
+
+
+
+
+<div class="item-grid">
+
+
+
+
+
+<!-- PERFUME -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-droplet-half"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Perfume
+
+</h5>
+
+
+
+<p>
+
+       Elegant fragrance selected for gifting
+
+</p>
+
+
+
+<div class="item-price">
+
+       ₹899
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- FLOWERS -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-flower2"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Premium Bouquet
+
+</h5>
+
+
+
+<p>
+
+       Beautiful flowers for a special touch
+
+</p>
+
+
+
+<div class="item-price">
+
+       ₹399
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- CHOCOLATE -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-box-heart"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Chocolate Box
+
+</h5>
+
+
+
+<p>
+
+       Assorted chocolates for a sweet surprise
+
+</p>
+
+
+
+<div class="item-price">
+
+       ₹399
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- GIFT BOX -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-gift"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Gift Box + Card
+
+</h5>
+
+
+
+<p>
+
+       Ready-to-gift elegant presentation
+
+</p>
+
+
+
+<div class="item-price">
+
+       ₹249
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="hamper-bottom">
+
+
+
+
+
+<div class="perfect-box">
+
+
+
+<span class="perfect-title">
+
+       Perfect For:
+
+</span>
+
+
+
+<span class="perfect-tag">
+
+       Birthday
+
+</span>
+
+
+
+<span class="perfect-tag">
+
+       Anniversary
+
+</span>
+
+
+
+<span class="perfect-tag">
+
+       Celebration
+
+</span>
+
+
+
+</div>
+
+
+
+
+
+<a
+
+       th:href="@{/custom-hamper}"
+
+       class="custom-btn">
+
+
+
+       <i class="bi bi-gift"></i>
+
+
+
+       Customize This Hamper
+
+
+
+</a>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ================= ₹3000 ================= -->
+
+
+
+<div
+
+       class="hamper-wrapper budget-content d-none"
+
+       id="budget3000">
+
+
+
+
+
+<div class="hamper-top">
+
+
+
+
+
+<div>
+
+
+
+<span class="hamper-label">
+
+
+
+       <i class="bi bi-gem"></i>
+
+
+
+       Premium Hamper
+
+
+
+</span>
+
+
+
+
+
+<h2>
+
+
+
+       ₹3000 Luxury Gift Combo
+
+
+
+</h2>
+
+
+
+
+
+<p>
+
+
+
+       A richer premium hamper for memorable
+
+       occasions, combining a premium fragrance
+
+       with flowers, chocolates and elegant extras.
+
+
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+<div class="hamper-total">
+
+
+
+<small>
+
+       Estimated Total
+
+</small>
+
+
+
+<strong>
+
+       ₹2,896
+
+</strong>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="items-title">
+
+
+
+       What's Included?
+
+
+
+</div>
+
+
+
+
+
+<div class="item-grid">
+
+
+
+
+
+<!-- PREMIUM PERFUME -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-droplet-half"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Premium Perfume
+
+</h5>
+
+
+
+<p>
+
+       A luxurious fragrance for special moments
+
+</p>
+
+
+
+<div class="item-price">
+
+       ₹1,599
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- PREMIUM BOUQUET -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-flower1"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Premium Bouquet
+
+</h5>
+
+
+
+<p>
+
+       Elegant floral arrangement for gifting
+
+</p>
+
+
+
+<div class="item-price">
+
+       ₹499
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- CHOCOLATE -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-box-heart"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Chocolate Box
+
+</h5>
+
+
+
+<p>
+
+       Premium assorted chocolate selection
+
+</p>
+
+
+
+<div class="item-price">
+
+       ₹499
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- EXTRA -->
+
+
+
+<div class="item-card">
+
+
+
+<div class="item-icon">
+
+
+
+       <i class="bi bi-heart"></i>
+
+
+
+</div>
+
+
+
+<h5>
+
+       Small Gift + Card
+
+</h5>
+
+
+
+<p>
+
+       Personal touch with premium presentation
+
+</p>
+
+
+
+<div class="item-price">
+
+       ₹299
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="hamper-bottom">
+
+
+
+
+
+<div class="perfect-box">
+
+
+
+<span class="perfect-title">
+
+       Perfect For:
+
+</span>
+
+
+
+<span class="perfect-tag">
+
+       Anniversary
+
+</span>
+
+
+
+<span class="perfect-tag">
+
+       Wedding
+
+</span>
+
+
+
+<span class="perfect-tag">
+
+       Special Occasion
+
+</span>
+
+
+
+</div>
+
+
+
+
+
+<a
+
+       th:href="@{/custom-hamper}"
+
+       class="custom-btn">
+
+
+
+       <i class="bi bi-gift"></i>
+
+
+
+       Customize This Hamper
+
+
+
+</a>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- =====================================================
+
+        WHY THIS FEATURE
+
+===================================================== -->
+
+
+
+<div class="value-section">
+
+
+
+
+
+<div class="value-card">
+
+
+
+<div class="value-icon">
+
+
+
+       <i class="bi bi-wallet2"></i>
+
+
+
+</div>
+
+
+
+<div>
+
+
+
+<h6>
+
+       Budget Friendly
+
+</h6>
+
+
+
+<p>
+
+       Easy gifting choices within your selected budget.
+
+</p>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="value-card">
+
+
+
+<div class="value-icon">
+
+
+
+       <i class="bi bi-stars"></i>
+
+
+
+</div>
+
+
+
+<div>
+
+
+
+<h6>
+
+       Ready-Made Combinations
+
+</h6>
+
+
+
+<p>
+
+       No need to choose every item separately.
+
+</p>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="value-card">
+
+
+
+<div class="value-icon">
+
+
+
+       <i class="bi bi-sliders"></i>
+
+
+
+</div>
+
+
+
+<div>
+
+
+
+<h6>
+
+       Fully Customizable
+
+</h6>
+
+
+
+<p>
+
+       Change the combination through Custom Hamper.
+
+</p>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="price-note">
+
+
+
+       \*The displayed prices are sample project prices and can be changed later.
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- =====================================================
+
+        FOOTER
+
+===================================================== -->
+
+
+
+<footer class="footer">
+
+
+
+<div class="container">
+
+
+
+       © 2026 Perfume & Gifting Hub
+
+       | Luxury Fragrances & Beautiful Gifts
+
+
+
+</div>
+
+
+
+</footer>
+
+
+
+
+
+
+
+<!-- =====================================================
+
+        JAVASCRIPT
+
+===================================================== -->
+
+
+
+<script>
+
+
+
+function showBudget(budget, button){
+
+
+
+       /* Remove active from all tabs */
+
+
+
+       document
+
+           .querySelectorAll(".budget-tab")
+
+           .forEach(function(tab){
+
+
+
+               tab.classList.remove("active");
+
+
+
+           });
+
+
+
+
+
+       /* Activate clicked tab */
+
+
+
+       button.classList.add("active");
+
+
+
+
+
+       /* Hide all hamper sections */
+
+
+
+       document
+
+           .querySelectorAll(".budget-content")
+
+           .forEach(function(section){
+
+
+
+               section.classList.add("d-none");
+
+
+
+           });
+
+
+
+
+
+       /* Show selected budget */
+
+
+
+       document
+
+           .getElementById("budget" + budget)
+
+           .classList.remove("d-none");
+
+
+
+}
+
+
+
+</script>
+
+
+
+
+
+<script
+
+       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+
+</script>
+
+
+
+
+
+</body>
+
+
+
+</html>

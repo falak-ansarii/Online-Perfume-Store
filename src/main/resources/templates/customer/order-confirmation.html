@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmation | Perfume & Gifting Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --beige: #F5EDE5;
+            --light-beige: #FFF9F3;
+            --maroon: #3B1724;
+            --button-maroon: #6B3042;
+            --dark-maroon: #4A1E2D;
+            --border: #D8C2B5;
+            --text: #4A3438;
+            --muted: #856F70;
+            --soft-pink: #F0DED8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--beige);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--maroon);
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(59, 23, 36, 0.15);
+        }
+
+        .navbar-brand {
+            color: #FFF9F3 !important;
+            font-family: 'Cinzel', serif;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .navbar-brand span {
+            color: #E8C7BA;
+        }
+
+        .navbar .nav-link {
+            color: #F5EDE5 !important;
+            font-size: 13px;
+            margin-left: 15px;
+            transition: 0.3s;
+        }
+
+        .navbar .nav-link:hover {
+            color: #E8B4A8 !important;
+        }
+
+        /* PAGE */
+
+        .page-wrapper {
+            padding: 45px 15px 60px;
+        }
+
+        .confirmation-card {
+            max-width: 850px;
+            margin: auto;
+            background: var(--light-beige);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(59, 23, 36, 0.09);
+        }
+
+        .success-section {
+            padding: 40px 25px 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #F4E4DC, #FFF9F3);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .success-icon {
+            width: 82px;
+            height: 82px;
+            background: var(--maroon);
+            color: #F5EDE5;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 43px;
+            margin: 0 auto 20px;
+            box-shadow: 0 7px 20px rgba(59, 23, 36, 0.18);
+        }
+
+        .success-section h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--maroon);
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .success-section p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 0;
+            line-height: 1.8;
+        }
+
+        .order-id {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: 1px solid var(--border);
+            background: var(--light-beige);
+            border-radius: 8px;
+            color: var(--maroon);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .content-section {
+            padding: 30px;
+        }
+
+        .section-title {
+            color: var(--maroon);
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* ORDER STATUS */
+
+        .status-box {
+            background: #F8EFE8;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 28px;
+        }
+
+        .status-label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .status-value {
+            color: var(--maroon);
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #E8D5C9;
+            color: var(--maroon);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* PRODUCT LIST */
+
+        .product-list {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 17px 20px;
+            border-bottom: 1px solid #E9DAD0;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-name {
+            color: var(--maroon);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .product-detail {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .product-price {
+            color: var(--maroon);
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* TOTALS */
+
+        .price-box {
+            background: #F8EFE8;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 13px;
+            font-size: 13px;
+        }
+
+        .price-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .price-row span:first-child {
+            color: var(--muted);
+        }
+
+        .price-row span:last-child {
+            color: var(--text);
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .discount-amount {
+            color: #287346 !important;
+        }
+
+        .total-row {
+            border-top: 1px solid var(--border);
+            padding-top: 17px;
+            margin-top: 15px;
+        }
+
+        .total-row span {
+            color: var(--maroon) !important;
+            font-size: 17px;
+            font-weight: 700 !important;
+        }
+
+        /* ADDRESS */
+
+        .address-box {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 28px;
+            background: var(--light-beige);
+        }
+
+        .address-box p {
+            margin-bottom: 10px;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .address-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .address-box i {
+            color: var(--button-maroon);
+            margin-right: 8px;
+        }
+
+        /* BUTTONS */
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-maroon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--button-maroon);
+            color: #FFF9F3;
+            border: 1px solid var(--button-maroon);
+            border-radius: 8px;
+            padding: 12px 22px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-maroon:hover {
+            background: var(--dark-maroon);
+            border-color: var(--dark-maroon);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-maroon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--maroon);
+            border: 1px solid var(--maroon);
+            border-radius: 8px;
+            padding: 12px 22px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-outline-maroon:hover {
+            background: var(--maroon);
+            color: #FFF9F3;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 20px 15px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 576px) {
+
+            .page-wrapper {
+                padding: 25px 12px 35px;
+            }
+
+            .success-section {
+                padding: 30px 18px 25px;
+            }
+
+            .success-section h1 {
+                font-size: 23px;
+            }
+
+            .success-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 35px;
+            }
+
+            .content-section {
+                padding: 20px 16px;
+            }
+
+            .product-item {
+                padding: 15px 12px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group a {
+                width: 100%;
+            }
+
+            .navbar-brand {
+                font-size: 16px;
+            }
+        }
+
+        @media print {
+
+            .navbar,
+            .button-group,
+            .footer {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            .confirmation-card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+
+            .page-wrapper {
+                padding: 0;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/dashboard}">
+            PERFUME <span>&</span> GIFTING HUB
+        </a>
+
+        <button class="navbar-toggler bg-light"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/dashboard}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/perfumes}">Perfumes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/orders}">My Orders</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/profile}">My Profile</a>
+                </li>
+
+            
+<li class="nav-item"><a class="nav-link" th:href="@{/mood-finder}">Mood Finder</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/allergy-preferences}">Allergy Checker</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/gifting-collection}">Gifts</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/budget-gifts}">Budget Gifts</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/custom-hamper}">Customize Hamper</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/offers}">Offers</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact</a></li>
+</ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- MAIN PAGE -->
+<div class="page-wrapper">
+
+    <div class="confirmation-card">
+
+        <!-- SUCCESS MESSAGE -->
+        <div class="success-section">
+
+            <div class="success-icon">
+                <i class="bi bi-check-lg"></i>
+            </div>
+
+            <h1>Order Placed Successfully!</h1>
+
+            <p>
+                Thank you for shopping with Perfume & Gifting Hub.<br>
+                Your order details are provided below.
+            </p>
+
+            <div class="order-id">
+                Order ID: #<span th:text="${order.id}">1001</span>
+            </div>
+
+        </div>
+
+        <div class="content-section">
+
+            <!-- ORDER STATUS -->
+            <h2 class="section-title">
+                <i class="bi bi-box-seam me-2"></i>Order Information
+            </h2>
+
+            <div class="status-box">
+
+                <div class="row g-3">
+
+                    <div class="col-6">
+
+                        <p class="status-label">Order Status</p>
+
+                        <p class="status-value">
+
+                            <span class="status-badge"
+                                  th:text="${order.orderStatus}">
+                                PLACED
+                            </span>
+
+                        </p>
+
+                    </div>
+
+                    <!-- UPDATED PAYMENT METHOD -->
+
+                    <div class="col-6">
+
+                        <p class="status-label">Payment Method</p>
+
+                        <p class="status-value"
+                           th:text="${
+                               order.paymentMethod == 'UPI' ? 'UPI' :
+                               order.paymentMethod == 'QR' ? 'QR' :
+                               order.paymentMethod == 'DEBIT_CARD' ? 'Debit Card' :
+                               order.paymentMethod == 'CREDIT_CARD' ? 'Credit Card' :
+                               order.paymentMethod == 'NET_BANKING' ? 'Net Banking' :
+                               order.paymentMethod == 'COD' ? 'Cash on Delivery' :
+                               order.paymentMethod
+                           }">
+                            Cash on Delivery
+                        </p>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <p class="status-label">Payment Status</p>
+
+                        <p class="status-value"
+                           th:text="${order.paymentStatus}">
+                            PENDING
+                        </p>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <p class="status-label">Order Date</p>
+
+                        <p class="status-value"
+                           th:text="${order.orderDate != null ? #temporals.format(order.orderDate, 'dd MMM yyyy, hh:mm a') : 'Not available'}">
+                            18 Oct 2026
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CUSTOMER DETAILS -->
+            <h2 class="section-title">
+                <i class="bi bi-person me-2"></i>Delivery Details
+            </h2>
+
+            <div class="address-box">
+
+                <p>
+                    <i class="bi bi-person-fill"></i>
+                    <strong>Name:</strong>
+                    <span th:text="${order.customerName}">Customer Name</span>
+                </p>
+
+                <p>
+                    <i class="bi bi-envelope-fill"></i>
+                    <strong>Email:</strong>
+                    <span th:text="${order.email}">customer@gmail.com</span>
+                </p>
+
+                <p>
+                    <i class="bi bi-telephone-fill"></i>
+                    <strong>Phone:</strong>
+                    <span th:text="${order.phone}">9999999999</span>
+                </p>
+
+                <p>
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <strong>Delivery Address:</strong>
+                    <span th:text="${order.address}">Delivery Address</span>
+                </p>
+
+            </div>
+
+            <!-- ORDERED PRODUCTS -->
+            <h2 class="section-title">
+                <i class="bi bi-bag-heart me-2"></i>Items Ordered
+            </h2>
+
+            <div class="product-list">
+
+                <div class="product-item"
+                     th:each="item : ${order.items}">
+
+                    <div>
+
+                        <p class="product-name"
+                           th:text="${item.productName}">
+                            Rose Velvet
+                        </p>
+
+                        <p class="product-detail">
+
+                            Category:
+
+                            <span th:text="${item.category != null and !item.category.isEmpty() ? item.category : 'General'}">
+                                Perfume
+                            </span>
+
+                        </p>
+
+                        <p class="product-detail">
+
+                            Quantity:
+
+                            <span th:text="${item.quantity}">1</span>
+
+                        </p>
+
+                        <p class="product-detail">
+
+                            Price:
+
+                            ₹<span th:text="${#numbers.formatDecimal(item.price, 1, 2)}">
+                                2499.00
+                            </span>
+
+                        </p>
+
+                    </div>
+
+                    <div class="product-price">
+
+                        ₹<span th:text="${#numbers.formatDecimal(item.price * item.quantity, 1, 2)}">
+                            2499.00
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRICE SUMMARY -->
+            <h2 class="section-title">
+                <i class="bi bi-receipt me-2"></i>Payment Summary
+            </h2>
+
+            <div class="price-box">
+
+                <div class="price-row">
+
+                    <span>Subtotal</span>
+
+                    <span>
+
+                        ₹<span th:text="${#numbers.formatDecimal(order.subtotal, 1, 2)}">
+                            2499.00
+                        </span>
+
+                    </span>
+
+                </div>
+
+                <div class="price-row"
+                     th:if="${order.discount != null and order.discount > 0}">
+
+                    <span>Discount</span>
+
+                    <span class="discount-amount">
+
+                        − ₹<span th:text="${#numbers.formatDecimal(order.discount, 1, 2)}">
+                            200.00
+                        </span>
+
+                    </span>
+
+                </div>
+
+                <div class="price-row total-row">
+
+                    <span>Total Amount</span>
+
+                    <span>
+
+                        ₹<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">
+                            2299.00
+                        </span>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- NOTE -->
+            <div class="alert mb-4"
+                 style="background:#F4E4DC; color:#4A3438; border:1px solid #D8C2B5; border-radius:10px; font-size:13px;">
+
+                <i class="bi bi-info-circle-fill me-2"
+                   style="color:#6B3042;"></i>
+
+                Your order has been recorded. Payment status is shown above.
+                You can view your order details and receipt using the buttons below.
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="button-group">
+
+                <a th:href="@{/receipt/{id}(id=${order.id})}"
+                   class="btn-maroon">
+
+                    <i class="bi bi-file-earmark-text"></i>
+                    View Receipt
+
+                </a>
+
+                <a th:href="@{/orders}"
+                   class="btn-outline-maroon">
+
+                    <i class="bi bi-box-seam"></i>
+                    My Orders
+
+                </a>
+
+                <a th:href="@{/dashboard}"
+                   class="btn-outline-maroon">
+
+                    <i class="bi bi-house-door"></i>
+                    Continue Shopping
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    © 2026 Perfume & Gifting Hub. All rights reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:inline="javascript">
+
+    // Clear cart after successful order confirmation
+
+    (function clearCartAfterSuccessfulOrder() {
+
+        const userEmail =
+            /*[[${session.loggedInUser != null ? session.loggedInUser.email : 'guest'}]]*/
+            'guest';
+
+        const normalizedEmail =
+            String(userEmail || 'guest').trim().toLowerCase() || 'guest';
+
+        const keysToClear = [
+            'giftCart',
+            'giftCart_' + normalizedEmail,
+            'appliedCoupon',
+            'appliedCoupon_' + normalizedEmail
+        ];
+
+        try {
+
+            keysToClear.forEach(function (key) {
+                localStorage.removeItem(key);
+            });
+
+            sessionStorage.removeItem('pendingOrderCart');
+            sessionStorage.removeItem('pendingOrderCoupon');
+
+            window.dispatchEvent(
+                new CustomEvent('cartUpdated', {
+                    detail: { count: 0 }
+                })
+            );
+
+        } catch (error) {
+
+            console.error(
+                'Unable to clear cart after successful order:',
+                error
+            );
+
+        }
+
+    })();
+
+</script>
+
+</body>
+</html>

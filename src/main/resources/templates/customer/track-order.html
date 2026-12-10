@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Track My Order | Perfume & Gifting Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #542A35;
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(246, 231, 215, 0.91),
+                    rgba(255, 246, 235, 0.95)
+                ),
+                url('/images/login-bg.jpeg')
+                center center / cover fixed no-repeat;
+        }
+
+        /* NAVBAR */
+
+        .navbar-custom {
+            background: rgba(91, 37, 51, 0.97);
+            border-bottom: 1px solid #A87842;
+            padding: 14px 0;
+            box-shadow: 0 4px 18px rgba(70, 30, 38, 0.12);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            color: #F1D9B8 !important;
+            font-size: 21px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #F7EBDD !important;
+            font-size: 13px;
+            margin-left: 18px;
+        }
+
+        .nav-link:hover {
+            color: #E8C18C !important;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            text-align: center;
+            padding: 55px 15px 30px;
+        }
+
+        .page-header h1 {
+            font-family: 'Cinzel', serif;
+            color: #682F3D;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: #806B66;
+            font-size: 13px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .tracking-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 15px 50px;
+        }
+
+        .tracking-card {
+            background: rgba(255, 249, 240, 0.97);
+            border: 1px solid #E2CEB8;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 12px 35px rgba(90, 50, 40, 0.09);
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            color: #682F3D;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .section-title i {
+            color: #A87842;
+            margin-right: 8px;
+        }
+
+        /* ORDER INFORMATION */
+
+        .order-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            background: #F3E5D4;
+            border: 1px solid #E1CBB2;
+            border-radius: 11px;
+            padding: 15px;
+        }
+
+        .info-label {
+            color: #92796E;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            color: #682F3D;
+            font-size: 13px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* CURRENT STATUS */
+
+        .current-status {
+            background: #F0E0CC;
+            border: 1px solid #DCC3A4;
+            padding: 20px;
+            border-radius: 13px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .current-status-label {
+            color: #8B7468;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .current-status-value {
+            font-size: 19px;
+            color: #713746;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #E1D3B9;
+            color: #80551D;
+        }
+
+        /* TRACKING TIMELINE */
+
+        .timeline {
+            position: relative;
+            padding: 5px 0;
+            margin-top: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            display: flex;
+            gap: 20px;
+            min-height: 100px;
+        }
+
+        .timeline-left {
+            width: 45px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .timeline-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: #EADBC9;
+            border: 2px solid #D6BEA5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A48B79;
+            font-size: 17px;
+            z-index: 2;
+            transition: 0.3s;
+        }
+
+        .timeline-line {
+            width: 3px;
+            height: 65px;
+            background: #E1D2C0;
+            margin-top: 3px;
+        }
+
+        .timeline-item.completed .timeline-icon {
+            background: #713746;
+            border-color: #A87842;
+            color: #F5DFBD;
+        }
+
+        .timeline-item.completed .timeline-line {
+            background: #A87842;
+        }
+
+        .timeline-item.current .timeline-icon {
+            background: #A87842;
+            border-color: #713746;
+            color: #FFFFFF;
+            box-shadow: 0 0 0 5px rgba(168, 120, 66, 0.15);
+        }
+
+        .timeline-content {
+            padding-top: 5px;
+        }
+
+        .timeline-content h6 {
+            color: #806B66;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .timeline-content p {
+            color: #A18A7C;
+            font-size: 11px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .timeline-item.completed .timeline-content h6,
+        .timeline-item.current .timeline-content h6 {
+            color: #682F3D;
+        }
+
+        .timeline-item:last-child {
+            min-height: 50px;
+        }
+
+        .timeline-item:last-child .timeline-line {
+            display: none;
+        }
+
+        /* CANCELLED */
+
+        .cancelled-box {
+            background: #F5DEDE;
+            border: 1px solid #E5BDBD;
+            padding: 25px;
+            text-align: center;
+            border-radius: 13px;
+            margin-bottom: 25px;
+        }
+
+        .cancelled-box i {
+            font-size: 38px;
+            color: #A13E45;
+        }
+
+        .cancelled-box h5 {
+            color: #A13E45;
+            font-weight: 700;
+            margin: 12px 0 7px;
+        }
+
+        .cancelled-box p {
+            color: #875A5A;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* PRODUCTS */
+
+        .product-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #EADBC9;
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+        }
+
+        .product-name {
+            color: #682F3D;
+            font-size: 12px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .product-quantity {
+            color: #92796E;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .product-price {
+            color: #8B4654;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* SUMMARY */
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 11px 0;
+            border-bottom: 1px solid #EADBC9;
+            color: #806B66;
+            font-size: 12px;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-total {
+            color: #8B4654;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        /* BUTTONS */
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn-maroon {
+            background: #713746;
+            color: #FFF5E8;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-maroon:hover {
+            background: #8B5260;
+            color: #FFFFFF;
+        }
+
+        .btn-outline {
+            background: #FFF9F0;
+            color: #713746;
+            border: 1px solid #A77B68;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: #EBD9C2;
+            color: #542A35;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #682F3D;
+            border-top: 1px solid #A87842;
+            padding: 30px 15px;
+            text-align: center;
+            color: #F1D9B8;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:600px) {
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .tracking-card {
+                padding: 20px 15px;
+            }
+
+            .order-info {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                gap: 13px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group a {
+                text-align: center;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+
+        <div class="container">
+
+            <a class="navbar-brand logo"
+               th:href="@{/dashboard}">
+
+                Perfume &amp; Gifting Hub
+
+            </a>
+
+            <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
+<a class="nav-link d-inline-block" th:href="@{/dashboard}">Home</a>
+<a class="nav-link d-inline-block" th:href="@{/perfumes}">Perfumes</a>
+<a class="nav-link d-inline-block" th:href="@{/mood-finder}">Mood Finder</a>
+<a class="nav-link d-inline-block" th:href="@{/allergy-preferences}">Allergy Checker</a>
+<a class="nav-link d-inline-block" th:href="@{/gifting-collection}">Gifts</a>
+<a class="nav-link d-inline-block" th:href="@{/budget-gifts}">Budget Gifts</a>
+<a class="nav-link d-inline-block" th:href="@{/custom-hamper}">Customize Hamper</a>
+<a class="nav-link d-inline-block" th:href="@{/offers}">Offers</a>
+<a class="nav-link d-inline-block" th:href="@{/contact}">Contact</a>
+<a class="nav-icon" th:href="@{/cart}" title="Shopping Cart"><i class="bi bi-bag-heart-fill"></i></a>
+<a class="nav-icon" th:href="@{/profile}" title="Profile"><i class="bi bi-person-circle"></i></a>
+</div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HEADER -->
+
+    <section class="page-header">
+
+        <h1>Track Your Order</h1>
+
+        <p>
+            Stay updated with the delivery journey of your order.
+        </p>
+
+    </section>
+
+
+    <main class="tracking-container">
+
+
+        <!-- ORDER INFORMATION -->
+
+        <section class="tracking-card">
+
+            <h5 class="section-title">
+                <i class="bi bi-box-seam"></i>
+                Order Information
+            </h5>
+
+
+            <div class="order-info">
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        Order ID
+                    </div>
+
+                    <div class="info-value"
+                         th:text="'#' + ${order.id}">
+                        #1
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        Order Date
+                    </div>
+
+                    <div class="info-value"
+                         th:if="${order.orderDate != null}"
+                         th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy, hh:mm a')}">
+                        Order Date
+                    </div>
+
+                    <div class="info-value"
+                         th:if="${order.orderDate == null}">
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        Customer Name
+                    </div>
+
+                    <div class="info-value"
+                         th:text="${order.customerName}">
+                        Customer
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-label">
+                        Payment Method
+                    </div>
+
+                    <div class="info-value"
+                         th:text="${order.paymentMethod}">
+                        COD
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRACKING STATUS -->
+
+        <section class="tracking-card">
+
+            <h5 class="section-title">
+                <i class="bi bi-truck"></i>
+                Delivery Tracking
+            </h5>
+
+
+            <!-- CURRENT STATUS -->
+
+            <div class="current-status">
+
+                <div class="current-status-label">
+                    CURRENT ORDER STATUS
+                </div>
+
+                <div class="current-status-value"
+                     th:text="${order.orderStatus != null ? #strings.replace(order.orderStatus, '_', ' ') : 'PLACED'}">
+                    PLACED
+                </div>
+
+                <span class="status-badge">
+                    <i class="bi bi-arrow-repeat me-1"></i>
+                    Live Order Status
+                </span>
+
+            </div>
+
+
+            <!-- CANCELLED MESSAGE -->
+
+            <div class="cancelled-box"
+                 th:if="${isCancelled}">
+
+                <i class="bi bi-x-circle"></i>
+
+                <h5>Order Cancelled</h5>
+
+                <p>
+                    This order has been cancelled.
+                    Please contact our support team if you need assistance.
+                </p>
+
+            </div>
+
+
+            <!-- NORMAL TRACKING TIMELINE -->
+
+            <div class="timeline"
+                 th:unless="${isCancelled}">
+
+                <div class="timeline-item"
+                     th:each="stage, iterStat : ${trackingStatuses}"
+                     th:classappend="${iterStat.index < currentStep ? ' completed' : (iterStat.index == currentStep ? ' current completed' : '')}">
+
+
+                    <div class="timeline-left">
+
+                        <div class="timeline-icon">
+
+                            <i th:if="${stage == 'PLACED'}"
+                               class="bi bi-bag-check">
+                            </i>
+
+                            <i th:if="${stage == 'CONFIRMED'}"
+                               class="bi bi-check-circle">
+                            </i>
+
+                            <i th:if="${stage == 'PROCESSING'}"
+                               class="bi bi-box-seam">
+                            </i>
+
+                            <i th:if="${stage == 'SHIPPED'}"
+                               class="bi bi-truck">
+                            </i>
+
+                            <i th:if="${stage == 'OUT_FOR_DELIVERY'}"
+                               class="bi bi-geo-alt">
+                            </i>
+
+                            <i th:if="${stage == 'DELIVERED'}"
+                               class="bi bi-house-check">
+                            </i>
+
+                        </div>
+
+                        <div class="timeline-line"></div>
+
+                    </div>
+
+
+                    <div class="timeline-content">
+
+                        <h6 th:text="${#strings.replace(stage, '_', ' ')}">
+                            Order Placed
+                        </h6>
+
+
+                        <p th:if="${stage == 'PLACED'}">
+                            Your order has been successfully placed.
+                        </p>
+
+                        <p th:if="${stage == 'CONFIRMED'}">
+                            Your order has been confirmed.
+                        </p>
+
+                        <p th:if="${stage == 'PROCESSING'}">
+                            Your order is being prepared.
+                        </p>
+
+                        <p th:if="${stage == 'SHIPPED'}">
+                            Your order has been shipped.
+                        </p>
+
+                        <p th:if="${stage == 'OUT_FOR_DELIVERY'}">
+                            Your order is out for delivery.
+                        </p>
+
+                        <p th:if="${stage == 'DELIVERED'}">
+                            Your order has been delivered successfully.
+                        </p>
+
+
+                        <small th:if="${iterStat.index == currentStep}"
+                               style="color:#A87842;font-size:10px;font-weight:700;">
+
+                            <i class="bi bi-record-circle"></i>
+                            CURRENT STAGE
+
+                        </small>
+
+                        <small th:if="${iterStat.index < currentStep}"
+                               style="color:#39804B;font-size:10px;font-weight:700;">
+
+                            <i class="bi bi-check-circle-fill"></i>
+                            COMPLETED
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="alert alert-warning mt-3"
+                 th:if="${!isCancelled and currentStep == -1}">
+
+                Your order status is not available in the tracking timeline yet.
+                Please contact support for assistance.
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTS -->
+
+        <section class="tracking-card">
+
+            <h5 class="section-title">
+                <i class="bi bi-bag-heart"></i>
+                Ordered Products
+            </h5>
+
+
+            <div th:if="${order.items != null and !order.items.isEmpty()}">
+
+                <div class="product-row"
+                     th:each="item : ${order.items}">
+
+                    <div>
+
+                        <div class="product-name"
+                             th:text="${item.productName}">
+                            Product Name
+                        </div>
+
+                        <div class="product-quantity">
+
+                            Quantity:
+
+                            <span th:text="${item.quantity}">
+                                1
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="product-price">
+
+                        ₹<span th:text="${#numbers.formatDecimal(item.price * item.quantity, 1, 2)}">
+                            0.00
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div th:if="${order.items == null or order.items.isEmpty()}"
+                 class="text-center py-3">
+
+                <p style="color:#92796E;font-size:12px;">
+                    No product details available.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENT AND TOTAL -->
+
+        <section class="tracking-card">
+
+            <h5 class="section-title">
+                <i class="bi bi-credit-card"></i>
+                Payment Summary
+            </h5>
+
+
+            <div class="summary-row">
+
+                <span>Subtotal</span>
+
+                <strong>
+
+                    ₹<span th:text="${#numbers.formatDecimal(order.subtotal, 1, 2)}">
+                        0.00
+                    </span>
+
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Discount</span>
+
+                <strong style="color:#39804B;">
+
+                    - ₹<span th:text="${#numbers.formatDecimal(order.discount, 1, 2)}">
+                        0.00
+                    </span>
+
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Payment Method</span>
+
+                <strong th:text="${order.paymentMethod}">
+                    COD
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Payment Status</span>
+
+                <strong th:text="${order.paymentStatus}">
+                    PENDING
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Total Amount</span>
+
+                <strong class="summary-total">
+
+                    ₹<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">
+                        0.00
+                    </span>
+
+                </strong>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="button-group">
+
+                <a th:href="@{/orders}"
+                   class="btn-outline">
+
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Back to My Orders
+
+                </a>
+
+
+                <a th:href="@{/order-confirmation/{id}(id=${order.id})}"
+                   class="btn-maroon">
+
+                    <i class="bi bi-receipt me-1"></i>
+                    Order Details
+
+                </a>
+
+
+                <a th:href="@{/receipt/{id}(id=${order.id})}"
+                   class="btn-outline">
+
+                    <i class="bi bi-file-earmark-text me-1"></i>
+                    View Receipt
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        © 2026 Perfume &amp; Gifting Hub
+
+        <br>
+
+        Luxury Fragrances &amp; Beautiful Gifts
+
+    </footer>
+
+
+</body>
+
+</html>

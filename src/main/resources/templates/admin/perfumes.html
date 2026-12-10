@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Perfume Management | Online Perfume & Gifting Hub</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --wine: #35171d;
+            --wine-dark: #241014;
+            --wine-medium: #50232d;
+
+            --cream: #fff7ef;
+            --gold: #c99a58;
+            --gold-light: #e7c99a;
+
+            --text-dark: #38272a;
+            --text-muted: #947c7d;
+
+            --border: #f0e2dc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f2ee;
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+
+            width: 245px;
+
+            padding: 27px 17px;
+
+            background: linear-gradient(
+                180deg,
+                var(--wine),
+                var(--wine-dark)
+            );
+
+            z-index: 1000;
+        }
+
+        .brand {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--gold-light);
+            padding: 0 10px 24px;
+            margin-bottom: 23px;
+            border-bottom: 1px solid rgba(255,255,255,0.14);
+        }
+
+        .brand small {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            color: #c7aeb1;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #e8d6d3;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .side-link i {
+            font-size: 17px;
+        }
+
+        .side-link:hover,
+        .side-link.active {
+            background: rgba(201,154,88,0.17);
+            color: var(--gold-light);
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 245px;
+            padding: 30px;
+        }
+
+        .page-title {
+            color: var(--wine);
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .admin-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: white;
+            color: var(--wine);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 10px 15px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .admin-pill i {
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        /* CARD */
+
+        .content-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(53,23,29,0.045);
+        }
+
+        .card-heading {
+            color: var(--wine);
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            margin: 0 0 8px;
+        }
+
+        .card-caption {
+            color: var(--text-muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .count-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 14px;
+            background: #f8eee7;
+            border: 1px solid #edddd3;
+            border-radius: 10px;
+            color: var(--wine);
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .count-badge i {
+            color: #a57b49;
+            font-size: 17px;
+        }
+
+        /* BUTTONS */
+
+        .btn-wine {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 12px 17px;
+
+            color: var(--cream);
+
+            background: linear-gradient(
+                110deg,
+                var(--wine-medium),
+                var(--wine-dark)
+            );
+
+            border: 1px solid var(--wine);
+            border-radius: 9px;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            text-decoration: none;
+            white-space: nowrap;
+
+            transition: 0.2s;
+        }
+
+        .btn-wine:hover {
+            background: #60303a;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .search-input {
+            min-width: 235px;
+            min-height: 42px;
+            padding: 11px 14px;
+            border: 1px solid #e6d5ce;
+            border-radius: 9px;
+            font-size: 11px;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.2rem rgba(201,154,88,0.13);
+        }
+
+        .btn-clear {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 42px;
+            padding: 10px 13px;
+            border: 1px solid #e2d2cc;
+            border-radius: 9px;
+            background: white;
+            color: #765b60;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        .btn-clear:hover {
+            background: #faf2ee;
+            color: var(--wine);
+        }
+
+        /* TABLE */
+
+        .table-responsive {
+            border: 1px solid #f0e5df;
+            border-radius: 11px;
+        }
+
+        .table {
+            margin: 0;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #f7ede7;
+            color: #633943;
+            border-bottom: 1px solid #eadbd4;
+            padding: 15px 12px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 14px 12px;
+            font-size: 11px;
+            color: #614c50;
+            border-bottom: 1px solid #f2e8e3;
+        }
+
+        .table tbody tr:hover {
+            background: #fffaf7;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .product-image {
+            width: 58px;
+            height: 65px;
+            object-fit: contain;
+            padding: 4px;
+            border-radius: 9px;
+            background: #fbf4ef;
+            border: 1px solid #f0e5df;
+        }
+
+        .image-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 58px;
+            height: 65px;
+
+            border-radius: 9px;
+            background: #fbf4ef;
+            border: 1px solid #f0e5df;
+
+            color: #ad8584;
+            font-size: 22px;
+        }
+
+        .product-name {
+            color: var(--wine);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .product-brand {
+            color: #a18a8b;
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px;
+            border-radius: 20px;
+            border: 1px solid #ead8b9;
+            background: #f5e8d6;
+            color: #795425;
+            font-size: 9px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .price {
+            color: var(--wine);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .stock-badge {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 6px 10px;
+            font-size: 9px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .stock-available {
+            background: #e8f5e9;
+            color: #267541;
+        }
+
+        .stock-low {
+            background: #fff1d8;
+            color: #91621d;
+        }
+
+        .stock-empty {
+            background: #fce8e8;
+            color: #ab3b48;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 500;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .btn-edit {
+            color: #77561f;
+            border: 1px solid #ead6b0;
+            background: #fff9eb;
+        }
+
+        .btn-edit:hover {
+            background: #f3e2bd;
+            color: #543a13;
+        }
+
+        .btn-delete {
+            color: #a23949;
+            border: 1px solid #f0d1d4;
+            background: #fff5f5;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            background: #a23949;
+            color: white;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: #967e80;
+            font-size: 12px;
+        }
+
+        .empty-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 17px;
+            border-radius: 50%;
+            background: #f8eee7;
+            color: #ad8584;
+            font-size: 27px;
+        }
+
+        .empty-title {
+            color: var(--wine);
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .page-footer {
+            text-align: center;
+            color: #a18a8b;
+            font-size: 10px;
+            border-top: 1px solid #eadbd5;
+            padding-top: 22px;
+            margin-top: 30px;
+        }
+
+        /* SWEETALERT */
+
+        .sweet-popup {
+            border-radius: 20px !important;
+            padding: 30px 25px !important;
+            font-family: 'Poppins', sans-serif !important;
+            background: #fffaf5 !important;
+            border: 1px solid #eadbd0 !important;
+            box-shadow: 0 20px 70px rgba(36,16,20,0.18) !important;
+        }
+
+        .sweet-title {
+            color: #35171d !important;
+            font-family: 'Cinzel', serif !important;
+            font-size: 23px !important;
+            font-weight: 600 !important;
+        }
+
+        .sweet-html {
+            color: #8b7074 !important;
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 12px !important;
+            line-height: 1.9 !important;
+        }
+
+        .sweet-confirm {
+            background: linear-gradient(110deg,#50232d,#241014) !important;
+            color: #fff6ed !important;
+            border: none !important;
+            border-radius: 9px !important;
+            padding: 12px 22px !important;
+            font-family: 'Poppins',sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+        }
+
+        .sweet-cancel {
+            background: #f2e7df !important;
+            color: #63434a !important;
+            border: 1px solid #e8d7cd !important;
+            border-radius: 9px !important;
+            padding: 12px 22px !important;
+            font-family: 'Poppins',sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+        }
+
+        @media (max-width: 1000px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                padding: 22px 15px;
+            }
+
+            .content-card {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 68px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                text-align: center;
+                font-size: 12px;
+                padding: 0 0 18px;
+            }
+
+            .brand small,
+            .side-link span {
+                display: none;
+            }
+
+            .side-link {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .side-link i {
+                font-size: 20px;
+            }
+
+            .main {
+                margin-left: 68px;
+                padding: 20px 12px;
+            }
+
+            .page-title {
+                font-size: 23px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .main {
+                padding: 15px 9px;
+            }
+
+            .content-card {
+                padding: 13px;
+            }
+
+            .search-input {
+                min-width: 190px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-action {
+                justify-content: center;
+            }
+
+            .sweet-title {
+                font-size: 20px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            Perfume & Gift Hub
+            <small>ADMIN PANEL</small>
+        </div>
+
+        <a th:href="@{/admin}" class="side-link">
+            <i class="bi bi-grid-1x2"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a th:href="@{/admin/users}" class="side-link">
+            <i class="bi bi-people"></i>
+            <span>User Management</span>
+        </a>
+
+        <a th:href="@{/admin/perfumes}" class="side-link active">
+            <i class="bi bi-droplet"></i>
+            <span>Perfume Management</span>
+        </a>
+
+        <a th:href="@{/logout}" class="side-link">
+            <i class="bi bi-box-arrow-left"></i>
+            <span>Logout</span>
+        </a>
+
+    </aside>
+
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+                <h1 class="page-title">Perfume Management</h1>
+
+                <p class="page-subtitle mb-0">
+                    Manage your perfume catalogue, images, prices and stock.
+                </p>
+            </div>
+
+            <div class="admin-pill">
+                <i class="bi bi-person-circle"></i>
+                <span th:text="${adminName}">Admin</span>
+            </div>
+
+        </div>
+
+
+        <!-- FLASH MESSAGE DATA -->
+
+        <div id="flashMessages" hidden>
+
+            <span
+                id="successMessageData"
+                th:if="${successMessage}"
+                th:text="${successMessage}">
+            </span>
+
+            <span
+                id="errorMessageData"
+                th:if="${errorMessage}"
+                th:text="${errorMessage}">
+            </span>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <section class="content-card">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+                    <h2 class="card-heading">Perfume Catalogue</h2>
+
+                    <p class="card-caption mb-0">
+                        Add new perfumes or manage existing products.
+                    </p>
+                </div>
+
+                <div class="count-badge">
+                    <i class="bi bi-droplet-half"></i>
+
+                    <span>
+                        Total Perfumes:
+                        <strong th:text="${totalPerfumes}">0</strong>
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND ADD -->
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                <form th:action="@{/admin/perfumes}"
+                      method="get"
+                      class="d-flex flex-wrap gap-2">
+
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control search-input"
+                        placeholder="Search name, brand or category..."
+                        th:value="${q}">
+
+                    <button type="submit" class="btn-wine">
+                        <i class="bi bi-search"></i>
+                        Search
+                    </button>
+
+                    <a th:href="@{/admin/perfumes}" class="btn-clear">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Clear
+                    </a>
+
+                </form>
+
+                <a th:href="@{/admin/perfumes/new}" class="btn-wine">
+                    <i class="bi bi-plus-lg"></i>
+                    Add Perfume
+                </a>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>IMAGE</th>
+                            <th>PERFUME</th>
+                            <th>CATEGORY</th>
+                            <th>PRICE</th>
+                            <th>STOCK</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="perfume : ${perfumes}">
+
+                            <!-- IMAGE -->
+
+                            <td>
+
+                                <img
+                                    th:if="${perfume.imagePath != null and !perfume.imagePath.isBlank()}"
+                                    th:src="${perfume.imagePath}"
+                                    class="product-image"
+                                    alt="Perfume image">
+
+                                <div
+                                    th:unless="${perfume.imagePath != null and !perfume.imagePath.isBlank()}"
+                                    class="image-placeholder">
+
+                                    <i class="bi bi-droplet"></i>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- NAME AND BRAND -->
+
+                            <td>
+
+                                <div class="product-name"
+                                     th:text="${perfume.name}">
+                                    Rose Velvet
+                                </div>
+
+                                <div class="product-brand"
+                                     th:text="${perfume.brand}">
+                                    Maison Rose
+                                </div>
+
+                            </td>
+
+
+                            <!-- CATEGORY -->
+
+                            <td>
+
+                                <span class="category-badge"
+                                      th:text="${perfume.category}">
+                                    Premium
+                                </span>
+
+                            </td>
+
+
+                            <!-- PRICE -->
+
+                            <td>
+
+                                <span class="price">
+
+                                    <span th:text="'₹' + ${#numbers.formatDecimal(perfume.price, 1, 2)}">
+                                        ₹2,499.00
+                                    </span>
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- STOCK -->
+
+                            <td>
+
+                                <span
+                                    th:if="${perfume.stock == 0}"
+                                    class="stock-badge stock-empty">
+                                    Out of Stock
+                                </span>
+
+                                <span
+                                    th:if="${perfume.stock > 0 and perfume.stock <= 5}"
+                                    class="stock-badge stock-low"
+                                    th:text="${perfume.stock} + ' Left'">
+                                    5 Left
+                                </span>
+
+                                <span
+                                    th:if="${perfume.stock > 5}"
+                                    class="stock-badge stock-available"
+                                    th:text="${perfume.stock} + ' Available'">
+                                    10 Available
+                                </span>
+
+                            </td>
+
+
+                            <!-- ACTIONS -->
+
+                            <td>
+
+                                <div class="action-buttons">
+
+                                    <a
+                                        th:href="@{/admin/perfumes/{id}/edit(id=${perfume.id})}"
+                                        class="btn-action btn-edit">
+
+                                        <i class="bi bi-pencil-square"></i>
+                                        Edit
+
+                                    </a>
+
+
+                                    <form
+                                        th:action="@{/admin/perfumes/{id}/delete(id=${perfume.id})}"
+                                        method="post"
+                                        class="delete-form"
+                                        th:attr="data-perfume-name=${perfume.name}">
+
+                                        <button
+                                            type="submit"
+                                            class="btn-action btn-delete">
+
+                                            <i class="bi bi-trash3"></i>
+                                            Delete
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <!-- EMPTY STATE -->
+
+                <div
+                    class="empty-state"
+                    th:if="${#lists.isEmpty(perfumes)}">
+
+                    <div class="empty-icon">
+                        <i class="bi bi-droplet-half"></i>
+                    </div>
+
+                    <h3 class="empty-title">
+                        No Perfumes Found
+                    </h3>
+
+                    <p class="mb-3">
+                        Start building your perfume catalogue by adding a perfume.
+                    </p>
+
+                    <a th:href="@{/admin/perfumes/new}" class="btn-wine">
+                        <i class="bi bi-plus-lg"></i>
+                        Add Your First Perfume
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="page-footer">
+            Online Perfume & Gifting Hub &copy; 2026
+            <div class="mt-2">Elegant Experiences. Thoughtful Gifting.</div>
+        </footer>
+
+    </main>
+
+
+    <!-- LIBRARIES -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <!-- SWEETALERT -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const theme = {
+                customClass: {
+                    popup: "sweet-popup",
+                    title: "sweet-title",
+                    htmlContainer: "sweet-html",
+                    confirmButton: "sweet-confirm",
+                    cancelButton: "sweet-cancel"
+                },
+                buttonsStyling: false,
+                reverseButtons: true
+            };
+
+
+            // SUCCESS OR ERROR MESSAGE
+
+            const successElement =
+                document.getElementById("successMessageData");
+
+            const errorElement =
+                document.getElementById("errorMessageData");
+
+
+            if (successElement && successElement.textContent.trim()) {
+
+                Swal.fire({
+                    ...theme,
+                    icon: "success",
+                    title: "Successfully Completed!",
+                    text: successElement.textContent.trim(),
+                    confirmButtonText: "Wonderful!",
+                    timer: 3500,
+                    timerProgressBar: true
+                });
+
+            } else if (errorElement && errorElement.textContent.trim()) {
+
+                Swal.fire({
+                    ...theme,
+                    icon: "error",
+                    title: "Unable to Complete",
+                    text: errorElement.textContent.trim(),
+                    confirmButtonText: "Okay"
+                });
+
+            }
+
+
+            // DELETE CONFIRMATION
+
+            document.querySelectorAll(".delete-form").forEach(function (form) {
+
+                form.addEventListener("submit", function (event) {
+
+                    if (form.dataset.confirmed === "true") {
+                        return;
+                    }
+
+                    event.preventDefault();
+
+                    const productName =
+                        form.dataset.perfumeName || "this perfume";
+
+
+                    Swal.fire({
+
+                        ...theme,
+
+                        icon: "warning",
+
+                        title: "Delete Perfume?",
+
+                        html:
+                            'Are you sure you want to delete ' +
+                            '<strong style="color:#35171d;">' +
+                            escapeHtml(productName) +
+                            '</strong>?' +
+                            '<br><br>' +
+                            '<span style="color:#a34b58;font-size:11px;">' +
+                            '<i class="bi bi-exclamation-triangle-fill"></i> ' +
+                            'This action cannot be undone.' +
+                            '</span>',
+
+                        showCancelButton: true,
+
+                        confirmButtonText:
+                            '<i class="bi bi-trash3 me-1"></i> Yes, Delete',
+
+                        cancelButtonText:
+                            '<i class="bi bi-arrow-left me-1"></i> Cancel',
+
+                        focusCancel: true,
+
+                        allowOutsideClick: false
+
+                    }).then(function (result) {
+
+                        if (result.isConfirmed) {
+
+                            form.dataset.confirmed = "true";
+
+                            Swal.fire({
+
+                                ...theme,
+
+                                title: "Deleting Perfume",
+
+                                text: "Please wait...",
+
+                                showConfirmButton: false,
+
+                                allowOutsideClick: false,
+
+                                didOpen: function () {
+                                    Swal.showLoading();
+                                }
+
+                            });
+
+                            form.submit();
+
+                        }
+
+                    });
+
+                });
+
+            });
+
+
+            function escapeHtml(value) {
+
+                return String(value)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+
+            }
+
+        });
+
+    </script>
+
+    <script th:src="@{/js/admin-common.js(v=20261104)}"></script>
+</body>
+</html>

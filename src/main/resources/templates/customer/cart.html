@@ -1,0 +1,3664 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Your Cart | Perfume &amp; Gifting Hub</title>
+
+    <!-- BOOTSTRAP -->
+
+    <link
+
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+
+        rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+
+    <link
+
+        rel="stylesheet"
+
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- GOOGLE FONTS -->
+
+    <link
+
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+
+        rel="stylesheet">
+
+    <style>
+
+        /* =====================================================
+
+           GENERAL
+
+        ===================================================== */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+        body {
+
+            font-family: 'Poppins', sans-serif;
+
+            color: #4A2929;
+
+            min-height: 100vh;
+
+            background:
+
+                linear-gradient(
+
+                    rgba(255,250,246,0.55),
+
+                    rgba(255,244,238,0.62)
+
+                ),
+
+                url('/images/login-page.png')
+
+                center center / cover fixed no-repeat;
+
+        }
+
+        a {
+
+            text-decoration: none;
+
+        }
+
+        button,
+
+        input {
+
+            font-family: 'Poppins', sans-serif;
+
+        }
+
+        /* =====================================================
+
+           NAVBAR
+
+        ===================================================== */
+
+        .navbar-custom {
+
+            background: rgba(255,250,246,0.94);
+
+            border-bottom:
+
+                1px solid rgba(184,111,111,0.20);
+
+            padding: 14px 0;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            backdrop-filter: blur(14px);
+
+            box-shadow:
+
+                0 4px 18px rgba(90,50,40,0.07);
+
+        }
+
+        .logo {
+
+            font-family: 'Cinzel', serif;
+
+            color: #7C4141 !important;
+
+            font-size: 24px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            text-decoration: none;
+
+            white-space: nowrap;
+
+        }
+
+        .navbar-toggler {
+
+            border:
+
+                1px solid rgba(184,111,111,0.30);
+
+            box-shadow: none !important;
+
+            padding: 7px 10px;
+
+        }
+
+        .navbar-toggler i {
+
+            color: #7C4141;
+
+            font-size: 24px;
+
+        }
+
+        .nav-link {
+
+            color: #654C46 !important;
+
+            margin-left: 18px;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+
+        }
+
+        .nav-link:hover {
+
+            color: #B86F6F !important;
+
+        }
+
+        .nav-icon {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 38px;
+
+            height: 38px;
+
+            color: #A66A63;
+
+            font-size: 19px;
+
+            margin-left: 7px;
+
+            text-decoration: none;
+
+            border-radius: 50%;
+
+            transition: 0.3s;
+
+        }
+
+        .nav-icon:hover {
+
+            color: #7C4141;
+
+            background:
+
+                rgba(184,111,111,0.08);
+
+            transform: translateY(-2px);
+
+        }
+
+        .nav-icon.active {
+
+            color: #7C4141;
+
+            background:
+
+                rgba(184,111,111,0.10);
+
+        }
+
+        /* =====================================================
+
+           PAGE HEADER
+
+        ===================================================== */
+
+        .page-header {
+
+            padding: 65px 0 55px;
+
+            text-align: center;
+
+            background:
+
+                rgba(255,248,243,0.38);
+
+            border-bottom:
+
+                1px solid rgba(201,164,92,0.15);
+
+        }
+
+        .page-small {
+
+            color: #B88945;
+
+            font-size: 13px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            font-weight: 600;
+
+            margin-bottom: 10px;
+
+        }
+
+        .page-title {
+
+            font-family: 'Cinzel', serif;
+
+            color: #4A2929;
+
+            font-size: 42px;
+
+            margin-bottom: 10px;
+
+        }
+
+        .page-text {
+
+            color: #806B66;
+
+            font-size: 14px;
+
+        }
+
+        /* =====================================================
+
+           CART AREA
+
+        ===================================================== */
+
+        .cart-section {
+
+            padding: 60px 0 70px;
+
+            background:
+
+                rgba(255,250,246,0.70);
+
+        }
+
+        .cart-heading {
+
+            margin-bottom: 24px;
+
+        }
+
+        .cart-heading h2 {
+
+            font-family: 'Cinzel', serif;
+
+            color: #5A3535;
+
+            font-size: 28px;
+
+            margin-bottom: 7px;
+
+        }
+
+        .cart-heading p {
+
+            color: #806B66;
+
+            font-size: 13px;
+
+        }
+
+        /* =====================================================
+
+           CART ITEM
+
+        ===================================================== */
+
+        .cart-item {
+
+            background:
+
+                rgba(255,255,255,0.94);
+
+            border:
+
+                1px solid rgba(201,164,92,0.28);
+
+            border-radius: 16px;
+
+            padding: 18px;
+
+            margin-bottom: 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            box-shadow:
+
+                0 8px 25px rgba(90,50,40,0.07);
+
+            transition: 0.3s;
+
+        }
+
+        .cart-item:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+
+                0 12px 30px rgba(90,50,40,0.10);
+
+        }
+
+        .cart-image {
+
+            width: 105px;
+
+            height: 105px;
+
+            border-radius: 13px;
+
+            object-fit: cover;
+
+            background: #F7EDE7;
+
+            flex-shrink: 0;
+
+        }
+
+        .cart-info {
+
+            padding-left: 18px;
+
+            flex: 1;
+
+            min-width: 0;
+
+        }
+
+        .cart-category {
+
+            color: #A18478;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 5px;
+
+        }
+
+        .cart-name {
+
+            color: #5A3535;
+
+            font-size: 17px;
+
+            font-weight: 600;
+
+            margin-bottom: 6px;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .cart-price {
+
+            color: #A66A63;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+        }
+
+        .cart-unit-label {
+
+            display: block;
+
+            color: #9A8580;
+
+            font-size: 10px;
+
+            font-weight: 400;
+
+            margin-top: 3px;
+
+        }
+
+        /* =====================================================
+
+           QUANTITY
+
+        ===================================================== */
+
+        .quantity-box {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            border:
+
+                1px solid rgba(184,111,111,0.25);
+
+            border-radius: 25px;
+
+            padding: 5px 8px;
+
+            background:
+
+                rgba(255,250,246,0.85);
+
+        }
+
+        .quantity-btn {
+
+            width: 30px;
+
+            height: 30px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #F4E0DB;
+
+            color: #7C4141;
+
+            font-size: 17px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+        .quantity-btn:hover {
+
+            background: #B86F6F;
+
+            color: #fff;
+
+        }
+
+        .quantity-number {
+
+            min-width: 22px;
+
+            text-align: center;
+
+            color: #5A3535;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+        }
+
+        /* =====================================================
+
+           ITEM TOTAL
+
+        ===================================================== */
+
+        .item-total {
+
+            min-width: 105px;
+
+            text-align: right;
+
+        }
+
+        .item-total-price {
+
+            color: #5A3535;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+        }
+
+        .remove-btn {
+
+            margin-top: 8px;
+
+            border: none;
+
+            background: transparent;
+
+            color: #A66A63;
+
+            font-size: 11px;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+        }
+
+        .remove-btn:hover {
+
+            color: #7C4141;
+
+            text-decoration: underline;
+
+        }
+
+        /* =====================================================
+
+           SUMMARY CARD
+
+        ===================================================== */
+
+        .summary-card {
+
+            background:
+
+                linear-gradient(
+
+                    135deg,
+
+                    rgba(255,255,255,0.94),
+
+                    rgba(250,238,234,0.96)
+
+                );
+
+            border:
+
+                1px solid rgba(184,111,111,0.25);
+
+            border-radius: 18px;
+
+            padding: 30px 25px;
+
+            box-shadow:
+
+                0 10px 30px rgba(90,50,40,0.08);
+
+            position: sticky;
+
+            top: 100px;
+
+        }
+
+        .summary-title {
+
+            font-family: 'Cinzel', serif;
+
+            color: #5A3535;
+
+            font-size: 25px;
+
+            margin-bottom: 22px;
+
+        }
+
+        .summary-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #806B66;
+
+            font-size: 13px;
+
+            padding: 9px 0;
+
+        }
+
+        .summary-row > span:last-child {
+
+            text-align: right;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .summary-row.total {
+
+            border-top:
+
+                1px solid rgba(201,164,92,0.25);
+
+            margin-top: 10px;
+
+            padding-top: 16px;
+
+            color: #5A3535;
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+        }
+
+        .discount-row {
+
+            color: #47805D;
+
+            font-weight: 600;
+
+        }
+
+        /* =====================================================
+
+           COUPON SECTION
+
+        ===================================================== */
+
+        .coupon-card {
+
+            margin: 19px 0 15px;
+
+            padding: 16px 14px;
+
+            background:
+
+                linear-gradient(
+
+                    135deg,
+
+                    rgba(255,255,255,0.88),
+
+                    rgba(249,229,223,0.82)
+
+                );
+
+            border:
+
+                1px dashed rgba(184,111,111,0.42);
+
+            border-radius: 12px;
+
+        }
+
+        .coupon-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            margin-bottom: 7px;
+
+        }
+
+        .coupon-heading-icon {
+
+            width: 35px;
+
+            height: 35px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            color: #A66A63;
+
+            background: rgba(184,111,111,0.12);
+
+            border-radius: 10px;
+
+            font-size: 17px;
+
+        }
+
+        .coupon-heading h5 {
+
+            color: #5A3535;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin: 0;
+
+        }
+
+        .coupon-heading p {
+
+            color: #8B7770;
+
+            font-size: 10px;
+
+            margin: 3px 0 0;
+
+        }
+
+        .coupon-input-row {
+
+            display: flex;
+
+            align-items: stretch;
+
+            gap: 7px;
+
+            margin-top: 13px;
+
+        }
+
+        .coupon-input {
+
+            width: 100%;
+
+            min-width: 0;
+
+            padding: 11px 10px;
+
+            color: #5A3535;
+
+            background: rgba(255,255,255,0.95);
+
+            border:
+
+                1px solid rgba(184,111,111,0.30);
+
+            border-radius: 7px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            outline: none;
+
+            transition: 0.2s;
+
+        }
+
+        .coupon-input::placeholder {
+
+            color: #B09A94;
+
+            font-size: 11px;
+
+            font-weight: 400;
+
+        }
+
+        .coupon-input:focus {
+
+            border-color: #B86F6F;
+
+            box-shadow:
+
+                0 0 0 3px rgba(184,111,111,0.10);
+
+        }
+
+        .coupon-input:disabled {
+
+            background: #F5EAE6;
+
+            opacity: 0.85;
+
+        }
+
+        .apply-coupon-btn {
+
+            flex-shrink: 0;
+
+            padding: 10px 13px;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+
+                    135deg,
+
+                    #B86F6F,
+
+                    #D49A91
+
+                );
+
+            border: none;
+
+            border-radius: 7px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+        .apply-coupon-btn:hover {
+
+            background: #9E5959;
+
+        }
+
+        .apply-coupon-btn:disabled {
+
+            cursor: not-allowed;
+
+            opacity: 0.6;
+
+        }
+
+        .coupon-status {
+
+            margin-top: 10px;
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 6px;
+
+            color: #8B7770;
+
+            font-size: 10px;
+
+            line-height: 1.7;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .coupon-status i {
+
+            margin-top: 2px;
+
+            flex-shrink: 0;
+
+        }
+
+        .coupon-status.success {
+
+            color: #47805D;
+
+        }
+
+        .coupon-status.error {
+
+            color: #AD4C52;
+
+        }
+
+        .coupon-status.info {
+
+            color: #8B7770;
+
+        }
+
+        .remove-coupon-btn {
+
+            display: none;
+
+            margin-top: 9px;
+
+            padding: 0;
+
+            color: #A66A63;
+
+            background: transparent;
+
+            border: none;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            text-decoration: underline;
+
+        }
+
+        .remove-coupon-btn.show {
+
+            display: inline-block;
+
+        }
+
+        .applied-coupon-label {
+
+            display: none;
+
+            margin-top: 9px;
+
+            padding: 7px 9px;
+
+            color: #47805D;
+
+            background: rgba(72,128,93,0.09);
+
+            border: 1px solid rgba(72,128,93,0.15);
+
+            border-radius: 7px;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+        }
+
+        .applied-coupon-label.show {
+
+            display: block;
+
+        }
+
+        /* =====================================================
+
+           BUTTONS
+
+        ===================================================== */
+
+        .checkout-btn {
+
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background:
+
+                linear-gradient(
+
+                    135deg,
+
+                    #B86F6F,
+
+                    #D49A91
+
+                );
+
+            color: #fff;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+        .checkout-btn:hover {
+
+            transform: translateY(-2px);
+
+            background:
+
+                linear-gradient(
+
+                    135deg,
+
+                    #9E5959,
+
+                    #C98278
+
+                );
+
+        }
+
+        .continue-btn {
+
+            display: block;
+
+            width: 100%;
+
+            text-align: center;
+
+            margin-top: 11px;
+
+            padding: 11px;
+
+            border: 1px solid #C9A45C;
+
+            border-radius: 8px;
+
+            color: #8A5A20;
+
+            font-size: 12px;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+
+        }
+
+        .continue-btn:hover {
+
+            background: #C9A45C;
+
+            color: #fff;
+
+        }
+
+        /* =====================================================
+
+           EMPTY CART
+
+        ===================================================== */
+
+        .empty-cart {
+
+            background:
+
+                rgba(255,255,255,0.92);
+
+            border:
+
+                1px solid rgba(201,164,92,0.28);
+
+            border-radius: 18px;
+
+            text-align: center;
+
+            padding: 75px 25px;
+
+            box-shadow:
+
+                0 8px 25px rgba(90,50,40,0.07);
+
+        }
+
+        .empty-icon {
+
+            width: 80px;
+
+            height: 80px;
+
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+
+                linear-gradient(
+
+                    135deg,
+
+                    rgba(184,111,111,0.14),
+
+                    rgba(201,164,92,0.15)
+
+                );
+
+            color: #A66A63;
+
+            font-size: 34px;
+
+        }
+
+        .empty-cart h3 {
+
+            font-family: 'Cinzel', serif;
+
+            color: #5A3535;
+
+            font-size: 27px;
+
+            margin-bottom: 10px;
+
+        }
+
+        .empty-cart p {
+
+            color: #806B66;
+
+            font-size: 13px;
+
+            max-width: 500px;
+
+            margin: 0 auto 22px;
+
+        }
+
+        .empty-btn {
+
+            display: inline-block;
+
+            background: #B86F6F;
+
+            color: #fff;
+
+            padding: 11px 22px;
+
+            border-radius: 25px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+        }
+
+        .empty-btn:hover {
+
+            background: #9E5959;
+
+            color: #fff;
+
+        }
+
+        .empty-btn.secondary {
+
+            background: transparent;
+
+            border: 1px solid #C9A45C;
+
+            color: #8A5A20;
+
+            margin-left: 6px;
+
+        }
+
+        .empty-btn.secondary:hover {
+
+            color: white;
+
+            background: #C9A45C;
+
+        }
+
+        /* =====================================================
+
+           FOOTER
+
+        ===================================================== */
+
+        .footer {
+
+            background:
+
+                rgba(250,239,233,0.96);
+
+            border-top:
+
+                1px solid rgba(201,164,92,0.22);
+
+            padding: 35px 0;
+
+            box-shadow:
+
+                0 -5px 20px rgba(90,50,40,0.04);
+
+        }
+
+        .footer-logo {
+
+            font-family: 'Cinzel', serif;
+
+            color: #7C4141;
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+        }
+
+        .footer-text {
+
+            color: #8B7770;
+
+            font-size: 13px;
+
+            margin-top: 8px;
+
+        }
+
+        .footer-links {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            flex-wrap: wrap;
+
+            gap: 8px 18px;
+
+        }
+
+        .footer-link {
+
+            color: #806B66;
+
+            font-size: 13px;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+
+        }
+
+        .footer-link:hover {
+
+            color: #B86F6F;
+
+        }
+
+        /* =====================================================
+
+           TOAST
+
+        ===================================================== */
+
+        .toast-message {
+
+            position: fixed;
+
+            bottom: 25px;
+
+            right: 25px;
+
+            max-width: calc(100vw - 35px);
+
+            background: #5A3535;
+
+            color: #fff;
+
+            padding: 13px 20px;
+
+            border-radius: 10px;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            box-shadow:
+
+                0 8px 25px rgba(0,0,0,0.18);
+
+            opacity: 0;
+
+            transform: translateY(20px);
+
+            pointer-events: none;
+
+            transition: 0.3s;
+
+            z-index: 9999;
+
+        }
+
+        .toast-message.show {
+
+            opacity: 1;
+
+            transform: translateY(0);
+
+        }
+
+        /* =====================================================
+
+           MOBILE
+
+        ===================================================== */
+
+        @media(max-width:1200px) {
+
+            .nav-link {
+
+                margin-left: 10px;
+
+                font-size: 13px;
+
+            }
+
+            .nav-icon {
+
+                margin-left: 4px;
+
+            }
+
+        }
+
+        @media(max-width:991px) {
+
+            .navbar-nav {
+
+                align-items: flex-start;
+
+                padding-top: 15px;
+
+            }
+
+            .nav-link {
+
+                margin-left: 0;
+
+                padding: 8px 0 !important;
+
+            }
+
+            .nav-icon {
+
+                margin-left: 0;
+
+                justify-content: flex-start;
+
+                margin-top: 5px;
+
+            }
+
+            .cart-item {
+
+                flex-wrap: wrap;
+
+            }
+
+            .summary-card {
+
+                position: static;
+
+                margin-top: 25px;
+
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            body {
+
+                background-attachment: scroll;
+
+            }
+
+            .page-title {
+
+                font-size: 34px;
+
+            }
+
+            .page-header {
+
+                padding: 50px 0 40px;
+
+            }
+
+            .cart-image {
+
+                width: 85px;
+
+                height: 85px;
+
+            }
+
+            .cart-info {
+
+                padding: 0 12px;
+
+                min-width: 0;
+
+            }
+
+            .cart-name {
+
+                font-size: 15px;
+
+            }
+
+            .quantity-box {
+
+                margin-top: 15px;
+
+            }
+
+            .item-total {
+
+                margin-top: 15px;
+
+                text-align: left;
+
+            }
+
+            .footer-links {
+
+                justify-content: flex-start;
+
+                margin-top: 20px;
+
+            }
+
+        }
+
+        @media(max-width:480px) {
+
+            .logo {
+
+                font-size: 19px;
+
+            }
+
+            .page-title {
+
+                font-size: 29px;
+
+            }
+
+            .cart-item {
+
+                padding: 13px;
+
+            }
+
+            .cart-image {
+
+                width: 72px;
+
+                height: 78px;
+
+            }
+
+            .cart-info {
+
+                padding-left: 10px;
+
+            }
+
+            .cart-name {
+
+                font-size: 13px;
+
+            }
+
+            .cart-price {
+
+                font-size: 13px;
+
+            }
+
+            .summary-card {
+
+                padding: 23px 17px;
+
+            }
+
+            .summary-title {
+
+                font-size: 22px;
+
+            }
+
+            .coupon-input {
+
+                padding: 10px 8px;
+
+                font-size: 11px;
+
+            }
+
+            .apply-coupon-btn {
+
+                padding: 10px;
+
+                font-size: 10px;
+
+            }
+
+        }
+
+
+/* NAVBAR SINGLE LINE FIX */
+
+.navbar-custom .container {
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.navbar-custom .navbar-collapse {
+    flex-wrap: nowrap;
+}
+
+.navbar-custom .navbar-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0;
+}
+
+.navbar-custom .nav-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.navbar-custom .nav-link {
+    white-space: nowrap;
+    margin-left: 0 !important;
+    padding: 7px 8px !important;
+    font-size: 15px;
+}
+
+.navbar-custom .nav-icon {
+    margin-left: 10px;
+    margin-right: 5px;
+    flex-shrink: 0;
+}
+
+.navbar-custom .logo {
+    font-size: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+@media (min-width: 992px) {
+    .navbar-custom .navbar-collapse {
+        justify-content: flex-end;
+    }
+}
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+
+         NAVBAR
+
+    ===================================================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+
+        <div class="container">
+
+            <a
+
+                class="navbar-brand logo"
+
+                th:href="@{/dashboard}">
+
+                Perfume &amp; Gifting Hub
+
+            </a>
+
+            <button
+
+                class="navbar-toggler"
+
+                type="button"
+
+                data-bs-toggle="collapse"
+
+                data-bs-target="#navbarMenu"
+
+                aria-controls="navbarMenu"
+
+                aria-expanded="false"
+
+                aria-label="Toggle navigation">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+            <div
+
+                class="collapse navbar-collapse"
+
+                id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+
+                        <a
+
+                            class="nav-link"
+
+                            th:href="@{/dashboard}">
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a
+
+                            class="nav-link"
+
+                            th:href="@{/perfumes}">
+
+                            Perfumes
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a
+
+                            class="nav-link"
+
+                            th:href="@{/mood-finder}">
+
+                            Mood Finder
+
+                        </a>
+
+                    </li>
+
+<li class="nav-item"><a class="nav-link" th:href="@{/allergy-preferences}">Allergy Checker</a></li>
+
+                    <li class="nav-item">
+
+                        <a
+
+                            class="nav-link"
+
+                            th:href="@{/gifting-collection}">
+
+                            Gifts
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a
+
+                            class="nav-link"
+
+                            th:href="@{/budget-gifts}">
+
+                            Budget Gifts
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a
+
+                            class="nav-link"
+
+                            th:href="@{/offers}">
+
+                            Offers
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a
+
+                            class="nav-link"
+
+                            th:href="@{/contact}">
+
+                            Contact
+
+                        </a>
+
+                    </li>
+
+<li class="nav-item"><a class="nav-link" th:href="@{/custom-hamper}">Customize Hamper</a></li>
+
+                    <li class="nav-item">
+
+                        <a
+
+                            class="nav-icon"
+
+                            th:href="@{/wishlist}"
+
+                            title="Wishlist"
+
+                            aria-label="Wishlist">
+
+                            <i class="bi bi-heart-fill"></i>
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a
+
+                            class="nav-icon active"
+
+                            th:href="@{/cart}"
+
+                            title="Cart"
+
+                            aria-label="Cart">
+
+                            <i class="bi bi-bag-heart-fill"></i>
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a
+
+                            class="nav-icon"
+
+                            th:href="@{/profile}"
+
+                            title="Profile"
+
+                            aria-label="Profile">
+
+                            <i class="bi bi-person-circle"></i>
+
+                        </a>
+
+                    </li>
+
+                
+
+
+</ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- =====================================================
+
+         PAGE HEADER
+
+    ===================================================== -->
+
+    <section class="page-header">
+
+        <div class="container">
+
+            <div class="page-small">
+
+                Your Selected Items
+
+            </div>
+
+            <h1 class="page-title">
+
+                Shopping Cart
+
+            </h1>
+
+            <p class="page-text">
+
+                Your selected perfumes and gifts are waiting for you.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+
+         CART SECTION
+
+    ===================================================== -->
+
+    <section class="cart-section">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- LEFT SIDE -->
+
+                <div class="col-lg-8">
+
+                    <div class="cart-heading">
+
+                        <h2>
+
+                            Selected Items
+
+                        </h2>
+
+                        <p>
+
+                            Manage quantity or remove any item from your cart.
+
+                        </p>
+
+                    </div>
+
+                    <div id="cartContainer"></div>
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+
+                <div class="col-lg-4">
+
+                    <div class="summary-card">
+
+                        <h3 class="summary-title">
+
+                            Order Summary
+
+                        </h3>
+
+                        <div class="summary-row">
+
+                            <span>
+
+                                Total Items
+
+                            </span>
+
+                            <span id="itemCount">
+
+                                0
+
+                            </span>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>
+
+                                Subtotal
+
+                            </span>
+
+                            <span id="subtotal">
+
+                                ₹0
+
+                            </span>
+
+                        </div>
+
+                        <!-- =================================
+
+                             COUPON BOX
+
+                        ================================== -->
+
+                        <div class="coupon-card">
+
+                            <div class="coupon-heading">
+
+                                <div class="coupon-heading-icon">
+
+                                    <i class="bi bi-ticket-perforated"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h5>
+
+                                        Have a Coupon Code?
+
+                                    </h5>
+
+                                    <p>
+
+                                        Save more on your favourite perfumes.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <form
+
+                                id="couponForm"
+
+                                class="coupon-input-row"
+
+                                onsubmit="applyCoupon(event)">
+
+                                <input
+
+                                    type="text"
+
+                                    id="couponInput"
+
+                                    class="coupon-input"
+
+                                    placeholder="Enter coupon code"
+
+                                    maxlength="60"
+
+                                    autocomplete="off"
+
+                                    aria-label="Coupon code">
+
+                                <button
+
+                                    type="submit"
+
+                                    class="apply-coupon-btn"
+
+                                    id="applyCouponButton">
+
+                                    APPLY
+
+                                </button>
+
+                            </form>
+
+                            <div
+
+                                class="coupon-status info"
+
+                                id="couponStatus"
+
+                                role="status"
+
+                                aria-live="polite">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                <span>
+
+                                    Apply an active coupon from the Offers page to save on eligible perfumes.
+
+                                </span>
+
+                            </div>
+
+                            <div
+
+                                class="applied-coupon-label"
+
+                                id="appliedCouponLabel">
+
+                                <i class="bi bi-check-circle-fill"></i>
+
+                                <span id="appliedCouponText">Coupon applied successfully!</span>
+
+                            </div>
+
+                            <button
+
+                                type="button"
+
+                                class="remove-coupon-btn"
+
+                                id="removeCouponButton"
+
+                                onclick="removeCoupon()">
+
+                                <i class="bi bi-x-circle"></i>
+
+                                Remove Coupon
+
+                            </button>
+
+                        </div>
+
+                        <!-- COUPON DISCOUNT -->
+
+                        <div
+
+                            class="summary-row discount-row"
+
+                            id="discountRow"
+
+                            style="display:none;">
+
+                            <span id="discountLabel">Perfume Discount</span>
+
+                            <span id="couponDiscount">
+
+                                −₹0
+
+                            </span>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>
+
+                                Delivery
+
+                            </span>
+
+                            <span>
+
+                                FREE
+
+                            </span>
+
+                        </div>
+
+                        <div class="summary-row total">
+
+                            <span>
+
+                                Total
+
+                            </span>
+
+                            <span id="total">
+
+                                ₹0
+
+                            </span>
+
+                        </div>
+
+                        <button
+
+                            type="button"
+
+                            class="checkout-btn"
+
+                            onclick="checkout()">
+
+                            <i class="bi bi-credit-card me-1"></i>
+
+                            Proceed to Checkout
+
+                        </button>
+
+                        <a
+
+                            th:href="@{/gifting-collection}"
+
+                            class="continue-btn">
+
+                            Continue Shopping
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+
+         FOOTER
+
+    ===================================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="row g-4 align-items-center">
+
+                <div class="col-md-6">
+
+                    <div class="footer-logo">
+
+                        Perfume &amp; Gifting Hub
+
+                    </div>
+
+                    <div class="footer-text">
+
+                        Luxury fragrances &amp; beautiful gifts,
+
+                        all in one place.
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="footer-links">
+
+                        <a
+
+                            th:href="@{/dashboard}"
+
+                            class="footer-link">
+
+                            Home
+
+                        </a>
+
+                        <a
+
+                            th:href="@{/perfumes}"
+
+                            class="footer-link">
+
+                            Perfumes
+
+                        </a>
+
+                        <a
+
+                            th:href="@{/mood-finder}"
+
+                            class="footer-link">
+
+                            Mood Finder
+
+                        </a>
+
+                        <a
+
+                            th:href="@{/gifting-collection}"
+
+                            class="footer-link">
+
+                            Gifts
+
+                        </a>
+
+                        <a
+
+                            th:href="@{/budget-gifts}"
+
+                            class="footer-link">
+
+                            Budget Gifts
+
+                        </a>
+
+                        <a
+
+                            th:href="@{/offers}"
+
+                            class="footer-link">
+
+                            Offers
+
+                        </a>
+
+                        <a
+
+                            th:href="@{/contact}"
+
+                            class="footer-link">
+
+                            Contact
+
+                        </a>
+
+                        <a
+
+                            th:href="@{/wishlist}"
+
+                            class="footer-link">
+
+                            Wishlist
+
+                        </a>
+
+                        <a
+
+                            th:href="@{/profile}"
+
+                            class="footer-link">
+
+                            Profile
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- =====================================================
+
+         TOAST
+
+    ===================================================== -->
+
+    <div
+
+        id="toastMessage"
+
+        class="toast-message"
+
+        role="status"
+
+        aria-live="polite">
+
+        Updated Successfully
+
+    </div>
+
+    <!-- =====================================================
+
+         BOOTSTRAP JS
+
+    ===================================================== -->
+
+    <script
+
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+
+    </script>
+
+    <script th:inline="javascript">
+
+        const CURRENT_USER_EMAIL = /*[[${session.loggedInUser.email}]]*/ 'guest';
+        const NORMALIZED_USER_EMAIL = String(CURRENT_USER_EMAIL || 'guest').trim().toLowerCase();
+        const CART_KEY = "giftCart";
+        const LEGACY_USER_CART_KEY = "giftCart_" + NORMALIZED_USER_EMAIL;
+        const COUPON_KEY = "appliedCoupon_" + NORMALIZED_USER_EMAIL;
+
+        /* =====================================================
+           ACTIVE OFFERS / COUPON SETTINGS
+        ===================================================== */
+        let activeOffers = [];
+        let offersLoaded = false;
+        let offerLoadError = false;
+        let offerLoadPromise = null;
+        let appliedCoupon = "";
+        let appliedOffer = null;
+
+        try {
+            appliedCoupon = String(localStorage.getItem(COUPON_KEY) || "")
+                .trim()
+                .toUpperCase();
+        } catch (error) {
+            appliedCoupon = "";
+        }
+
+        function normalizeCouponCode(value) {
+            return String(value || "").trim().toUpperCase();
+        }
+
+        function getOfferDiscountPercentage(offer) {
+            if (!offer || typeof offer !== "object") {
+                return 0;
+            }
+
+            // The current Offer entity stores the customer-facing offer text,
+            // so read the percentage from Display Text first, then details.
+            const offerTexts = [
+                offer.displayText,
+                offer.title,
+                offer.description
+            ];
+
+            for (const value of offerTexts) {
+                const text = String(value || "");
+                const match = text.match(/(\d+(?:\.\d+)?)\s*%/);
+
+                if (match) {
+                    const percentage = Number(match[1]);
+                    if (Number.isFinite(percentage) && percentage > 0 && percentage <= 100) {
+                        return percentage;
+                    }
+                }
+            }
+
+            return 0;
+        }
+
+        function findActiveOfferByCode(code) {
+            const wantedCode = normalizeCouponCode(code);
+            if (!wantedCode) {
+                return null;
+            }
+
+            return activeOffers.find(function (offer) {
+                const offerCode = normalizeCouponCode(offer && offer.offerCode);
+                const inactive = offer && String(offer.active).toLowerCase() === "false";
+                return offerCode === wantedCode && !inactive;
+            }) || null;
+        }
+
+        async function loadActiveOffers() {
+            if (offerLoadPromise) {
+                return offerLoadPromise;
+            }
+
+            offerLoadPromise = (async function () {
+                try {
+                    const response = await fetch("/api/customer-offers", {
+                        method: "GET",
+                        headers: { "Accept": "application/json" },
+                        credentials: "same-origin",
+                        cache: "no-store"
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Could not load active offers.");
+                    }
+
+                    const data = await response.json();
+                    let offers = [];
+
+                    if (Array.isArray(data)) {
+                        offers = data;
+                    } else if (data && Array.isArray(data.offers)) {
+                        offers = data.offers;
+                    } else if (data && Array.isArray(data.content)) {
+                        offers = data.content;
+                    }
+
+                    activeOffers = offers.filter(function (offer) {
+                        return offer &&
+                            normalizeCouponCode(offer.offerCode) !== "" &&
+                            String(offer.active).toLowerCase() !== "false";
+                    });
+
+                    offersLoaded = true;
+                    offerLoadError = false;
+
+                    // Keep a saved coupon only when it still exists as an active offer.
+                    if (appliedCoupon) {
+                        const savedOffer = findActiveOfferByCode(appliedCoupon);
+                        if (savedOffer && getOfferDiscountPercentage(savedOffer) > 0) {
+                            appliedOffer = savedOffer;
+                            appliedCoupon = normalizeCouponCode(savedOffer.offerCode);
+                        } else {
+                            appliedCoupon = "";
+                            appliedOffer = null;
+                            localStorage.removeItem(COUPON_KEY);
+                        }
+                    }
+
+                    return true;
+                } catch (error) {
+                    activeOffers = [];
+                    offersLoaded = true;
+                    offerLoadError = true;
+                    appliedCoupon = "";
+                    appliedOffer = null;
+                    try {
+                        localStorage.removeItem(COUPON_KEY);
+                    } catch (storageError) {
+                        // Cart remains usable even when browser storage is unavailable.
+                    }
+                    return false;
+                }
+            })();
+
+            return offerLoadPromise;
+        }
+
+        /* =====================================================
+
+           GET CART
+
+        ===================================================== */
+
+        function getCart() {
+
+            try {
+
+                const sharedCartData = JSON.parse(
+                    localStorage.getItem(CART_KEY) || "[]"
+                );
+
+                const legacyCartData = JSON.parse(
+                    localStorage.getItem(LEGACY_USER_CART_KEY) || "[]"
+                );
+
+                const sharedCart = Array.isArray(sharedCartData)
+                    ? sharedCartData
+                    : [];
+
+                const legacyCart = Array.isArray(legacyCartData)
+                    ? legacyCartData
+                    : [];
+
+                /*
+                 * Gifting Collection and Dashboard use the shared "giftCart"
+                 * key. Merge any older account-specific cart into that same
+                 * cart once, so items added on any page appear here too.
+                 */
+                if (legacyCart.length > 0) {
+
+                    legacyCart.forEach(function (legacyItem) {
+
+                        if (!legacyItem || typeof legacyItem !== "object") {
+                            return;
+                        }
+
+                        const legacyId = String(legacyItem.id ?? "");
+                        const legacyName = String(legacyItem.name ?? "");
+                        const legacyCategory = String(legacyItem.category ?? "");
+
+                        const existing = sharedCart.find(function (item) {
+
+                            return item &&
+                                String(item.id ?? "") === legacyId &&
+                                String(item.name ?? "") === legacyName &&
+                                String(item.category ?? "") === legacyCategory;
+
+                        });
+
+                        if (existing) {
+                            existing.quantity =
+                                Math.max(1, Number(existing.quantity) || 1) +
+                                Math.max(1, Number(legacyItem.quantity) || 1);
+                        } else {
+                            sharedCart.push({
+                                ...legacyItem,
+                                quantity: Math.max(1, Number(legacyItem.quantity) || 1)
+                            });
+                        }
+
+                    });
+
+                    localStorage.setItem(CART_KEY, JSON.stringify(sharedCart));
+                    localStorage.removeItem(LEGACY_USER_CART_KEY);
+
+                }
+
+                return sharedCart;
+
+            } catch (error) {
+
+                console.error("Could not read the shopping cart:", error);
+                return [];
+
+            }
+
+        }
+
+        /* =====================================================
+
+           SAVE CART
+
+        ===================================================== */
+
+        function saveCart(cart) {
+
+            localStorage.setItem(
+
+                CART_KEY,
+
+                JSON.stringify(cart)
+
+            );
+
+        }
+
+        /* =====================================================
+
+           SAFE HTML TEXT
+
+        ===================================================== */
+
+        function escapeHtml(value) {
+
+            return String(value ?? "")
+
+                .replace(/&/g, "&amp;")
+
+                .replace(/</g, "&lt;")
+
+                .replace(/>/g, "&gt;")
+
+                .replace(/"/g, "&quot;")
+
+                .replace(/'/g, "&#039;");
+
+        }
+
+        /* =====================================================
+
+           CURRENCY FORMAT
+
+        ===================================================== */
+
+        function formatRupees(amount) {
+
+            return "₹" + Number(amount || 0).toLocaleString("en-IN");
+
+        }
+
+        /* =====================================================
+
+           PRODUCT PRICE
+
+        ===================================================== */
+
+        function getItemPrice(item) {
+
+            const price = Number(item.price);
+
+            return Number.isFinite(price) && price >= 0
+
+                ? price
+
+                : 0;
+
+        }
+
+        /* =====================================================
+
+           PRODUCT QUANTITY
+
+        ===================================================== */
+
+        function getItemQuantity(item) {
+
+            const quantity = Number(item.quantity);
+
+            return Number.isInteger(quantity) && quantity > 0
+
+                ? quantity
+
+                : 1;
+
+        }
+
+        /* =====================================================
+
+           IDENTIFY PERFUME PRODUCTS
+
+        ===================================================== */
+
+        function isPerfumeItem(item) {
+
+            if (!item || typeof item !== "object") {
+
+                return false;
+
+            }
+
+            /*
+
+             * Existing gifting collection categories.
+
+             * These gift products must never receive PERFUME10.
+
+             */
+
+            const giftCategories = new Set([
+
+                "jewellery",
+
+                "chocolates",
+
+                "wallets",
+
+                "watches",
+
+                "bouquets",
+
+                "teddies",
+
+                "giftsets",
+
+                "keepsakes",
+
+                "gift",
+
+                "gifts",
+
+                "gifting",
+
+                "hamper",
+
+                "hampers"
+
+            ]);
+
+            const normalize = function (value) {
+
+                return String(value || "")
+
+                    .trim()
+
+                    .toLowerCase()
+
+                    .replace(/[\s\_-]/g, "");
+
+            };
+
+            const category = normalize(item.category);
+
+            if (giftCategories.has(category)) {
+
+                return false;
+
+            }
+
+            /*
+
+             * If the product explicitly identifies its type,
+
+             * use that information first.
+
+             */
+
+            const explicitTypes = [
+
+                item.type,
+
+                item.itemType,
+
+                item.productType,
+
+                item.productCategory
+
+            ]
+
+            .filter(function (value) {
+
+                return value !== undefined &&
+
+                       value !== null;
+
+            })
+
+            .map(function (value) {
+
+                return normalize(value);
+
+            });
+
+            if (explicitTypes.some(function (type) {
+
+                return /^(gift|gifts|giftproduct|gifting|hamper|giftset)$/.test(type);
+
+            })) {
+
+                return false;
+
+            }
+
+            if (explicitTypes.some(function (type) {
+
+                return /perfume|fragrance|eau de parfum|eau de toilette/.test(type);
+
+            })) {
+
+                return true;
+
+            }
+
+            /*
+
+             * Supporting common perfume category names:
+
+             * Women's, Men's, Unisex, Floral, Oud and Premium.
+
+             *
+
+             * This uses the category and the existing cart data.
+
+             */
+
+            const productText = [
+
+                item.category,
+
+                item.name,
+
+                item.id,
+
+                item.type,
+
+                item.itemType,
+
+                item.productType,
+
+                item.productCategory,
+
+                item.image,
+
+                item.imagePath
+
+            ]
+
+            .filter(function (value) {
+
+                return value !== undefined &&
+
+                       value !== null;
+
+            })
+
+            .join(" ")
+
+            .toLowerCase();
+
+            const perfumeIndicators = [
+
+                /perfume/i,
+
+                /fragrance/i,
+
+                /eau\s+de\s+parfum/i,
+
+                /eau\s+de\s+toilette/i,
+
+                /cologne/i,
+
+                /aftershave/i,
+
+                /women'?s?/i,
+
+                /men'?s?/i,
+
+                /unisex/i,
+
+                /floral/i,
+
+                /oud/i,
+
+                /premium/i,
+
+                /pour\s+homme/i,
+
+                /pour\s+femme/i,
+
+                /\/perfumes?\//i
+
+            ];
+
+            return perfumeIndicators.some(function (pattern) {
+
+                return pattern.test(productText);
+
+            });
+
+        }
+
+        /* =====================================================
+
+           CALCULATE CART TOTALS
+
+        ===================================================== */
+
+        function calculateCartTotals(cart) {
+
+            let subtotal = 0;
+
+            let totalItems = 0;
+
+            let perfumeSubtotal = 0;
+
+            let perfumeQuantity = 0;
+
+            cart.forEach(function (item) {
+
+                const price = getItemPrice(item);
+
+                const quantity = getItemQuantity(item);
+
+                const lineTotal = price * quantity;
+
+                subtotal += lineTotal;
+
+                totalItems += quantity;
+
+                if (isPerfumeItem(item)) {
+
+                    perfumeSubtotal += lineTotal;
+
+                    perfumeQuantity += quantity;
+
+                }
+
+            });
+
+            let discount = 0;
+
+            const discountPercentage = getOfferDiscountPercentage(appliedOffer);
+
+            if (appliedCoupon && appliedOffer && discountPercentage > 0 && perfumeSubtotal > 0) {
+                discount = Math.round(perfumeSubtotal * discountPercentage / 100);
+            }
+
+            const total = Math.max(
+
+                0,
+
+                subtotal - discount
+
+            );
+
+            return {
+
+                subtotal: subtotal,
+
+                totalItems: totalItems,
+
+                perfumeSubtotal: perfumeSubtotal,
+
+                perfumeQuantity: perfumeQuantity,
+
+                discount: discount,
+
+                total: total
+
+            };
+
+        }
+
+        /* =====================================================
+
+           SHOW TOAST
+
+        ===================================================== */
+
+        let toastTimer = null;
+
+        function showToast(message) {
+
+            const toast = document.getElementById(
+
+                "toastMessage"
+
+            );
+
+            toast.innerText = message;
+
+            toast.classList.add("show");
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(function () {
+
+                toast.classList.remove("show");
+
+            }, 2400);
+
+        }
+
+        /* =====================================================
+
+           UPDATE COUPON STATUS MESSAGE
+
+        ===================================================== */
+
+        function setCouponStatus(message, type) {
+
+            const status = document.getElementById(
+
+                "couponStatus"
+
+            );
+
+            const iconMap = {
+
+                success: "bi-check-circle-fill",
+
+                error: "bi-exclamation-circle-fill",
+
+                info: "bi-info-circle"
+
+            };
+
+            status.className = "coupon-status " + type;
+
+            status.innerHTML = `
+
+                <i class="bi ${iconMap[type] || iconMap.info}"></i>
+
+                <span>${escapeHtml(message)}</span>
+
+            `;
+
+        }
+
+        /* =====================================================
+           UPDATE COUPON DISPLAY
+        ===================================================== */
+        function updateCouponDisplay(totals) {
+            const input = document.getElementById("couponInput");
+            const applyButton = document.getElementById("applyCouponButton");
+            const appliedLabel = document.getElementById("appliedCouponLabel");
+            const appliedText = document.getElementById("appliedCouponText");
+            const removeButton = document.getElementById("removeCouponButton");
+            const discountRow = document.getElementById("discountRow");
+            const discountElement = document.getElementById("couponDiscount");
+            const discountLabel = document.getElementById("discountLabel");
+            const percentage = getOfferDiscountPercentage(appliedOffer);
+
+            discountElement.textContent = "−" + formatRupees(totals.discount);
+            discountRow.style.display = totals.discount > 0 ? "flex" : "none";
+
+            if (appliedCoupon && appliedOffer) {
+                if (totals.perfumeSubtotal > 0 && percentage > 0) {
+                    input.value = appliedCoupon;
+                    input.disabled = true;
+                    applyButton.textContent = "APPLIED";
+                    applyButton.disabled = true;
+                    appliedLabel.classList.add("show");
+                    removeButton.classList.add("show");
+                    appliedText.textContent = appliedCoupon + " applied successfully!";
+                    discountLabel.textContent = "Perfume Discount (" + percentage + "%)";
+
+                    setCouponStatus(
+                        percentage + "% discount applied to " +
+                        formatRupees(totals.perfumeSubtotal) +
+                        " eligible perfume items.",
+                        "success"
+                    );
+                } else {
+                    appliedCoupon = "";
+                    appliedOffer = null;
+                    localStorage.removeItem(COUPON_KEY);
+                    input.value = "";
+                    input.disabled = false;
+                    applyButton.disabled = false;
+                    applyButton.textContent = "APPLY";
+                    appliedLabel.classList.remove("show");
+                    removeButton.classList.remove("show");
+
+                    setCouponStatus(
+                        "This coupon applies only to eligible perfume products, not gifts.",
+                        "error"
+                    );
+                }
+            } else {
+                input.disabled = false;
+                applyButton.disabled = false;
+                applyButton.textContent = "APPLY";
+                appliedLabel.classList.remove("show");
+                removeButton.classList.remove("show");
+                discountLabel.textContent = "Perfume Discount";
+
+                if (offerLoadError) {
+                    setCouponStatus(
+                        "Active offers could not be loaded. Refresh the page and try again.",
+                        "error"
+                    );
+                } else if (!totals.perfumeSubtotal) {
+                    setCouponStatus(
+                        "Add an eligible perfume to your cart, then enter an active coupon from the Offers page.",
+                        "info"
+                    );
+                } else {
+                    setCouponStatus(
+                        "Enter a coupon code from the active Offers page. The discount applies to eligible perfumes only.",
+                        "info"
+                    );
+                }
+            }
+        }
+
+        /* =====================================================
+
+           RENDER CART
+
+        ===================================================== */
+
+        function renderCart() {
+
+            const cart = getCart();
+
+            const container = document.getElementById(
+
+                "cartContainer"
+
+            );
+
+            /*
+
+             * Clear an applied coupon when the cart becomes empty.
+
+             */
+
+            if (cart.length === 0 && appliedCoupon) {
+
+                appliedCoupon = "";
+
+                localStorage.removeItem(COUPON_KEY);
+
+            }
+
+            const totals = calculateCartTotals(cart);
+
+            /* ===============================================
+
+               EMPTY CART
+
+            =============================================== */
+
+            if (cart.length === 0) {
+
+                container.innerHTML = `
+
+                    <div class="empty-cart">
+
+                        <div class="empty-icon">
+
+                            <i class="bi bi-bag-heart"></i>
+
+                        </div>
+
+                        <h3>
+
+                            Your Cart Is Empty
+
+                        </h3>
+
+                        <p>
+
+                            Explore our beautiful perfumes and thoughtful
+
+                            gifts. Add something special to your cart
+
+                            and use eligible offer codes to save more.
+
+                        </p>
+
+                        <a
+
+                            href="/perfumes"
+
+                            class="empty-btn">
+
+                            Explore Perfumes
+
+                        </a>
+
+                        <a
+
+                            href="/gifting-collection"
+
+                            class="empty-btn secondary">
+
+                            Explore Gifts
+
+                        </a>
+
+                    </div>
+
+                `;
+
+                document.getElementById(
+
+                    "itemCount"
+
+                ).textContent = "0";
+
+                document.getElementById(
+
+                    "subtotal"
+
+                ).textContent = formatRupees(0);
+
+                document.getElementById(
+
+                    "total"
+
+                ).textContent = formatRupees(0);
+
+                document.getElementById(
+
+                    "discountRow"
+
+                ).style.display = "none";
+
+                document.getElementById(
+
+                    "couponInput"
+
+                ).value = "";
+
+                document.getElementById(
+
+                    "couponInput"
+
+                ).disabled = false;
+
+                document.getElementById(
+
+                    "applyCouponButton"
+
+                ).disabled = false;
+
+                document.getElementById(
+
+                    "applyCouponButton"
+
+                ).textContent = "APPLY";
+
+                document.getElementById(
+
+                    "appliedCouponLabel"
+
+                ).classList.remove("show");
+
+                document.getElementById(
+
+                    "removeCouponButton"
+
+                ).classList.remove("show");
+
+                setCouponStatus(
+
+                    "Add an eligible perfume to your cart and enter an active coupon code from the Offers page.",
+
+                    "info"
+
+                );
+
+                return;
+
+            }
+
+            /* ===============================================
+
+               CART PRODUCTS
+
+            =============================================== */
+
+            let html = "";
+
+            cart.forEach(function (item, index) {
+
+                const price = getItemPrice(item);
+
+                const quantity = getItemQuantity(item);
+
+                const itemTotal = price * quantity;
+
+                const name = escapeHtml(
+
+                    item.name || "Product"
+
+                );
+
+                const category = escapeHtml(
+
+                    item.category || "Product"
+
+                );
+
+                const image = escapeHtml(
+
+                    item.image || item.imagePath || ""
+
+                );
+
+                const eligible = isPerfumeItem(item);
+
+                html += `
+
+                    <div class="cart-item">
+
+                        <!-- IMAGE -->
+
+                        <img
+
+                            src="${image}"
+
+                            alt="${name}"
+
+                            class="cart-image"
+
+                            onerror="this.onerror=null;this.style.opacity='0.25';">
+
+                        <!-- PRODUCT DETAILS -->
+
+                        <div class="cart-info">
+
+                            <div class="cart-category">
+
+                                ${category}
+
+                            </div>
+
+                            <div class="cart-name">
+
+                                ${name}
+
+                            </div>
+
+                            <div class="cart-price">
+
+                                ${formatRupees(price)}
+
+                                <span class="cart-unit-label">
+
+                                    Per item
+
+                                </span>
+
+                            </div>
+
+                            ${
+
+                                eligible && appliedCoupon && appliedOffer
+
+                                    ? `
+
+                                        <div
+
+                                            style="color:#47805D;font-size:10px;margin-top:5px;">
+
+                                            <i class="bi bi-tag-fill"></i>
+
+                                            ${escapeHtml(appliedCoupon)} eligible
+
+                                        </div>
+
+                                      `
+
+                                    : ""
+
+                            }
+
+                        </div>
+
+                        <!-- QUANTITY -->
+
+                        <div>
+
+                            <div class="quantity-box">
+
+                                <button
+
+                                    type="button"
+
+                                    class="quantity-btn"
+
+                                    aria-label="Decrease quantity"
+
+                                    onclick="changeQuantity(${index},-1)">
+
+                                    −
+
+                                </button>
+
+                                <span class="quantity-number">
+
+                                    ${quantity}
+
+                                </span>
+
+                                <button
+
+                                    type="button"
+
+                                    class="quantity-btn"
+
+                                    aria-label="Increase quantity"
+
+                                    onclick="changeQuantity(${index},1)">
+
+                                    +
+
+                                </button>
+
+                            </div>
+
+                            <button
+
+                                type="button"
+
+                                class="remove-btn"
+
+                                onclick="removeItem(${index})">
+
+                                <i class="bi bi-trash"></i>
+
+                                Remove
+
+                            </button>
+
+                        </div>
+
+                        <!-- ITEM TOTAL -->
+
+                        <div class="item-total">
+
+                            <div class="item-total-price">
+
+                                ${formatRupees(itemTotal)}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+            container.innerHTML = html;
+
+            /* ===============================================
+
+               SUMMARY
+
+            =============================================== */
+
+            document.getElementById(
+
+                "itemCount"
+
+            ).textContent = totals.totalItems;
+
+            document.getElementById(
+
+                "subtotal"
+
+            ).textContent = formatRupees(totals.subtotal);
+
+            document.getElementById(
+
+                "total"
+
+            ).textContent = formatRupees(totals.total);
+
+            updateCouponDisplay(totals);
+
+        }
+
+        /* =====================================================
+           APPLY COUPON FROM ACTIVE ADMIN OFFERS
+        ===================================================== */
+        async function applyCoupon(event) {
+            if (event) {
+                event.preventDefault();
+            }
+
+            const input = document.getElementById("couponInput");
+            const enteredCode = normalizeCouponCode(input.value);
+
+            if (!enteredCode) {
+                setCouponStatus("Please enter a coupon code.", "error");
+                return;
+            }
+
+            if (!offersLoaded) {
+                await loadActiveOffers();
+            }
+
+            if (offerLoadError) {
+                setCouponStatus(
+                    "Active offers could not be loaded. Refresh the page and try again.",
+                    "error"
+                );
+                return;
+            }
+
+            const offer = findActiveOfferByCode(enteredCode);
+
+            if (!offer) {
+                setCouponStatus(
+                    "Invalid or inactive coupon code. Enter a code shown on the active Offers page.",
+                    "error"
+                );
+                showToast("Invalid or inactive coupon code");
+                return;
+            }
+
+            const percentage = getOfferDiscountPercentage(offer);
+
+            if (percentage <= 0) {
+                setCouponStatus(
+                    "This offer code is active, but its Display Text must include a percentage such as 10% OFF.",
+                    "error"
+                );
+                showToast("Add the discount percentage in Admin Offer Display Text");
+                return;
+            }
+
+            const cart = getCart();
+            const totals = calculateCartTotals(cart);
+
+            if (totals.perfumeSubtotal <= 0) {
+                setCouponStatus(
+                    "This coupon applies only to eligible perfume products, not gifts.",
+                    "error"
+                );
+                showToast("Add an eligible perfume first");
+                return;
+            }
+
+            appliedCoupon = normalizeCouponCode(offer.offerCode);
+            appliedOffer = offer;
+
+            try {
+                localStorage.setItem(COUPON_KEY, appliedCoupon);
+            } catch (error) {
+                // The current page still applies the coupon if storage is blocked.
+            }
+
+            renderCart();
+            const updatedTotals = calculateCartTotals(getCart());
+
+            showToast(
+                appliedCoupon + " applied! You save " + formatRupees(updatedTotals.discount)
+            );
+        }
+
+        /* =====================================================
+           REMOVE COUPON
+        ===================================================== */
+        function removeCoupon() {
+            appliedCoupon = "";
+            appliedOffer = null;
+
+            try {
+                localStorage.removeItem(COUPON_KEY);
+            } catch (error) {
+                // Ignore storage errors; clear the page state anyway.
+            }
+
+            const input = document.getElementById("couponInput");
+            input.value = "";
+            input.disabled = false;
+
+            renderCart();
+            setCouponStatus("Coupon removed. You can enter another active offer code.", "info");
+            showToast("Coupon removed");
+        }
+
+        /* =====================================================
+
+           CHANGE QUANTITY
+
+        ===================================================== */
+
+        function changeQuantity(index, change) {
+
+            const cart = getCart();
+
+            if (!cart[index]) {
+
+                return;
+
+            }
+
+            const quantity = getItemQuantity(
+
+                cart[index]
+
+            );
+
+            const newQuantity = quantity + change;
+
+            if (newQuantity <= 0) {
+
+                cart.splice(index, 1);
+
+                showToast(
+
+                    "Item removed from cart"
+
+                );
+
+            } else {
+
+                cart[index].quantity = newQuantity;
+
+                showToast(
+
+                    "Quantity updated"
+
+                );
+
+            }
+
+            saveCart(cart);
+
+            renderCart();
+
+        }
+
+        /* =====================================================
+
+           REMOVE ITEM
+
+        ===================================================== */
+
+        function removeItem(index) {
+
+            const cart = getCart();
+
+            if (!cart[index]) {
+
+                return;
+
+            }
+
+            cart.splice(index, 1);
+
+            saveCart(cart);
+
+            renderCart();
+
+            showToast(
+
+                "Item removed from cart"
+
+            );
+
+        }
+
+        /* =====================================================
+
+           CHECKOUT
+
+        ===================================================== */
+
+        function checkout() {
+
+            const cart = getCart();
+
+            if (!Array.isArray(cart) || cart.length === 0) {
+                showToast("Your cart is empty");
+                return;
+            }
+
+            // Save the latest shared cart before opening the checkout page.
+            // CheckoutController reads the cart from the checkout form.
+            try {
+                saveCart(cart);
+
+                if (appliedCoupon && appliedOffer) {
+                    localStorage.setItem(COUPON_KEY, appliedCoupon);
+                } else {
+                    localStorage.removeItem(COUPON_KEY);
+                }
+            } catch (error) {
+                console.error("Could not save cart before checkout:", error);
+                showToast("Unable to save your cart. Please try again.");
+                return;
+            }
+
+            window.location.href = "/checkout";
+        }
+
+        /* =====================================================
+
+           INITIAL LOAD
+
+        ===================================================== */
+
+        document.addEventListener("DOMContentLoaded", async function () {
+            await loadActiveOffers();
+            renderCart();
+        });
+
+    </script>
+
+</body>
+
+</html>

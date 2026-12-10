@@ -1,0 +1,3397 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Dashboard | Perfume &amp; Gifting Hub</title>
+
+    <!-- BOOTSTRAP -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- GOOGLE FONTS -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        /* =====================================================
+           GENERAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #4A2929;
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(255,250,246,0.55),
+                    rgba(255,244,238,0.62)
+                ),
+                url('/images/login-page.png')
+                center center / cover fixed no-repeat;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar-custom {
+            background: rgba(255,250,246,0.96);
+            border-bottom: 1px solid rgba(184,111,111,0.20);
+            padding: 13px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 4px 18px rgba(90,50,40,0.07);
+        }
+
+        .navbar-custom .container {
+            max-width: 1380px;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            color: #7C4141 !important;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .logo:hover {
+            color: #B86F6F !important;
+        }
+
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            flex-wrap: nowrap;
+        }
+
+        .nav-item {
+            white-space: nowrap;
+        }
+
+        .nav-link {
+            color: #654C46 !important;
+            margin: 0 !important;
+            padding: 7px 9px !important;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.2;
+            transition: .3s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: #B86F6F !important;
+        }
+
+        .nav-link.active {
+            color: #B86F6F !important;
+        }
+
+        .nav-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A66A63 !important;
+            font-size: 20px;
+            margin-left: 3px;
+            transition: .3s;
+            text-decoration: none;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .nav-icon:hover {
+            color: #7C4141 !important;
+            background: rgba(184,111,111,.10);
+            border-radius: 50%;
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -1px;
+            right: -2px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: #B86F6F;
+            color: #fff;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            border: 2px solid #fffaf6;
+        }
+
+
+        /* =====================================================
+           CUSTOMER OFFER NOTIFICATIONS
+        ===================================================== */
+
+        .notification-nav-item {
+            position: relative;
+        }
+
+        .notification-wrapper {
+            position: relative;
+        }
+
+        .notification-trigger {
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -1px;
+            right: -2px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: #C94F5A;
+            color: #fff;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            border: 2px solid #fffaf6;
+        }
+
+        .notification-badge.show {
+            display: flex;
+        }
+
+        .dashboard-notification-panel {
+            position: absolute;
+            top: 45px;
+            right: -80px;
+            width: 340px;
+            max-width: calc(100vw - 28px);
+            display: none;
+            padding: 16px;
+            background: rgba(255,250,246,0.99);
+            border: 1px solid rgba(184,111,111,0.25);
+            border-radius: 15px;
+            box-shadow: 0 12px 35px rgba(90,50,40,0.16);
+            z-index: 2000;
+            white-space: normal;
+        }
+
+        .dashboard-notification-panel.open {
+            display: block;
+        }
+
+        .dashboard-notification-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(184,111,111,0.16);
+        }
+
+        .dashboard-notification-heading h5 {
+            margin: 0;
+            font-family: 'Cinzel', serif;
+            color: #5A3535;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .dashboard-notification-summary {
+            color: #A66A63;
+            font-size: 10px;
+        }
+
+        .dashboard-notification-list {
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .dashboard-notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 4px;
+            border-bottom: 1px solid rgba(184,111,111,0.10);
+        }
+
+        .dashboard-notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .dashboard-notification-item.unread {
+            background: rgba(248,225,219,0.48);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 7px;
+        }
+
+        .dashboard-notification-item-icon {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A66A63;
+            background: rgba(184,111,111,0.12);
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .dashboard-notification-item-content {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .dashboard-notification-item-content strong {
+            display: block;
+            color: #5A3535;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-bottom: 4px;
+            overflow-wrap: anywhere;
+        }
+
+        .dashboard-notification-item-content p {
+            color: #806B66;
+            font-size: 10px;
+            line-height: 1.7;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .dashboard-mark-read-btn {
+            margin-top: 7px;
+            padding: 5px 9px;
+            color: #7C4141;
+            background: #fff;
+            border: 1px solid rgba(184,111,111,0.25);
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .dashboard-notification-empty {
+            padding: 23px 8px;
+            color: #806B66;
+            font-size: 11px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .dashboard-notification-empty i {
+            display: block;
+            margin-bottom: 8px;
+            color: #B86F6F;
+            font-size: 24px;
+        }
+
+
+        /* =====================================================
+           NAVBAR TOGGLER
+        ===================================================== */
+
+        .navbar-toggler {
+            border: 1px solid rgba(166,106,99,.25) !important;
+            padding: 6px 9px;
+            border-radius: 8px;
+            box-shadow: none !important;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 2px rgba(201,130,120,.16) !important;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background:
+                linear-gradient(
+                    rgba(255,248,243,.25),
+                    rgba(255,248,243,.25)
+                );
+        }
+
+        .hero-content {
+            max-width: 650px;
+            padding: 80px 0;
+        }
+
+        .hero-small {
+            color: #B88945;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            color: #4A2929;
+            font-size: 52px;
+            line-height: 1.15;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero-title span {
+            color: #B86F6F;
+        }
+
+        .hero-text {
+            color: #725E57;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 540px;
+            margin-bottom: 28px;
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .btn-shop {
+            background: linear-gradient(135deg,#B86F6F,#D49A91);
+            color: #fff;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: .3s;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(184,111,111,.18);
+        }
+
+        .btn-shop:hover {
+            background: linear-gradient(135deg,#9E5959,#C98278);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(184,111,111,.30);
+        }
+
+        .btn-outline-custom {
+            color: #8A5A20;
+            border: 1px solid #C9A45C;
+            background: rgba(255,255,255,.55);
+            padding: 12px 26px;
+            border-radius: 8px;
+            margin-left: 10px;
+            font-weight: 500;
+            transition: .3s;
+            text-decoration: none;
+        }
+
+        .btn-outline-custom:hover {
+            background: #C9A45C;
+            color: #fff;
+            border-color: #C9A45C;
+        }
+
+
+        /* =====================================================
+           MAIN SECTION
+        ===================================================== */
+
+        .main-section {
+            padding: 65px 0;
+            background: rgba(255,250,246,.62);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            color: #5A3535;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: #806B66;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+
+        /* =====================================================
+           IMAGE CARDS
+        ===================================================== */
+
+        .image-card-link {
+            text-decoration: none;
+            display: block;
+            height: 100%;
+        }
+
+        .image-card {
+            position: relative;
+            height: 215px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #F3E5DF;
+            border: 1px solid rgba(201,164,92,.30);
+            box-shadow: 0 8px 25px rgba(100,60,45,.09);
+            transition: .35s;
+        }
+
+        .image-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(184,111,111,.50);
+            box-shadow: 0 16px 35px rgba(100,60,45,.15);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: .45s;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(40,22,25,.90) 0%,
+                rgba(40,22,25,.50) 42%,
+                rgba(40,22,25,.05) 80%
+            );
+        }
+
+        .image-card-content {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 20px 18px;
+            color: white;
+        }
+
+        .image-card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .image-card-text {
+            color: #f1ded8;
+            font-size: 11px;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .image-card-label {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(255,255,255,.90);
+            color: #7C4141;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            z-index: 2;
+        }
+
+
+        /* =====================================================
+           SMART GIFTING
+        ===================================================== */
+
+        .smart-gifting-card {
+            background: linear-gradient(
+                135deg,
+                rgba(255,255,255,.94),
+                rgba(250,238,234,.96)
+            );
+            border: 1px solid rgba(184,111,111,.22);
+            border-radius: 18px;
+            padding: 30px 25px;
+            text-align: center;
+            height: 100%;
+            transition: .3s;
+            box-shadow: 0 8px 25px rgba(90,50,40,.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .smart-gifting-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(184,111,111,.50);
+            box-shadow: 0 16px 35px rgba(90,50,40,.14);
+        }
+
+        .smart-gifting-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg,#EAF3FF,#D7E9FF);
+            color: #3975B8;
+            font-size: 30px;
+            border: 1px solid #C9DFFF;
+            box-shadow: 0 5px 16px rgba(57,117,184,.10);
+        }
+
+        .smart-gifting-card h4 {
+            color: #5A3535;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .smart-gifting-card p {
+            color: #806B66;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 65px;
+        }
+
+        .smart-gifting-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 22px;
+            background: #B86F6F;
+            color: #fff;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .smart-gifting-btn:hover {
+            background: #9E5959;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           BUDGET MINI
+        ===================================================== */
+
+        .budget-mini {
+            background: rgba(255,250,246,.92);
+            border: 1px solid rgba(201,164,92,.20);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .budget-mini-title {
+            color: #A66A63;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .budget-mini-text {
+            color: #806B66;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           FEATURED PRODUCT CARDS
+        ===================================================== */
+
+        .product-card {
+            background: rgba(255,255,255,.94);
+            border: 1px solid rgba(201,164,92,.23);
+            border-radius: 18px;
+            overflow: hidden;
+            height: 100%;
+            transition: .35s;
+            box-shadow: 0 8px 25px rgba(90,50,40,.08);
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(184,111,111,.45);
+            box-shadow: 0 16px 35px rgba(90,50,40,.14);
+        }
+
+        .product-img {
+            height: 235px;
+            overflow: hidden;
+            background: #F3E5DF;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: .45s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.06);
+        }
+
+        .product-body {
+            padding: 18px;
+        }
+
+        .product-brand {
+            color: #B86F6F;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
+        }
+
+        .product-name {
+            font-family: 'Cinzel', serif;
+            color: #5A3535;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            color: #A66A63;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .product-btn {
+            width: 100%;
+            border: none;
+            background: #B86F6F;
+            color: #fff;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .product-btn:hover {
+            background: #9E5959;
+            transform: translateY(-1px);
+        }
+
+
+        /* =====================================================
+           ALLERGY CHECKER BANNER
+        ===================================================== */
+
+        .allergy-checker-banner {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 28px 30px;
+            border-radius: 18px;
+            background: linear-gradient(
+                135deg,
+                rgba(255,255,255,.94),
+                rgba(250,238,234,.96)
+            );
+            border: 1px solid rgba(184,111,111,.25);
+            box-shadow: 0 8px 25px rgba(90,50,40,.08);
+        }
+
+        .allergy-checker-icon {
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(184,111,111,.13);
+            border: 1px solid rgba(184,111,111,.23);
+            color: #A66A63;
+            font-size: 28px;
+        }
+
+        .allergy-checker-content {
+            flex: 1;
+        }
+
+        .allergy-checker-title {
+            color: #5A3535;
+            font-family: 'Cinzel', serif;
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .allergy-checker-text {
+            color: #806B66;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .allergy-checker-action {
+            flex-shrink: 0;
+        }
+
+
+        /* =====================================================
+           OFFER SECTION
+        ===================================================== */
+
+        .offer-section {
+            margin-top: 45px;
+            padding: 42px 40px;
+            border-radius: 22px;
+            background: linear-gradient(
+                135deg,
+                rgba(249,235,229,.96),
+                rgba(255,248,243,.97)
+            );
+            border: 1px solid rgba(201,164,92,.25);
+            box-shadow: 0 10px 30px rgba(90,50,40,.07);
+        }
+
+        .offer-small {
+            color: #B88945;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .offer-title {
+            color: #5A3535;
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .offer-text {
+            color: #806B66;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 620px;
+            margin-bottom: 20px;
+        }
+
+
+        /* =====================================================
+           QUICK ACCESS
+        ===================================================== */
+
+        .quick-card {
+            background: rgba(255,255,255,.90);
+            border: 1px solid rgba(201,164,92,.20);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            height: 100%;
+            transition: .3s;
+            box-shadow: 0 6px 18px rgba(90,50,40,.06);
+        }
+
+        .quick-card:hover {
+            transform: translateX(4px);
+            border-color: rgba(184,111,111,.45);
+            box-shadow: 0 9px 24px rgba(90,50,40,.10);
+        }
+
+        .quick-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: rgba(184,111,111,.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A66A63;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .quick-card h6 {
+            color: #5A3535;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .quick-card p {
+            color: #8B7770;
+            margin: 3px 0 0;
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+            background: rgba(250,239,233,.96);
+            border-top: 1px solid rgba(201,164,92,.22);
+            padding: 35px 0;
+            margin-top: 30px;
+            box-shadow: 0 -5px 20px rgba(90,50,40,.04);
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            color: #7C4141;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .footer-text {
+            color: #8B7770;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .footer-link {
+            color: #806B66;
+            font-size: 13px;
+            text-decoration: none;
+            margin-left: 18px;
+            transition: .3s;
+            white-space: nowrap;
+        }
+
+        .footer-link:hover {
+            color: #B86F6F;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast-message {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #5A3535;
+            color: #fff;
+            padding: 13px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.18);
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: .3s;
+            z-index: 9999;
+        }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:1199px) {
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .nav-link {
+                font-size: 12px;
+                padding-left: 6px !important;
+                padding-right: 6px !important;
+            }
+
+            .nav-icon {
+                width: 30px;
+                font-size: 18px;
+            }
+
+        }
+
+        @media(max-width:991px) {
+
+            .navbar-custom {
+                padding: 12px 0;
+            }
+
+            .navbar-collapse {
+                margin-top: 12px;
+                padding-top: 8px;
+                border-top: 1px solid rgba(184,111,111,.12);
+            }
+
+            .navbar-nav {
+                align-items: flex-start !important;
+                flex-wrap: wrap;
+                gap: 3px;
+            }
+
+            .nav-link {
+                font-size: 13px;
+                padding: 7px 0 !important;
+                margin-right: 16px !important;
+            }
+
+            .nav-icon {
+                justify-content: flex-start;
+                margin-left: 0;
+                margin-right: 14px;
+            }
+
+            .hero {
+                min-height: 540px;
+            }
+
+            .hero-title {
+                font-size: 42px;
+            }
+
+            .dashboard-notification-panel {
+                left: 0;
+                right: auto;
+                top: 42px;
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            body {
+                background-attachment: scroll;
+            }
+
+            .hero {
+                min-height: 540px;
+            }
+
+            .hero-content {
+                padding: 55px 0;
+            }
+
+            .hero-title {
+                font-size: 38px;
+            }
+
+            .btn-outline-custom {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            .image-card {
+                height: 200px;
+            }
+
+            .image-card-title {
+                font-size: 18px;
+            }
+
+            .offer-section {
+                padding: 30px 22px;
+            }
+
+            .offer-title {
+                font-size: 26px;
+            }
+
+            .footer-link {
+                margin-left: 0;
+                margin-right: 15px;
+                display: inline-block;
+                margin-top: 10px;
+            }
+
+            .allergy-checker-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px 22px;
+            }
+
+            .allergy-checker-title {
+                font-size: 21px;
+            }
+
+            .allergy-checker-action {
+                width: 100%;
+            }
+
+            .allergy-checker-action .btn-shop {
+                display: block;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<!-- Guest = data-logged-in="false"; logged-in user = data-logged-in="true" -->
+
+<body th:attr="data-user-email=${user != null ? user.email : ''},data-logged-in=${loggedIn}">
+
+
+    <!-- =====================================================
+         NAVBAR
+    ===================================================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+
+        <div class="container">
+
+            <a
+                class="navbar-brand logo"
+                th:href="@{/dashboard}">
+
+                Perfume &amp; Gifting Hub
+
+            </a>
+
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <i
+                    class="bi bi-list"
+                    style="color:#A66A63;font-size:24px;">
+
+                </i>
+
+            </button>
+
+
+            <div
+                class="collapse navbar-collapse"
+                id="navbarMenu">
+
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link active"
+                            th:href="@{/dashboard}">
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/perfumes}">
+
+                            Perfumes
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/mood-finder}">
+
+                            Mood Finder
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/allergy-preferences}">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            Allergy Checker
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/gifting-collection}">
+
+                            Gifts
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/budget-gifts}">
+
+                            Budget Gifts
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/offers}">
+
+                            Offers
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/contact}">
+
+                            Contact
+
+                        </a>
+
+                    </li>
+
+
+                   <li class="nav-item">
+                     <a class="nav-link" th:href="@{/custom-hamper}">Customize Hamper
+					</a>
+					</li>
+
+                    <!-- CUSTOMER OFFER NOTIFICATIONS -->
+
+                    <li class="nav-item notification-nav-item">
+
+                        <div class="notification-wrapper">
+
+                            <button
+                                type="button"
+                                class="nav-icon notification-trigger"
+                                id="dashboardNotificationButton"
+                                aria-label="Offer notifications"
+                                aria-expanded="false"
+                                title="Offer notifications">
+
+                                <i class="bi bi-bell-fill"></i>
+
+                                <span
+                                    class="notification-badge"
+                                    id="dashboardNotificationBadge">0</span>
+
+                            </button>
+
+
+                            <div
+                                class="dashboard-notification-panel"
+                                id="dashboardNotificationPanel">
+
+
+                                <div class="dashboard-notification-heading">
+
+                                    <h5>Notifications</h5>
+
+                                    <span
+                                        class="dashboard-notification-summary"
+                                        id="dashboardNotificationSummary">
+
+                                        Updates
+
+                                    </span>
+
+                                </div>
+
+
+                                <div
+                                    class="dashboard-notification-list"
+                                    id="dashboardNotificationList">
+
+
+                                    <div class="dashboard-notification-empty">
+
+                                        <i class="bi bi-bell"></i>
+
+                                        Checking your notifications...
+
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-icon"
+                            th:href="@{/wishlist}"
+                            title="Wishlist">
+
+                            <i class="bi bi-heart-fill"></i>
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-icon"
+                            th:href="@{/cart}"
+                            title="Shopping Cart">
+
+                            <i class="bi bi-bag-heart-fill"></i>
+
+                            <span
+                                class="cart-badge"
+                                id="cartCount">0</span>
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-icon"
+                            th:href="@{/profile}"
+                            title="Profile">
+
+                            <i class="bi bi-person-circle"></i>
+
+                        </a>
+
+                    </li>
+
+</ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         HERO
+    ===================================================== -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="hero-content">
+
+                <p class="hero-small">
+
+                    Welcome to your fragrance &amp; gifting world
+
+                </p>
+
+
+                <h1 class="hero-title">
+
+                    Discover Your
+
+                    <span>Signature Scent</span>
+
+                </h1>
+
+
+                <p class="hero-text">
+
+                    Explore elegant fragrances, beautiful gifts
+                    and unforgettable collections curated specially for you.
+
+                </p>
+
+
+                <a
+                    th:href="@{/perfumes}"
+                    class="btn btn-shop">
+
+                    <i class="bi bi-bag-heart"></i>
+
+                    Shop Now
+
+                </a>
+
+
+                <a
+                    th:href="@{/mood-finder}"
+                    class="btn btn-outline-custom">
+
+                    Find by Mood
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ===================================================== -->
+
+    <section class="main-section">
+
+        <div class="container">
+
+
+            <!-- EXPLORE CATEGORIES -->
+
+            <div class="text-center">
+
+                <h2 class="section-title">
+                    Explore Categories
+                </h2>
+
+                <p class="section-subtitle">
+                    Find the perfect fragrance for every moment
+                </p>
+
+            </div>
+
+
+            <div class="row g-4 mb-5">
+
+
+                <!-- WOMEN -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/perfumes}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=900&q=90"
+                                alt="Elegant Women's Perfume">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                Fragrance
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Women's Perfume
+                                </div>
+
+                                <p class="image-card-text">
+                                    Elegant &amp; graceful scents
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <!-- MEN -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/perfumes}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=900&q=90"
+                                alt="Men's Perfume">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                Fragrance
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Men's Perfume
+                                </div>
+
+                                <p class="image-card-text">
+                                    Bold &amp; refined fragrances
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <!-- GIFT SETS -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/gifting-collection}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=900&q=90"
+                                alt="Premium Gift Set">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                Gifting
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Gift Sets
+                                </div>
+
+                                <p class="image-card-text">
+                                    Perfect gifts for loved ones
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <!-- PREMIUM -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/perfumes}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=90"
+                                alt="Premium Collection">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                Luxury
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Premium Collection
+                                </div>
+
+                                <p class="image-card-text">
+                                    Luxury scents &amp; exclusives
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- GIFTING COLLECTION -->
+
+            <div id="gifts" class="text-center mt-5">
+
+                <h2 class="section-title">
+                    Gifting Collection
+                </h2>
+
+                <p class="section-subtitle">
+                    Thoughtful gifts for every special occasion
+                </p>
+
+            </div>
+
+
+            <div class="row g-4 mb-5">
+
+
+                <!-- WATCHES -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/gifting-collection}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://setare.com/files/2025/10/b7aad762-5ad0-4164-bc73-e1019a16d668.jpg"
+                                alt="Elegant Men's Watch Gift">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                Gift For Him
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Watches
+                                </div>
+
+                                <p class="image-card-text">
+                                    Stylish gifts for every occasion
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <!-- WALLETS -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/gifting-collection}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://giftsheritage.com/cdn/shop/files/wallet_in_black_box.webp?v=1776886482&amp;width=1445"
+                                alt="Premium Men's Wallet">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                For Him
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Wallets
+                                </div>
+
+                                <p class="image-card-text">
+                                    Premium men's leather wallets
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <!-- BOUQUETS -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/gifting-collection}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://deluxy.it/cdn/shop/collections/rose-rosse-332239.jpg?v=1756481462"
+                                alt="Luxury Red Rose Bouquet">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                Flowers
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Bouquets
+                                </div>
+
+                                <p class="image-card-text">
+                                    Beautiful floral surprises
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <!-- TEDDIES -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/gifting-collection}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&amp;fit=crop&amp;w=900&amp;q=90"
+                                alt="Cute Teddy Bear">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                Cute Gift
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Teddies
+                                </div>
+
+                                <p class="image-card-text">
+                                    Cute gifts for your loved ones
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <!-- JEWELLERY -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/gifting-collection}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&amp;fit=crop&amp;w=900&amp;q=90"
+                                alt="Elegant Jewellery">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                Jewellery
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Jewellery
+                                </div>
+
+                                <p class="image-card-text">
+                                    Elegant pieces to cherish
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <!-- CHOCOLATES -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/gifting-collection}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://hot-spring-img.curema.jp/choclie/1761372731789_wf6ntxzf_vicfmhj9.jpeg"
+                                alt="Luxury Chocolate Gift Box">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                Sweet Gift
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Chocolates
+                                </div>
+
+                                <p class="image-card-text">
+                                    Premium chocolates for every moment
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <!-- HAMPERS -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/custom-hamper}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://www.flowerstationdubai.com/cdn/shop/files/TFS_0918_1adc6b07-930f-4d58-ad96-37e5dcae09a0_grande.jpg?v=1691041907"
+                                alt="Luxury Gift Hamper">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                Special
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Hampers
+                                </div>
+
+                                <p class="image-card-text">
+                                    Curated gifts for special people
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <!-- KEEPSAKES -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <a
+                        th:href="@{/gifting-collection}"
+                        class="image-card-link">
+
+                        <div class="image-card">
+
+                            <img
+                                src="https://images.dunelm.com/30908369.jpg?%24v8srpgrid%24=&amp;img404=noimagedefault"
+                                alt="Personalized Keepsake Photo Frame">
+
+                            <div class="image-overlay"></div>
+
+                            <div class="image-card-label">
+                                Memories
+                            </div>
+
+                            <div class="image-card-content">
+
+                                <div class="image-card-title">
+                                    Keepsakes
+                                </div>
+
+                                <p class="image-card-text">
+                                    Photo frames &amp; customized gifts
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- SMART GIFTING -->
+
+            <div class="text-center mt-5 mb-4">
+
+                <h2 class="section-title">
+                    Smart Gifting
+                </h2>
+
+                <p class="section-subtitle">
+                    Choose your gift according to your mood, budget or personal choice
+                </p>
+
+            </div>
+
+
+            <div class="row g-4 mb-5">
+
+
+                <!-- MOOD -->
+
+                <div class="col-md-4">
+
+                    <div class="smart-gifting-card">
+
+                        <div class="smart-gifting-icon">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+
+                        <h4>Find By Mood</h4>
+
+                        <p>
+                            Feeling romantic, happy, elegant or fresh?
+                            Choose your mood and discover matching fragrances.
+                        </p>
+
+                        <a
+                            th:href="@{/mood-finder}"
+                            class="smart-gifting-btn">
+
+                            Find My Mood
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUDGET -->
+
+                <div class="col-md-4">
+
+                    <div class="smart-gifting-card">
+
+                        <div class="smart-gifting-icon">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+
+                        <h4>Gift By Budget</h4>
+
+                        <p>
+                            Select your budget and get ready-made gifting
+                            combinations with perfume, flowers, chocolates and more.
+                        </p>
+
+                        <div class="budget-mini">
+
+                            <div class="budget-mini-title">
+                                Sample Budgets
+                            </div>
+
+                            <div class="budget-mini-text">
+                                ₹1000 → Perfume + Bouquet + Chocolate<br>
+                                ₹2000 → Perfume + Bouquet + Chocolate + Gift Box<br>
+                                ₹3000 → Premium Hamper
+                            </div>
+
+                        </div>
+
+                        <a
+                            th:href="@{/budget-gifts}"
+                            class="smart-gifting-btn">
+
+                            Explore Gifts
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CREATE GIFT -->
+
+                <div class="col-md-4">
+
+                    <div class="smart-gifting-card">
+
+                        <div class="smart-gifting-icon">
+                            <i class="bi bi-gift-fill"></i>
+                        </div>
+
+                        <h4>Create Your Gift</h4>
+
+                        <p>
+                            Explore jewellery, chocolates, wallets, watches,
+                            flowers, teddies and more.
+                        </p>
+
+                        <a
+                            th:href="@{/gifting-collection}"
+                            class="smart-gifting-btn">
+
+                            Explore Gifting Collection
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ALLERGY CHECKER -->
+
+            <div class="allergy-checker-banner mb-5">
+
+                <div class="allergy-checker-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <div class="allergy-checker-content">
+
+                    <h3 class="allergy-checker-title">
+                        Smart Allergy &amp; Sensitivity Checker
+                    </h3>
+
+                    <p class="allergy-checker-text">
+                        Save your known ingredient sensitivities and compare them
+                        with the available perfume ingredient information. If an
+                        ingredient list is missing, the checker will tell you that
+                        it cannot verify the product. Always check the original
+                        product label before use.
+                    </p>
+
+                </div>
+
+                <div class="allergy-checker-action">
+
+                    <a
+                        th:href="@{/allergy-preferences}"
+                        class="btn btn-shop">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        My Allergy Preferences
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- GIFT BY OCCASION -->
+
+            <div class="offer-section">
+
+                <div class="row align-items-center">
+
+                    <div class="col-md-8">
+
+                        <div class="offer-small">
+                            Gift By Occasion
+                        </div>
+
+                        <h2 class="offer-title">
+                            Make Every Occasion Special
+                        </h2>
+
+                        <p class="offer-text">
+                            Find thoughtful gifts for birthdays,
+                            anniversaries, celebrations and other memorable moments.
+                        </p>
+
+                        <a
+                            th:href="@{/gifting-collection}"
+                            class="btn btn-shop">
+
+                            <i class="bi bi-gift"></i>
+
+                            Explore Gifting Collection
+
+                        </a>
+
+                    </div>
+
+                    <div class="col-md-4 text-md-end mt-4 mt-md-0">
+
+                        <i
+                            class="bi bi-gift-fill"
+                            style="font-size:120px;color:#B86F6F;opacity:.35;">
+
+                        </i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FEATURED FRAGRANCES -->
+
+            <div class="d-flex justify-content-between align-items-end mb-4 mt-5">
+
+                <div>
+
+                    <h2 class="section-title">
+                        Featured Fragrances
+                    </h2>
+
+                    <p class="section-subtitle mb-0">
+                        Handpicked scents for your collection
+                    </p>
+
+                </div>
+
+                <a
+                    th:href="@{/perfumes}"
+                    class="d-none d-md-block"
+                    style="color:#A66A63;text-decoration:none;font-size:13px;">
+
+                    View All
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <div class="row g-4">
+
+
+                <!-- ROSE VELVET -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <div class="product-card">
+
+                        <div class="product-img">
+
+                            <img
+                                src="/images/rose-velvet.jpg"
+                                alt="Rose Velvet Perfume">
+
+                        </div>
+
+                        <div class="product-body">
+
+                            <div class="product-brand">
+                                Signature
+                            </div>
+
+                            <div class="product-name">
+                                Rose Velvet
+                            </div>
+
+                            <div class="product-price">
+                                ₹2,499
+                            </div>
+
+                            <button
+                                type="button"
+                                class="product-btn"
+                                onclick="addProductToCart(
+                                    'rose-velvet',
+                                    'Rose Velvet',
+                                    'Perfume',
+                                    2499,
+                                    '/images/rose-velvet.jpg'
+                                )">
+
+                                <i class="bi bi-bag-plus"></i>
+
+                                Add to Cart
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- MIDNIGHT OUD -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <div class="product-card">
+
+                        <div class="product-img">
+
+                            <img
+                                src="/images/midnight-oud.jpg"
+                                alt="Midnight Oud Perfume">
+
+                        </div>
+
+                        <div class="product-body">
+
+                            <div class="product-brand">
+                                Premium
+                            </div>
+
+                            <div class="product-name">
+                                Midnight Oud
+                            </div>
+
+                            <div class="product-price">
+                                ₹3,199
+                            </div>
+
+                            <button
+                                type="button"
+                                class="product-btn"
+                                onclick="addProductToCart(
+                                    'midnight-oud',
+                                    'Midnight Oud',
+                                    'Perfume',
+                                    3199,
+                                    '/images/midnight-oud.jpg'
+                                )">
+
+                                <i class="bi bi-bag-plus"></i>
+
+                                Add to Cart
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BLUSH BLOOM -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <div class="product-card">
+
+                        <div class="product-img">
+
+                            <img
+                                src="/images/blush-bloom.jpg"
+                                alt="Blush Bloom Perfume">
+
+                        </div>
+
+                        <div class="product-body">
+
+                            <div class="product-brand">
+                                Floral
+                            </div>
+
+                            <div class="product-name">
+                                Blush Bloom
+                            </div>
+
+                            <div class="product-price">
+                                ₹2,799
+                            </div>
+
+                            <button
+                                type="button"
+                                class="product-btn"
+                                onclick="addProductToCart(
+                                    'blush-bloom',
+                                    'Blush Bloom',
+                                    'Perfume',
+                                    2799,
+                                    '/images/blush-bloom.jpg'
+                                )">
+
+                                <i class="bi bi-bag-plus"></i>
+
+                                Add to Cart
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ROYAL ESSENCE -->
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <div class="product-card">
+
+                        <div class="product-img">
+
+                            <img
+                                src="/images/royal-essence.jpg"
+                                alt="Royal Essence Perfume">
+
+                        </div>
+
+                        <div class="product-body">
+
+                            <div class="product-brand">
+                                Luxury
+                            </div>
+
+                            <div class="product-name">
+                                Royal Essence
+                            </div>
+
+                            <div class="product-price">
+                                ₹3,499
+                            </div>
+
+                            <button
+                                type="button"
+                                class="product-btn"
+                                onclick="addProductToCart(
+                                    'royal-essence',
+                                    'Royal Essence',
+                                    'Perfume',
+                                    3499,
+                                    '/images/royal-essence.jpg'
+                                )">
+
+                                <i class="bi bi-bag-plus"></i>
+
+                                Add to Cart
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- SPECIAL OFFER -->
+
+            <div id="offers" class="offer-section">
+
+                <div class="row align-items-center">
+
+                    <div class="col-md-8">
+
+                        <div class="offer-small">
+                            Special Offer
+                        </div>
+
+                        <h2 class="offer-title">
+                            Make Every Moment Fragrant
+                        </h2>
+
+                        <p class="offer-text">
+                            Discover selected fragrances and gifting collections
+                            crafted to make every occasion special.
+                        </p>
+
+                        <a
+                            th:href="@{/offers}"
+                            class="btn btn-shop">
+
+                            Explore Gift Offers
+
+                        </a>
+
+                    </div>
+
+                    <div class="col-md-4 text-md-end mt-4 mt-md-0">
+
+                        <i
+                            class="bi bi-stars"
+                            style="font-size:120px;color:#C9A45C;opacity:.45;">
+
+                        </i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUICK ACCESS -->
+
+            <div class="mt-5">
+
+                <h2 class="section-title mb-4">
+                    Quick Access
+                </h2>
+
+                <div class="row g-3">
+
+
+                    <div class="col-md-3">
+
+                        <a
+                            th:href="@{/profile}"
+                            class="quick-card">
+
+                            <div class="quick-icon">
+                                <i class="bi bi-person"></i>
+                            </div>
+
+                            <div>
+
+                                <h6>My Profile</h6>
+
+                                <p>Manage your account</p>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <div class="col-md-3">
+
+                        <a
+                            th:href="@{/orders}"
+                            class="quick-card">
+
+                            <div class="quick-icon">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+
+                            <div>
+
+                                <h6>My Orders</h6>
+
+                                <p>Track your purchases</p>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <div class="col-md-3">
+
+                        <a
+                            th:href="@{/cart}"
+                            class="quick-card">
+
+                            <div class="quick-icon">
+                                <i class="bi bi-cart3"></i>
+                            </div>
+
+                            <div>
+
+                                <h6>Shopping Cart</h6>
+
+                                <p>View your selected items</p>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <div class="col-md-3">
+
+                        <a
+                            th:href="@{/contact}"
+                            class="quick-card">
+
+                            <div class="quick-icon">
+                                <i class="bi bi-headset"></i>
+                            </div>
+
+                            <div>
+
+                                <h6>Support / Contact</h6>
+
+                                <p>Need help with your gift?</p>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+
+                <div class="col-md-6">
+
+                    <div class="footer-logo">
+                        Perfume &amp; Gifting Hub
+                    </div>
+
+                    <div class="footer-text">
+                        Luxury fragrances &amp; beautiful gifts,
+                        all in one place.
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6 text-md-end">
+
+                    <a
+                        th:href="@{/mood-finder}"
+                        class="footer-link">
+
+                        Mood Finder
+
+                    </a>
+
+                    <a
+                        th:href="@{/allergy-preferences}"
+                        class="footer-link">
+
+                        Allergy Checker
+
+                    </a>
+
+                    <a
+                        th:href="@{/gifting-collection}"
+                        class="footer-link">
+
+                        Gifts
+
+                    </a>
+
+                    <a
+                        th:href="@{/budget-gifts}"
+                        class="footer-link">
+
+                        Budget Gifts
+
+                    </a>
+
+                    <a
+                        th:href="@{/custom-hamper}"
+                        class="footer-link">
+
+                        Custom Hamper
+
+                    </a>
+
+                    <a
+                        th:href="@{/offers}"
+                        class="footer-link">
+
+                        Offers
+
+                    </a>
+
+                    <a
+                        th:href="@{/contact}"
+                        class="footer-link">
+
+                        Contact
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- TOAST -->
+
+    <div
+        id="toastMessage"
+        class="toast-message"
+        role="status"
+        aria-live="polite">
+
+        ✓ Added to Cart
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* =====================================================
+           LOGIN CHECK
+        ===================================================== */
+
+        function requireLogin() {
+
+            const loggedIn =
+                document.body.getAttribute("data-logged-in");
+
+
+            if (loggedIn !== "true") {
+
+                alert(
+                    "Please login to add products to your cart."
+                );
+
+                window.location.href =
+                    "/login?returnTo=" +
+                    encodeURIComponent(
+                        window.location.pathname +
+                        window.location.search
+                    );
+
+                return false;
+
+            }
+
+            return true;
+
+        }
+
+
+
+        /* =====================================================
+           SAFE CART READER
+        ===================================================== */
+
+        function getDashboardCart() {
+
+            try {
+
+                const storedCart = JSON.parse(
+                    localStorage.getItem("giftCart")
+                );
+
+                return Array.isArray(storedCart)
+                    ? storedCart
+                    : [];
+
+            } catch (error) {
+
+                return [];
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           ADD PRODUCT TO CART
+        ===================================================== */
+
+        function addProductToCart(
+            id,
+            name,
+            category,
+            price,
+            image
+        ) {
+
+            if (!requireLogin()) {
+                return;
+            }
+
+
+            if (
+                typeof window.confirmPerfumeAllergy === "function" &&
+                !window.confirmPerfumeAllergy(name)
+            ) {
+
+                return;
+
+            }
+
+
+            const cart = getDashboardCart();
+
+
+            const existing = cart.find(function(item) {
+
+                return item.id === id;
+
+            });
+
+
+            if (existing) {
+
+                existing.quantity =
+                    Number(existing.quantity || 0) + 1;
+
+            } else {
+
+                cart.push({
+
+                    id: id,
+
+                    name: name,
+
+                    category: category,
+
+                    price: Number(price),
+
+                    image: image,
+
+                    type: "perfume",
+
+                    quantity: 1
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "giftCart",
+                JSON.stringify(cart)
+            );
+
+
+            updateCartCount();
+
+            showToast();
+
+        }
+
+
+
+        /* =====================================================
+           UPDATE CART COUNT
+        ===================================================== */
+
+        function updateCartCount() {
+
+            const cart = getDashboardCart();
+
+
+            const count = cart.reduce(function(total, item) {
+
+                return total + (Number(item.quantity) || 0);
+
+            }, 0);
+
+
+            const badge = document.getElementById("cartCount");
+
+
+            if (!badge) {
+                return;
+            }
+
+
+            badge.textContent = count;
+
+            badge.style.display = count > 0 ? "flex" : "none";
+
+        }
+
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        function showToast(message) {
+
+            const toast = document.getElementById("toastMessage");
+
+
+            if (!toast) {
+                return;
+            }
+
+
+            if (message) {
+                toast.textContent = message;
+            } else {
+                toast.textContent = "✓ Added to Cart";
+            }
+
+
+            toast.classList.add("show");
+
+
+            clearTimeout(window.dashboardToastTimer);
+
+
+            window.dashboardToastTimer = setTimeout(function() {
+
+                toast.classList.remove("show");
+
+            }, 1800);
+
+        }
+
+
+
+        /* =====================================================
+           CUSTOMER OFFER NOTIFICATIONS
+        ===================================================== */
+
+        function escapeNotificationHtml(value) {
+
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+
+        function renderDashboardNotifications(notifications) {
+
+            const list = document.getElementById(
+                "dashboardNotificationList"
+            );
+
+
+            if (!list) {
+                return;
+            }
+
+
+            if (
+                !Array.isArray(notifications) ||
+                notifications.length === 0
+            ) {
+
+                list.innerHTML = `
+
+                    <div class="dashboard-notification-empty">
+
+                        <i class="bi bi-bell"></i>
+
+                        No new notifications.
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+
+            list.innerHTML = notifications.map(function(notification) {
+
+                const id = Number(notification.id);
+
+
+                const title = escapeNotificationHtml(
+                    notification.title || "New Offer"
+                );
+
+
+                const message = escapeNotificationHtml(
+                    notification.message || "A special offer is available."
+                );
+
+
+                const isRead =
+                    notification.read === true ||
+                    notification.read === "true";
+
+
+
+                return `
+
+                    <div class="dashboard-notification-item ${isRead ? "" : "unread"}">
+
+
+                        <div class="dashboard-notification-item-icon">
+
+                            <i class="bi bi-gift-fill"></i>
+
+                        </div>
+
+
+
+                        <div class="dashboard-notification-item-content">
+
+
+                            <strong>
+
+                                ${title}
+
+                            </strong>
+
+
+
+                            <p>
+
+                                ${message}
+
+                            </p>
+
+
+
+                            ${
+                                !isRead
+
+                                ? `
+
+                                    <button
+                                        type="button"
+                                        class="dashboard-mark-read-btn"
+                                        onclick="markDashboardNotificationRead(${id})">
+
+                                        Mark as read
+
+                                    </button>
+
+                                `
+
+                                : ""
+
+                            }
+
+
+                        </div>
+
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+        }
+
+
+
+        /* =====================================================
+           LOAD NOTIFICATIONS
+        ===================================================== */
+
+        async function loadDashboardNotifications() {
+
+            const badge = document.getElementById(
+                "dashboardNotificationBadge"
+            );
+
+
+            const summary = document.getElementById(
+                "dashboardNotificationSummary"
+            );
+
+
+            if (!badge || !summary) {
+                return;
+            }
+
+
+            try {
+
+                /*
+                 * Do not rely on a dashboard model flag to decide
+                 * whether to fetch notifications.
+                 *
+                 * The backend checks the actual login session.
+                 */
+
+                const response = await fetch(
+                    "/api/customer-notifications",
+                    {
+                        method: "GET",
+
+                        headers: {
+                            "Accept": "application/json"
+                        },
+
+                        credentials: "same-origin",
+
+                        cache: "no-store"
+                    }
+                );
+
+
+
+                if (response.status === 401) {
+
+                    badge.classList.remove("show");
+
+                    summary.textContent = "Login required";
+
+
+                    const list = document.getElementById(
+                        "dashboardNotificationList"
+                    );
+
+
+                    if (list) {
+
+                        list.innerHTML = `
+
+                            <div class="dashboard-notification-empty">
+
+                                <i class="bi bi-person-lock"></i>
+
+                                Please log in to view your notifications.
+
+                            </div>
+
+                        `;
+
+                    }
+
+                    return;
+
+                }
+
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Could not load customer notifications."
+                    );
+
+                }
+
+
+
+                const data = await response.json();
+
+
+                const unreadCount = Math.max(
+                    0,
+                    Number(data.unreadCount || 0)
+                );
+
+
+
+                badge.textContent =
+                    unreadCount > 99 ? "99+" : String(unreadCount);
+
+
+                badge.classList.toggle(
+                    "show",
+                    unreadCount > 0
+                );
+
+
+
+                summary.textContent =
+                    unreadCount > 0
+                        ? unreadCount + " unread"
+                        : "All caught up";
+
+
+
+                renderDashboardNotifications(
+                    data.notifications || []
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Dashboard notifications could not be loaded:",
+                    error
+                );
+
+
+                summary.textContent = "Unavailable";
+
+
+                const list = document.getElementById(
+                    "dashboardNotificationList"
+                );
+
+
+                if (list) {
+
+                    list.innerHTML = `
+
+                        <div class="dashboard-notification-empty">
+
+                            <i class="bi bi-exclamation-circle"></i>
+
+                            Notifications could not load.
+                            Please refresh and try again.
+
+                        </div>
+
+                    `;
+
+                }
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           MARK NOTIFICATION AS READ
+        ===================================================== */
+
+        async function markDashboardNotificationRead(id) {
+
+            try {
+
+                const response = await fetch(
+                    "/api/customer-notifications/" +
+                    encodeURIComponent(id) +
+                    "/read",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Accept": "application/json"
+                        },
+
+                        credentials: "same-origin"
+                    }
+                );
+
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Could not mark notification as read."
+                    );
+
+                }
+
+
+
+                await loadDashboardNotifications();
+
+
+
+                showToast(
+                    "Notification marked as read."
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Could not mark notification as read:",
+                    error
+                );
+
+
+                showToast(
+                    "Could not update notification. Please try again."
+                );
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           NOTIFICATION BELL CLICK
+        ===================================================== */
+
+        function setupDashboardNotificationPanel() {
+
+            const button = document.getElementById(
+                "dashboardNotificationButton"
+            );
+
+
+            const panel = document.getElementById(
+                "dashboardNotificationPanel"
+            );
+
+
+            if (!button || !panel) {
+                return;
+            }
+
+
+
+            button.addEventListener("click", function(event) {
+
+                event.stopPropagation();
+
+
+                const isOpen = panel.classList.toggle("open");
+
+
+                button.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+
+                if (isOpen) {
+
+                    loadDashboardNotifications();
+
+                }
+
+            });
+
+
+
+            panel.addEventListener("click", function(event) {
+
+                event.stopPropagation();
+
+            });
+
+
+
+            document.addEventListener("click", function() {
+
+                panel.classList.remove("open");
+
+
+                button.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        }
+
+
+
+        /* =====================================================
+           PAGE LOAD
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                updateCartCount();
+
+                setupDashboardNotificationPanel();
+
+                loadDashboardNotifications();
+
+
+                /*
+                 * Refresh the notification badge every 30 seconds.
+                 */
+
+                window.dashboardNotificationTimer = setInterval(
+                    loadDashboardNotifications,
+                    30000
+                );
+
+            }
+        );
+
+    </script>
+
+
+
+    <!-- SMART ALLERGY CHECKER -->
+
+    <script src="/js/allergy-checker.js"></script>
+
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+
+    </script>
+
+<th:block th:replace="~{common/ai-chatbot :: chatbot}"></th:block>
+</body>
+
+</html>

@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Custom Hamper | Perfume & Gifting Hub</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+      rel="stylesheet">
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(255,250,246,0.82),
+            rgba(255,244,238,0.88)
+        ),
+        url('/images/login-page.png')
+        center center / cover fixed no-repeat;
+
+    color:#4A2929;
+
+    min-height:100vh;
+}
+
+
+/* NAVBAR */
+
+.navbar-custom{
+
+    background:rgba(255,250,246,0.96);
+
+    border-bottom:1px solid rgba(184,111,111,0.20);
+
+    padding:14px 0;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    backdrop-filter:blur(14px);
+
+    box-shadow:0 4px 18px rgba(90,50,40,0.07);
+}
+
+
+.logo{
+
+    font-family:'Cinzel',serif;
+
+    color:#7C4141 !important;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-decoration:none;
+}
+
+
+.nav-link{
+
+    color:#654C46 !important;
+
+    margin-left:18px;
+
+    font-size:14px;
+
+    font-weight:500;
+
+    text-decoration:none;
+}
+
+
+.nav-link:hover{
+
+    color:#B86F6F !important;
+}
+
+
+.nav-icon{
+
+    color:#A66A63;
+
+    font-size:20px;
+
+    margin-left:18px;
+
+    text-decoration:none;
+}
+
+
+/* HEADER */
+
+.page-header{
+
+    text-align:center;
+
+    padding:55px 20px 28px;
+}
+
+
+.page-header h1{
+
+    font-family:'Cinzel',serif;
+
+    color:#5A3535;
+
+    font-size:38px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+}
+
+
+.page-header p{
+
+    color:#806B66;
+
+    font-size:14px;
+
+    max-width:700px;
+
+    margin:auto;
+
+    line-height:1.8;
+}
+
+
+/* FORM */
+
+.form-box{
+
+    max-width:950px;
+
+    margin:auto;
+
+    background:rgba(255,255,255,0.94);
+
+    border:1px solid rgba(201,164,92,0.25);
+
+    border-radius:20px;
+
+    padding:35px;
+
+    box-shadow:
+        0 8px 30px rgba(90,50,40,0.09);
+}
+
+
+.section-title{
+
+    font-family:'Cinzel',serif;
+
+    color:#5A3535;
+
+    font-size:22px;
+
+    margin-bottom:20px;
+}
+
+
+label{
+
+    color:#654C46;
+
+    font-size:13px;
+
+    font-weight:500;
+
+    margin-bottom:7px;
+}
+
+
+.form-control,
+.form-select{
+
+    background:#FFF9F5;
+
+    border:1px solid rgba(184,111,111,0.25);
+
+    color:#5A3535;
+
+    border-radius:9px;
+
+    padding:11px 13px;
+
+    font-size:13px;
+}
+
+
+.form-control:focus,
+.form-select:focus{
+
+    background:#FFF9F5;
+
+    color:#5A3535;
+
+    border-color:#C98278;
+
+    box-shadow:
+        0 0 0 0.15rem rgba(201,130,120,0.12);
+}
+
+
+.form-control::placeholder{
+
+    color:#A18A84;
+}
+
+
+.form-select option{
+
+    background:#FFF9F5;
+
+    color:#5A3535;
+}
+
+
+.submit-btn{
+
+    background:linear-gradient(
+        135deg,
+        #B86F6F,
+        #D49A91
+    );
+
+    color:white;
+
+    border:none;
+
+    padding:12px 28px;
+
+    border-radius:8px;
+
+    font-weight:600;
+
+    font-size:13px;
+
+    transition:0.3s;
+}
+
+
+.submit-btn:hover{
+
+    background:#9E5959;
+
+    color:white;
+
+    transform:translateY(-2px);
+}
+
+
+.info-box{
+
+    margin-top:25px;
+
+    padding:18px;
+
+    border-radius:12px;
+
+    background:rgba(184,111,111,0.08);
+
+    border:1px solid rgba(184,111,111,0.14);
+
+    color:#806B66;
+
+    font-size:13px;
+
+    line-height:1.7;
+}
+
+
+.success-box{
+
+    max-width:950px;
+
+    margin:0 auto 25px;
+
+    background:rgba(184,111,111,0.09);
+
+    border:1px solid rgba(184,111,111,0.30);
+
+    border-radius:15px;
+
+    padding:20px;
+
+    text-align:center;
+}
+
+
+.success-box h4{
+
+    color:#7C4141;
+
+    font-size:20px;
+}
+
+
+.success-box p{
+
+    color:#806B66;
+
+    font-size:13px;
+
+    margin:0;
+}
+
+
+/* FOOTER */
+
+.footer{
+
+    background:rgba(250,239,233,0.96);
+
+    border-top:1px solid rgba(201,164,92,0.22);
+
+    padding:30px;
+
+    margin-top:60px;
+
+    text-align:center;
+
+    color:#8B7770;
+
+    font-size:13px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .nav-link{
+
+        margin-left:0;
+
+        margin-top:8px;
+    }
+
+    .nav-icon{
+
+        margin-left:10px;
+
+        margin-top:8px;
+    }
+
+    .page-header h1{
+
+        font-size:30px;
+    }
+
+    .form-box{
+
+        padding:24px 18px;
+    }
+
+}
+
+/* NAVBAR SINGLE LINE FIX */
+
+.navbar-custom .container {
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.navbar-custom .navbar-collapse {
+    flex-wrap: nowrap;
+}
+
+.navbar-custom .navbar-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0;
+}
+
+.navbar-custom .nav-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.navbar-custom .nav-link {
+    white-space: nowrap;
+    margin-left: 0 !important;
+    padding: 7px 8px !important;
+    font-size: 15px;
+}
+
+.navbar-custom .nav-icon {
+    margin-left: 10px;
+    margin-right: 5px;
+    flex-shrink: 0;
+}
+
+.navbar-custom .logo {
+    font-size: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+@media (min-width: 992px) {
+    .navbar-custom .navbar-collapse {
+        justify-content: flex-end;
+    }
+}
+</style>
+
+</head>
+
+
+<body>
+<div class="container mt-3" th:if="${successMessage}"><div class="alert alert-success" th:text="${successMessage}"></div></div>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+
+<div class="container">
+
+<a class="navbar-brand logo"
+   th:href="@{/dashboard}">
+
+    Perfume & Gifting Hub
+
+</a>
+
+
+<button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu">
+
+    <i class="bi bi-list"
+       style="color:#A66A63;font-size:25px;">
+    </i>
+
+</button>
+
+
+<div class="collapse navbar-collapse"
+     id="navbarMenu">
+
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+
+<li class="nav-item">
+<a class="nav-link"
+   th:href="@{/dashboard}">
+    Home
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link"
+   th:href="@{/perfumes}">
+    Perfumes
+</a>
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link"
+   th:href="@{/mood-finder}">
+    Mood Finder
+</a>
+</li>
+<li class="nav-item"><a class="nav-link" th:href="@{/allergy-preferences}">Allergy Checker</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/gifting-collection}">Gifts</a></li>
+<li class="nav-item">
+
+<a class="nav-link"
+   th:href="@{/budget-gifts}">
+
+   Budget Gifts
+
+</a>
+
+</li>
+
+<li class="nav-item"><a class="nav-link" th:href="@{/offers}">Offers</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact</a></li>
+<li class="nav-item">
+
+<a class="nav-link"
+   th:href="@{/custom-hamper}">
+
+    Custom Hamper
+
+</a>
+
+</li>
+ <li class="nav-item">
+                    <a class="nav-icon"
+                       th:href="@{/wishlist}"
+                       title="Wishlist">
+
+                        <i class="bi bi-heart-fill"></i>
+
+                    </a>
+                </li>
+
+<li class="nav-item">
+
+<a class="nav-icon"
+   th:href="@{/cart}">
+
+    <i class="bi bi-bag-heart-fill"></i>
+
+</a>
+
+</li>
+
+ <li class="nav-item">
+                    <a class="nav-icon"
+                       th:href="@{/profile}"
+                       title="My Profile">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+                </li>
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+
+<!-- HEADER -->
+
+<section class="page-header">
+
+<h1>
+    Create Your Custom Hamper
+</h1>
+
+<p>
+    Create a personalized gift by selecting your
+    budget, occasion, perfume, flowers, chocolates
+    and extra gifts.
+</p>
+
+</section>
+
+
+<!-- SUCCESS -->
+
+<div class="success-box"
+     th:if="${submitted}">
+
+<h4>
+
+    <i class="bi bi-check-circle"></i>
+
+    Custom Hamper Request Submitted
+
+</h4>
+
+<p>
+
+Thank you <strong th:text="${name}">
+    Customer
+</strong>.
+
+Your request has been received successfully.
+
+</p>
+
+</div>
+
+
+<!-- FORM -->
+
+<div class="container">
+
+<div class="form-box">
+
+
+<form th:action="@{/custom-hamper}"
+      method="post">
+
+
+<h4 class="section-title">
+
+    Customer Details
+
+</h4>
+
+
+<div class="row g-4">
+
+
+<div class="col-md-4">
+
+<label>
+    Full Name
+</label>
+
+<input
+    type="text"
+    name="name"
+    class="form-control"
+    placeholder="Enter your name"
+    required>
+
+</div>
+
+
+<div class="col-md-4">
+
+<label>
+    Email
+</label>
+
+<input
+    type="email"
+    name="email"
+    class="form-control"
+    placeholder="Enter your email"
+    required>
+
+</div>
+
+
+<div class="col-md-4">
+
+<label>
+    Phone Number
+</label>
+
+<input
+    type="text"
+    name="phone"
+    class="form-control"
+    placeholder="Enter phone number"
+    required>
+
+</div>
+
+
+</div>
+
+
+<hr class="my-5">
+
+
+<h4 class="section-title">
+
+    Hamper Requirements
+
+</h4>
+
+
+<div class="row g-4">
+
+
+<div class="col-md-4">
+
+<label>
+    Budget
+</label>
+
+<select
+    name="budget"
+    class="form-select"
+    required>
+
+<option value="">
+    Select Budget
+</option>
+
+<option value="₹1000">
+    ₹1000
+</option>
+
+<option value="₹2000">
+    ₹2000
+</option>
+
+<option value="₹3000">
+    ₹3000
+</option>
+
+<option value="₹5000+">
+    ₹5000+
+</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-4">
+
+<label>
+    Occasion
+</label>
+
+<select
+    name="occasion"
+    class="form-select"
+    required>
+
+<option value="">
+    Select Occasion
+</option>
+
+<option value="Birthday">
+    Birthday
+</option>
+
+<option value="Anniversary">
+    Anniversary
+</option>
+
+<option value="Wedding">
+    Wedding
+</option>
+
+<option value="Valentine">
+    Valentine's Day
+</option>
+
+<option value="Festival">
+    Festival
+</option>
+
+<option value="Other">
+    Other
+</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-4">
+
+<label>
+    Mood
+</label>
+
+<select
+    name="mood"
+    class="form-select">
+
+<option value="">
+    Select Mood
+</option>
+
+<option value="Romantic">
+    Romantic
+</option>
+
+<option value="Happy">
+    Happy
+</option>
+
+<option value="Elegant">
+    Elegant
+</option>
+
+<option value="Energetic">
+    Energetic
+</option>
+
+<option value="Fresh">
+    Fresh
+</option>
+
+<option value="Comfort">
+    Comfort
+</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-6">
+
+<label>
+    Perfume Preference
+</label>
+
+<select
+    name="perfume"
+    class="form-select">
+
+<option value="">
+    Select Perfume
+</option>
+
+<option value="Rose Velvet">
+    Rose Velvet
+</option>
+
+<option value="Midnight Oud">
+    Midnight Oud
+</option>
+
+<option value="Blush Bloom">
+    Blush Bloom
+</option>
+
+<option value="Royal Essence">
+    Royal Essence
+</option>
+
+<option value="Blossom Mist">
+    Blossom Mist
+</option>
+
+<option value="Velvet Noir">
+    Velvet Noir
+</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-6">
+
+<label>
+    Chocolate Preference
+</label>
+
+<select
+    name="chocolate"
+    class="form-select">
+
+<option value="">
+    Select Chocolate
+</option>
+
+<option value="Milk Chocolate">
+    Milk Chocolate
+</option>
+
+<option value="Dark Chocolate">
+    Dark Chocolate
+</option>
+
+<option value="Assorted Chocolate Box">
+    Assorted Chocolate Box
+</option>
+
+<option value="Premium Chocolate Box">
+    Premium Chocolate Box
+</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-6">
+
+<label>
+    Flower Preference
+</label>
+
+<select
+    name="flowers"
+    class="form-select">
+
+<option value="">
+    Select Flowers
+</option>
+
+<option value="Rose Bouquet">
+    Rose Bouquet
+</option>
+
+<option value="Mixed Flowers">
+    Mixed Flowers
+</option>
+
+<option value="Premium Bouquet">
+    Premium Bouquet
+</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-6">
+
+<label>
+    Extra Gift
+</label>
+
+<select
+    name="extraGift"
+    class="form-select">
+
+<option value="">
+    Select Extra Gift
+</option>
+
+<option value="Greeting Card">
+    Greeting Card
+</option>
+
+<option value="Photo Frame">
+    Photo Frame
+</option>
+
+<option value="Soft Toy">
+    Soft Toy
+</option>
+
+<option value="Gift Box">
+    Gift Box
+</option>
+
+<option value="No Extra Gift">
+    No Extra Gift
+</option>
+
+</select>
+
+</div>
+
+
+<div class="col-12">
+
+<label>
+    Special Message / Custom Request
+</label>
+
+<textarea
+    name="message"
+    class="form-control"
+    rows="5"
+    placeholder="Write your special message or custom requirement...">
+</textarea>
+
+</div>
+
+
+</div>
+
+
+<div class="text-center mt-5">
+
+<button
+    type="submit"
+    class="submit-btn">
+
+    <i class="bi bi-gift"></i>
+
+    Submit Custom Hamper Request
+
+</button>
+
+</div>
+
+
+<div class="info-box">
+
+<strong>
+    How Custom Hamper Works
+</strong>
+
+<br><br>
+
+1. Select your budget and occasion.<br>
+
+2. Choose perfume, chocolates, flowers and extra gift.<br>
+
+3. Add your special message or custom requirement.<br>
+
+4. Submit the request for customization.
+
+</div>
+
+
+</form>
+
+</div>
+
+</div>
+
+
+<footer class="footer">
+
+© 2026 Perfume & Gifting Hub
+| Luxury Fragrances & Beautiful Gifts
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+
+</html>

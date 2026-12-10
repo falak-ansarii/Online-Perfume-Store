@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Register | Perfume & Gifting Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+
+            background:
+                linear-gradient(
+                    rgba(255, 248, 240, 0.45),
+                    rgba(250, 235, 225, 0.55)
+                ),
+                url('/images/login-page.png')
+                center center / cover no-repeat fixed;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 500px;
+
+            padding: 30px 35px;
+
+            background: rgba(255, 250, 245, 0.94);
+
+            border-radius: 22px;
+
+            border: 1px solid rgba(190, 145, 70, 0.55);
+
+            box-shadow:
+                0 18px 50px rgba(90, 55, 30, 0.20),
+                0 4px 15px rgba(190, 145, 70, 0.10);
+
+            backdrop-filter: blur(12px);
+        }
+
+        .brand {
+            font-family: 'Cinzel', serif;
+            color: #8A5A20;
+
+            font-size: 28px;
+            font-weight: 700;
+
+            text-align: center;
+            letter-spacing: 1px;
+
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            color: #8C7568;
+            font-size: 13px;
+
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .form-label {
+            color: #59463A;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            height: 45px;
+
+            background: #FFFDFB;
+            border: 1px solid #D8C2AE;
+
+            color: #4D3A30;
+            border-radius: 8px;
+
+            box-shadow: none;
+        }
+
+        .form-control::placeholder {
+            color: #AA9990;
+        }
+
+        .form-control:focus {
+            background: #FFFDFB;
+            color: #4D3A30;
+
+            border-color: #B88945;
+
+            box-shadow: 0 0 0 3px rgba(184, 137, 69, 0.12);
+        }
+
+        .register-card textarea.form-control {
+            height: 65px;
+            resize: none;
+        }
+
+        .form-check-input {
+            background-color: #FFFDFB;
+            border: 1px solid #C9B29F;
+        }
+
+        .form-check-input:checked {
+            background-color: #B88945;
+            border-color: #B88945;
+        }
+
+        .form-check-label {
+            color: #69564B;
+            font-size: 13px;
+        }
+
+        a {
+            color: #9A6A28;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            color: #684514;
+            text-decoration: underline;
+        }
+
+        .btn-register {
+            height: 46px;
+
+            background: linear-gradient(
+                135deg,
+                #B88945,
+                #D4AA63
+            );
+
+            color: #fff;
+            font-weight: 600;
+
+            border: none;
+            border-radius: 8px;
+
+            transition: 0.3s;
+        }
+
+        .btn-register:hover {
+            background: linear-gradient(
+                135deg,
+                #9B6B2D,
+                #C99A50
+            );
+
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .login-text {
+            color: #79675C;
+            font-size: 13px;
+        }
+
+        .password-help {
+            color: #79675C;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 15px;
+                background-position: center center;
+            }
+
+            .register-card {
+                max-width: 100%;
+                padding: 25px 22px;
+                border-radius: 18px;
+            }
+
+            .brand {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-card">
+
+    <h2 class="brand">
+        PERFUME & GIFTING HUB
+    </h2>
+
+    <p class="tagline">
+        Create Your Luxury Account
+    </p>
+
+
+    <!-- ERROR MESSAGE -->
+
+    <div th:if="${error}"
+         class="alert alert-danger small"
+         role="alert"
+         th:text="${error}">
+    </div>
+
+
+    <!-- REGISTRATION FORM -->
+
+    <form th:action="@{/register}"
+          th:object="${user}"
+          method="post">
+
+        <!-- FULL NAME -->
+
+        <div class="mb-3">
+
+            <label class="form-label" for="fullName">
+                Full Name
+            </label>
+
+            <input type="text"
+                   id="fullName"
+                   th:field="*{fullName}"
+                   class="form-control"
+                   placeholder="Enter Full Name"
+                   pattern="[A-Za-z]+([ A-Za-z]*)"
+                   required>
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="mb-3">
+
+            <label class="form-label" for="email">
+                Gmail Address
+            </label>
+
+            <input type="email"
+                   id="email"
+                   th:field="*{email}"
+                   class="form-control"
+                   placeholder="Enter your Gmail address"
+                   pattern="[A-Za-z0-9._%+-]+@gmail\.com"
+                   title="Please enter a Gmail address ending with @gmail.com"
+                   required>
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="mb-3">
+
+            <label class="form-label" for="password">
+                Password
+            </label>
+
+            <input type="password"
+                   id="password"
+                   th:field="*{password}"
+                   class="form-control"
+                   placeholder="Create Password"
+                   minlength="8"
+                   pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+                   title="Use at least 8 characters, one capital letter, one number and one special character."
+                   required>
+
+            <div class="password-help">
+                Minimum 8 characters, one capital letter,
+                one number and one special character.
+            </div>
+
+        </div>
+
+
+        <!-- PHONE -->
+
+        <div class="mb-3">
+
+            <label class="form-label" for="phone">
+                Phone Number
+            </label>
+
+            <input type="tel"
+                   id="phone"
+                   th:field="*{phone}"
+                   class="form-control"
+                   placeholder="Enter 10-digit phone number"
+                   pattern="[0-9]{10}"
+                   maxlength="10">
+
+        </div>
+
+
+        <!-- ADDRESS -->
+
+        <div class="mb-4">
+
+            <label class="form-label" for="address">
+                Address
+            </label>
+
+            <textarea id="address"
+                      th:field="*{address}"
+                      class="form-control"
+                      placeholder="Enter Address"></textarea>
+
+        </div>
+
+
+        <!-- TERMS -->
+
+        <div class="form-check mb-4">
+
+            <input class="form-check-input"
+                   type="checkbox"
+                   id="terms"
+                   required>
+
+            <label class="form-check-label"
+                   for="terms">
+
+                I agree to the
+                <a href="#" onclick="return false;">
+                    Terms & Conditions
+                </a>
+
+            </label>
+
+        </div>
+
+
+        <!-- REGISTER BUTTON -->
+
+        <div class="d-grid mb-3">
+
+            <button type="submit"
+                    class="btn btn-register">
+
+                <i class="bi bi-envelope-check-fill"></i>
+
+                Send Verification OTP
+
+            </button>
+
+        </div>
+
+
+        <!-- LOGIN LINK -->
+
+        <div class="text-center mt-3">
+
+            <span class="login-text">
+                Already have an account?
+            </span>
+
+            <a th:href="@{/login}">
+                Login
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

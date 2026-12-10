@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>My Wishlist - Perfume & Gifting Hub</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+      rel="stylesheet">
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    color:#4A2929;
+
+    min-height:100vh;
+
+    background:
+
+        linear-gradient(
+            rgba(255,250,246,0.78),
+            rgba(255,244,238,0.88)
+        ),
+
+        url('/images/dashboard-page.png')
+
+        center center / cover fixed no-repeat;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar-custom{
+
+    background:rgba(255,250,246,0.94);
+
+    border-bottom:
+        1px solid rgba(184,111,111,0.20);
+
+    padding:14px 0;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    backdrop-filter:blur(14px);
+}
+
+
+.logo{
+
+    font-family:'Cinzel',serif;
+
+    color:#7C4141 !important;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    text-decoration:none;
+
+    white-space:nowrap;
+}
+
+
+.navbar-toggler{
+
+    border:
+        1px solid rgba(184,111,111,0.35);
+
+    padding:7px 10px;
+
+    box-shadow:none !important;
+}
+
+
+.navbar-toggler:focus{
+
+    box-shadow:none !important;
+}
+
+
+.navbar-toggler i{
+
+    color:#7C4141;
+
+    font-size:23px;
+}
+
+
+.navbar-nav{
+
+    align-items:center;
+}
+
+
+.nav-link{
+
+    color:#654C46 !important;
+
+    margin-left:18px;
+
+    font-size:14px;
+
+    text-decoration:none;
+
+    position:relative;
+
+    transition:0.3s;
+}
+
+
+.nav-link:hover{
+
+    color:#B86F6F !important;
+}
+
+
+.nav-icon{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#A66A63;
+
+    font-size:19px;
+
+    width:38px;
+
+    height:38px;
+
+    margin-left:8px;
+
+    text-decoration:none;
+
+    border-radius:50%;
+
+    transition:0.3s;
+}
+
+
+.nav-icon:hover{
+
+    color:#B86F6F;
+
+    background:
+        rgba(184,111,111,0.08);
+}
+
+
+.nav-icon.active{
+
+    color:#B86F6F;
+
+    background:
+        rgba(184,111,111,0.10);
+}
+
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.page-header{
+
+    text-align:center;
+
+    padding:70px 20px 40px;
+
+    background:
+
+        linear-gradient(
+            rgba(255,248,243,0.86),
+            rgba(255,244,238,0.92)
+        );
+}
+
+
+.page-title{
+
+    font-family:'Cinzel',serif;
+
+    font-size:42px;
+
+    color:#4A2929;
+}
+
+
+.page-title span{
+
+    color:#B86F6F;
+}
+
+
+.page-description{
+
+    color:#806B66;
+
+    font-size:14px;
+}
+
+
+/* =====================================================
+   PRODUCTS
+===================================================== */
+
+.products-section{
+
+    padding:45px 0 80px;
+
+    background:
+        rgba(255,250,246,0.72);
+}
+
+
+.wishlist-card{
+
+    height:100%;
+
+    background:
+        rgba(255,255,255,.95);
+
+    border:
+        1px solid rgba(201,164,92,.25);
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 8px 25px rgba(90,50,40,.08);
+
+    transition:.3s;
+}
+
+
+.wishlist-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+        0 15px 30px rgba(90,50,40,.13);
+}
+
+
+.wishlist-image{
+
+    height:270px;
+
+    overflow:hidden;
+
+    background:#F7EDE7;
+}
+
+
+.wishlist-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+}
+
+
+.wishlist-body{
+
+    padding:20px;
+}
+
+
+.wishlist-brand{
+
+    color:#A18478;
+
+    font-size:11px;
+
+    text-transform:uppercase;
+
+    letter-spacing:1.2px;
+}
+
+
+.wishlist-name{
+
+    color:#5A3535;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    margin:6px 0;
+}
+
+
+.wishlist-price{
+
+    color:#A66A63;
+
+    font-size:19px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+}
+
+
+.remove-btn{
+
+    background:#B86F6F;
+
+    color:white;
+
+    border:none;
+
+    padding:9px 14px;
+
+    border-radius:7px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+
+.remove-btn:hover{
+
+    background:#9E5959;
+
+    color:white;
+}
+
+
+.empty-wishlist{
+
+    text-align:center;
+
+    padding:80px 20px;
+
+    display:none;
+}
+
+
+.empty-wishlist i{
+
+    font-size:55px;
+
+    color:#B86F6F;
+
+    margin-bottom:18px;
+
+    display:block;
+}
+
+
+.empty-wishlist h3{
+
+    color:#5A3535;
+}
+
+
+.empty-wishlist p{
+
+    color:#806B66;
+}
+
+
+.shop-btn{
+
+    background:#C9A45C;
+
+    color:white;
+
+    border:none;
+
+    border-radius:7px;
+
+    padding:10px 18px;
+
+    text-decoration:none;
+
+    display:inline-block;
+
+    margin-top:10px;
+
+    transition:0.3s;
+}
+
+
+.shop-btn:hover{
+
+    background:#B18C48;
+
+    color:white;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1200px){
+
+    .nav-link{
+
+        margin-left:10px;
+
+        font-size:13px;
+    }
+
+    .nav-icon{
+
+        margin-left:4px;
+    }
+
+}
+
+
+@media(max-width:991px){
+
+    .navbar-nav{
+
+        align-items:flex-start;
+
+        padding-top:15px;
+    }
+
+    .nav-link{
+
+        margin-left:0;
+
+        padding:8px 0 !important;
+    }
+
+    .nav-icon{
+
+        margin-left:0;
+
+        justify-content:flex-start;
+
+        margin-top:5px;
+    }
+
+    .page-title{
+
+        font-size:36px;
+    }
+
+}
+
+
+@media(max-width:768px){
+
+    .page-header{
+
+        padding:55px 20px 35px;
+    }
+
+    .page-title{
+
+        font-size:32px;
+    }
+
+    .wishlist-image{
+
+        height:250px;
+    }
+
+}
+
+
+@media(max-width:480px){
+
+    .logo{
+
+        font-size:19px;
+    }
+
+    .page-title{
+
+        font-size:28px;
+    }
+
+}
+
+/* NAVBAR SINGLE LINE FIX */
+
+.navbar-custom .container {
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.navbar-custom .navbar-collapse {
+    flex-wrap: nowrap;
+}
+
+.navbar-custom .navbar-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0;
+}
+
+.navbar-custom .nav-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.navbar-custom .nav-link {
+    white-space: nowrap;
+    margin-left: 0 !important;
+    padding: 7px 8px !important;
+    font-size: 15px;
+}
+
+.navbar-custom .nav-icon {
+    margin-left: 10px;
+    margin-right: 5px;
+    flex-shrink: 0;
+}
+
+.navbar-custom .logo {
+    font-size: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+@media (min-width: 992px) {
+    .navbar-custom .navbar-collapse {
+        justify-content: flex-end;
+    }
+}
+</style>
+
+</head>
+
+
+<body th:attr="data-user-email=${user.email}">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+
+<div class="container">
+
+
+<a class="navbar-brand logo"
+   th:href="@{/dashboard}">
+
+    Perfume &amp; Gifting Hub
+
+</a>
+
+
+<button
+    class="navbar-toggler"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarMenu"
+    aria-controls="navbarMenu"
+    aria-expanded="false"
+    aria-label="Toggle navigation">
+
+    <i class="bi bi-list"></i>
+
+</button>
+
+
+<div
+    class="collapse navbar-collapse"
+    id="navbarMenu">
+
+
+<ul class="navbar-nav ms-auto">
+
+
+<!-- HOME -->
+
+<li class="nav-item">
+
+<a
+    class="nav-link"
+    th:href="@{/dashboard}">
+
+    Home
+
+</a>
+
+</li>
+
+
+<!-- PERFUMES -->
+
+<li class="nav-item">
+
+<a
+    class="nav-link"
+    th:href="@{/perfumes}">
+
+    Perfumes
+
+</a>
+
+</li>
+
+
+<!-- MOOD FINDER -->
+
+<li class="nav-item">
+
+<a
+    class="nav-link"
+    th:href="@{/mood-finder}">
+
+    Mood Finder
+
+</a>
+
+</li>
+<li class="nav-item"><a class="nav-link" th:href="@{/allergy-preferences}">Allergy Checker</a></li>
+
+
+<!-- GIFTS -->
+
+<li class="nav-item">
+
+<a
+    class="nav-link"
+    th:href="@{/gifting-collection}">
+
+    Gifts
+
+</a>
+
+</li>
+
+
+<!-- BUDGET GIFTS -->
+
+<li class="nav-item">
+
+<a
+    class="nav-link"
+    th:href="@{/budget-gifts}">
+
+    Budget Gifts
+
+</a>
+
+</li>
+
+
+<!-- OFFERS -->
+
+<li class="nav-item">
+
+<a
+    class="nav-link"
+    th:href="@{/offers}">
+
+    Offers
+
+</a>
+
+</li>
+
+
+<!-- CONTACT -->
+
+<li class="nav-item">
+
+<a
+    class="nav-link"
+    th:href="@{/contact}">
+
+    Contact
+
+</a>
+
+</li>
+
+<li class="nav-item"><a class="nav-link" th:href="@{/custom-hamper}">Customize Hamper</a></li>
+<!-- WISHLIST -->
+
+<li class="nav-item">
+
+<a
+    class="nav-icon active"
+    th:href="@{/wishlist}"
+    title="Wishlist"
+    aria-label="Wishlist">
+
+    <i class="bi bi-heart-fill"></i>
+
+</a>
+
+</li>
+
+
+<!-- CART -->
+
+<li class="nav-item">
+
+<a
+    class="nav-icon"
+    th:href="@{/cart}"
+    title="Cart"
+    aria-label="Cart">
+
+    <i class="bi bi-bag-heart-fill"></i>
+
+</a>
+
+</li>
+
+
+<!-- PROFILE -->
+
+<li class="nav-item">
+
+<a
+    class="nav-icon"
+    th:href="@{/profile}"
+    title="Profile"
+    aria-label="Profile">
+
+    <i class="bi bi-person-circle"></i>
+
+</a>
+
+</li>
+
+
+
+
+
+</ul>
+
+</div>
+
+
+</div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     PAGE HEADER
+===================================================== -->
+
+<section class="page-header">
+
+<div class="container">
+
+
+<h1 class="page-title">
+
+    My <span>Wishlist</span>
+
+</h1>
+
+
+<p class="page-description">
+
+    Your favourite fragrances saved for later.
+
+</p>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PRODUCTS SECTION
+===================================================== -->
+
+<section class="products-section">
+
+<div class="container">
+
+
+<div
+    class="row g-4"
+    id="wishlistGrid">
+
+</div>
+
+
+<!-- EMPTY WISHLIST -->
+
+<div
+    class="empty-wishlist"
+    id="emptyWishlist">
+
+
+<i class="bi bi-heart"></i>
+
+
+<h3>
+
+    Your wishlist is empty
+
+</h3>
+
+
+<p>
+
+    Save your favourite perfumes by clicking the heart icon.
+
+</p>
+
+
+<a
+    class="shop-btn"
+    th:href="@{/perfumes}">
+
+    Explore Perfumes
+
+</a>
+
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   GET USER WISHLIST KEY
+===================================================== */
+
+function getWishlistKey(){
+
+    const email =
+        document.body.getAttribute(
+            "data-user-email"
+        );
+
+    return "wishlist_" + email;
+
+}
+
+
+/* =====================================================
+   GET WISHLIST
+===================================================== */
+
+function getWishlist(){
+
+    return JSON.parse(
+
+        localStorage.getItem(
+
+            getWishlistKey()
+
+        )
+
+    ) || [];
+
+}
+
+
+/* =====================================================
+   SAVE WISHLIST
+===================================================== */
+
+function saveWishlist(list){
+
+    localStorage.setItem(
+
+        getWishlistKey(),
+
+        JSON.stringify(list)
+
+    );
+
+}
+
+
+/* =====================================================
+   LOAD WISHLIST
+===================================================== */
+
+function loadWishlist(){
+
+    const wishlist =
+        getWishlist();
+
+
+    const grid =
+        document.getElementById(
+            "wishlistGrid"
+        );
+
+
+    const empty =
+        document.getElementById(
+            "emptyWishlist"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    if(wishlist.length === 0){
+
+        empty.style.display = "block";
+
+        return;
+
+    }
+
+
+    empty.style.display = "none";
+
+
+    wishlist.forEach(
+
+        function(item,index){
+
+            grid.insertAdjacentHTML(
+
+                "beforeend",
+
+                `
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <div class="wishlist-card">
+
+                        <div class="wishlist-image">
+
+                            <img
+                                src="${item.image}"
+                                alt="${item.name}">
+
+                        </div>
+
+
+                        <div class="wishlist-body">
+
+                            <div class="wishlist-brand">
+
+                                ${item.brand || "Perfume"}
+
+                            </div>
+
+
+                            <div class="wishlist-name">
+
+                                ${item.name}
+
+                            </div>
+
+
+                            <div class="wishlist-price">
+
+                                ₹${Number(item.price).toLocaleString("en-IN")}
+
+                            </div>
+
+
+                            <button
+                                class="remove-btn"
+                                onclick="removeFromWishlist(${index})">
+
+                                <i class="bi bi-trash3"></i>
+
+                                Remove
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                `
+
+            );
+
+        }
+
+    );
+
+}
+
+
+/* =====================================================
+   REMOVE FROM WISHLIST
+===================================================== */
+
+function removeFromWishlist(index){
+
+    let wishlist =
+        getWishlist();
+
+
+    wishlist.splice(
+
+        index,
+
+        1
+
+    );
+
+
+    saveWishlist(
+
+        wishlist
+
+    );
+
+
+    loadWishlist();
+
+}
+
+
+/* =====================================================
+   LOAD
+===================================================== */
+
+loadWishlist();
+
+
+</script>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>

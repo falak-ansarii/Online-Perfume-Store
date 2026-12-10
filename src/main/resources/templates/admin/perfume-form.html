@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${isEdit ? 'Edit Perfume | Perfume & Gifting Hub' : 'Add Perfume | Perfume & Gifting Hub'}">
+        Perfume Form
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --wine-dark: #210d12;
+            --wine: #35171d;
+            --wine-medium: #50232d;
+            --cream: #fffaf5;
+            --gold: #c99a58;
+            --gold-light: #ead0a0;
+            --text-dark: #362126;
+            --text-muted: #957f82;
+            --border: #eee0d8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 5% 5%, rgba(201,154,88,0.10), transparent 27%),
+                radial-gradient(circle at 95% 95%, rgba(117,65,75,0.08), transparent 25%),
+                #f7f0eb;
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* HEADER */
+
+        .top-navbar {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 14px 5%;
+            background: linear-gradient(105deg, var(--wine-dark), var(--wine), #45202a);
+            border-bottom: 1px solid rgba(234,208,160,0.28);
+            box-shadow: 0 7px 30px rgba(33,13,18,0.14);
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 43px;
+            height: 43px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .brand-name {
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .brand-caption {
+            color: #c9adb0;
+            font-size: 9px;
+            letter-spacing: 1.6px;
+            margin-top: 3px;
+        }
+
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            flex-wrap: wrap;
+        }
+
+        .header-link {
+            color: var(--gold-light);
+            border: 1px solid rgba(234,208,160,0.35);
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 10px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .header-link:hover {
+            background: var(--gold);
+            color: var(--wine-dark);
+        }
+
+        /* PAGE */
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 29px 28px 25px;
+        }
+
+        .breadcrumb-bar {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            color: var(--text-muted);
+            font-size: 10px;
+        }
+
+        .breadcrumb-bar a {
+            color: #94777c;
+            text-decoration: none;
+        }
+
+        .breadcrumb-bar a:hover {
+            color: var(--wine);
+        }
+
+        .breadcrumb-bar .current {
+            color: var(--wine);
+            font-weight: 600;
+        }
+
+        .editor-layout {
+            display: grid;
+            grid-template-columns: 0.78fr 1.5fr;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        /* LUXURY LEFT PANEL */
+
+        .luxury-panel {
+            position: relative;
+            overflow: hidden;
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 31px 27px;
+            border-radius: 21px;
+            background:
+                radial-gradient(circle at 95% 15%, rgba(201,154,88,0.17), transparent 28%),
+                radial-gradient(circle at 0% 85%, rgba(117,65,75,0.35), transparent 36%),
+                linear-gradient(150deg, #49212b, #35171d 45%, #210d12);
+            box-shadow:
+                0 20px 55px rgba(53,23,29,0.14),
+                inset 0 0 0 1px rgba(234,208,160,0.15);
+            color: white;
+        }
+
+        .luxury-panel::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            top: 155px;
+            right: -195px;
+            border: 1px solid rgba(234,208,160,0.18);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .panel-content,
+        .panel-bottom {
+            position: relative;
+            z-index: 2;
+        }
+
+        .panel-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border: 1px solid rgba(234,208,160,0.28);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.045);
+            color: var(--gold-light);
+            font-size: 9px;
+            letter-spacing: 1.3px;
+        }
+
+        .panel-heading {
+            margin-top: 30px;
+            color: #fff5e9;
+            font-family: 'Cinzel', serif;
+            font-size: 31px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .panel-heading span {
+            display: block;
+            color: var(--gold-light);
+            font-style: italic;
+        }
+
+        .panel-description {
+            margin-top: 14px;
+            color: #d4bdbe;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .bottle-art {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 190px;
+            height: 220px;
+            margin: 25px auto 26px;
+        }
+
+        .bottle-ring {
+            position: absolute;
+            width: 185px;
+            height: 185px;
+            border: 1px solid rgba(234,208,160,0.24);
+            border-radius: 50%;
+        }
+
+        .bottle-ring::before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border: 1px dashed rgba(234,208,160,0.28);
+            border-radius: 50%;
+        }
+
+        .bottle-icon {
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 112px;
+            height: 145px;
+            border: 1px solid rgba(234,208,160,0.7);
+            border-radius: 24px 24px 29px 29px;
+            background: linear-gradient(145deg, rgba(234,208,160,0.21), rgba(255,255,255,0.04));
+            color: var(--gold-light);
+            font-size: 55px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+        }
+
+        .panel-features {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+        }
+
+        .feature-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 50%;
+            color: var(--gold-light);
+            background: rgba(201,154,88,0.12);
+            border: 1px solid rgba(234,208,160,0.20);
+            font-size: 13px;
+        }
+
+        .feature-title {
+            color: #fff0e8;
+            font-size: 11px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .feature-text {
+            color: #c6aaae;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .panel-bottom {
+            margin-top: 27px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(234,208,160,0.19);
+        }
+
+        .panel-quote {
+            color: #e3c79f;
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .panel-copyright {
+            color: #a88b90;
+            font-size: 9px;
+            margin-top: 13px;
+        }
+
+        /* FORM CARD */
+
+        .form-card {
+            align-self: start;
+            background: rgba(255,255,255,0.97);
+            border: 1px solid #ede0d9;
+            border-radius: 21px;
+            padding: 31px;
+            box-shadow: 0 18px 55px rgba(53,23,29,0.055);
+            min-width: 0;
+        }
+
+        .form-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding-bottom: 23px;
+            border-bottom: 1px solid #f0e5df;
+            margin-bottom: 25px;
+        }
+
+        .form-header-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .form-header-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 51px;
+            height: 51px;
+            min-width: 51px;
+            background: linear-gradient(145deg, #542630, #2d1218);
+            border: 1px solid rgba(201,154,88,0.30);
+            border-radius: 14px;
+            color: var(--gold-light);
+            font-size: 22px;
+        }
+
+        .eyebrow {
+            color: #95703b;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            margin-bottom: 7px;
+        }
+
+        .form-title {
+            color: var(--wine);
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .form-subtitle {
+            margin-top: 8px;
+            color: var(--text-muted);
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .mode-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 11px;
+            border-radius: 30px;
+            white-space: nowrap;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .mode-create {
+            color: #6b3540;
+            background: #f7e9e6;
+            border: 1px solid #ead1cd;
+        }
+
+        .mode-edit {
+            color: #795a26;
+            background: #f7efd9;
+            border: 1px solid #eadab0;
+        }
+
+        .form-error {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #843a45;
+            background: #fff0ef;
+            border: 1px solid #f0d2d2;
+            border-radius: 10px;
+            padding: 14px 15px;
+            margin-bottom: 22px;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 13px;
+            margin-bottom: 21px;
+        }
+
+        .section-heading-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .section-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: #f8eee7;
+            color: var(--wine-medium);
+            font-size: 15px;
+        }
+
+        .section-title {
+            color: var(--wine);
+            font-size: 12px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .section-caption {
+            color: #aa9192;
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 17px;
+        }
+
+        .field-group {
+            min-width: 0;
+        }
+
+        .field-full {
+            grid-column: 1 / -1;
+        }
+
+        .field-label {
+            display: block;
+            color: #62444b;
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #b54c58;
+        }
+
+        .input-shell {
+            display: flex;
+            align-items: center;
+            min-height: 48px;
+            background: #fffdfa;
+            border: 1px solid #e9dcd5;
+            border-radius: 9px;
+            overflow: hidden;
+            transition: 0.2s;
+        }
+
+        .input-shell:focus-within {
+            background: white;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201,154,88,0.12);
+        }
+
+        .input-prefix {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            min-width: 42px;
+            align-self: stretch;
+            background: rgba(248,238,231,0.45);
+            border-right: 1px solid #f0e5df;
+            color: #aa8588;
+            font-size: 15px;
+        }
+
+        .input-shell input,
+        .input-shell select,
+        .input-shell textarea {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 13px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-dark);
+            font-size: 11px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .input-shell input::placeholder,
+        .input-shell textarea::placeholder {
+            color: #b4a0a0;
+            font-size: 10px;
+        }
+
+        .textarea-shell {
+            align-items: stretch;
+        }
+
+        .textarea-shell .input-prefix {
+            align-items: flex-start;
+            padding-top: 15px;
+        }
+
+        .textarea-shell textarea {
+            min-height: 108px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        .field-help {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            margin-top: 8px;
+            color: #a08b8b;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .field-help i {
+            color: #95703b;
+            font-size: 12px;
+            margin-top: 1px;
+        }
+
+        /* IMAGE UPLOAD */
+
+        .image-upload-box {
+            border: 1px dashed #d8bda9;
+            background: #fffaf4;
+            border-radius: 12px;
+            padding: 17px;
+        }
+
+        .upload-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: #f4e8da;
+            color: var(--wine-medium);
+            font-size: 22px;
+            margin-bottom: 13px;
+        }
+
+        .upload-title {
+            color: var(--wine);
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .upload-description {
+            color: #a08b8b;
+            font-size: 9px;
+            line-height: 1.8;
+            margin-bottom: 13px;
+        }
+
+        .upload-input {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e7d6cc;
+            border-radius: 8px;
+            background: white;
+            color: #74575b;
+            font-size: 10px;
+        }
+
+        .upload-input::file-selector-button {
+            margin-right: 10px;
+            padding: 7px 10px;
+            border: none;
+            border-radius: 6px;
+            background: #f2e4d9;
+            color: var(--wine);
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        /* CURRENT / NEW IMAGE PREVIEW */
+
+        .current-image {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px solid #eadfd6;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .current-image img {
+            width: 75px;
+            height: 85px;
+            padding: 3px;
+            object-fit: contain;
+            border: 1px solid #eee1d9;
+            border-radius: 8px;
+            background: #fbf4ef;
+        }
+
+        .current-image-title {
+            color: var(--wine);
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .current-image-caption {
+            color: #a08b8b;
+            font-size: 9px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .preview-badge {
+            display: inline-block;
+            margin-top: 7px;
+            padding: 5px 8px;
+            border-radius: 20px;
+            background: #e8f5e9;
+            color: #267541;
+            font-size: 9px;
+        }
+
+        /* BUTTONS */
+
+        .form-divider {
+            height: 1px;
+            background: #efe3dd;
+            border: none;
+            margin: 28px 0 22px;
+        }
+
+        .form-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #9b8584;
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .form-note i {
+            color: #9e7948;
+            font-size: 16px;
+        }
+
+        .button-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-cancel {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 17px;
+            border: 1px solid #e5d6d0;
+            border-radius: 9px;
+            background: white;
+            color: #765a60;
+            font-size: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-cancel:hover {
+            border-color: #b99a9a;
+            color: var(--wine);
+            background: #fbf5f1;
+        }
+
+        .btn-save {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 18px;
+            border: 1px solid var(--wine);
+            border-radius: 9px;
+            background: linear-gradient(115deg, var(--wine-medium), var(--wine-dark));
+            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: 600;
+            box-shadow: 0 6px 15px rgba(53,23,29,0.15);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-save:hover {
+            background: linear-gradient(115deg, #693440, #35171d);
+            color: #fff0cb;
+            transform: translateY(-1px);
+        }
+
+        .btn-save:disabled {
+            opacity: 0.75;
+            cursor: wait;
+            transform: none;
+        }
+
+        .page-footer {
+            padding-top: 28px;
+            text-align: center;
+            color: #a28c8c;
+            font-size: 9px;
+            letter-spacing: 0.5px;
+        }
+
+        .page-footer span {
+            color: #8e626a;
+            font-family: 'Cinzel', serif;
+        }
+
+        @media (max-width: 1050px) {
+            .editor-layout {
+                grid-template-columns: 0.7fr 1.4fr;
+                gap: 17px;
+            }
+
+            .luxury-panel {
+                padding: 25px 21px;
+            }
+
+            .form-card {
+                padding: 25px;
+            }
+
+            .panel-heading {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .page-wrapper {
+                padding: 23px 17px;
+            }
+
+            .editor-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .luxury-panel {
+                min-height: auto;
+            }
+
+            .panel-heading {
+                font-size: 27px;
+                margin-top: 22px;
+            }
+
+            .bottle-art {
+                width: 170px;
+                height: 190px;
+                margin: 22px auto;
+            }
+
+            .bottle-ring {
+                width: 165px;
+                height: 165px;
+            }
+
+            .bottle-icon {
+                width: 96px;
+                height: 125px;
+                font-size: 45px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .top-navbar {
+                padding: 13px 15px;
+            }
+
+            .brand-name {
+                font-size: 12px;
+            }
+
+            .brand-caption {
+                font-size: 7px;
+                letter-spacing: 1px;
+            }
+
+            .brand-logo {
+                width: 36px;
+                height: 36px;
+                font-size: 15px;
+            }
+
+            .page-wrapper {
+                padding: 20px 12px;
+            }
+
+            .luxury-panel {
+                padding: 22px 19px;
+                border-radius: 17px;
+            }
+
+            .panel-heading {
+                font-size: 24px;
+            }
+
+            .form-card {
+                padding: 22px 16px;
+                border-radius: 16px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .field-full {
+                grid-column: auto;
+            }
+
+            .form-title {
+                font-size: 21px;
+            }
+
+            .form-header-icon {
+                width: 43px;
+                height: 43px;
+                min-width: 43px;
+                font-size: 19px;
+            }
+
+            .form-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .button-group {
+                width: 100%;
+            }
+
+            .button-group a,
+            .button-group button {
+                flex: 1;
+                padding: 12px 8px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="top-navbar">
+
+        <a th:href="@{/admin}" class="brand-area">
+
+            <div class="brand-logo">PH</div>
+
+            <div>
+                <div class="brand-name">Perfume & Gifting Hub</div>
+                <div class="brand-caption">ADMINISTRATION PANEL</div>
+            </div>
+
+        </a>
+
+        <div class="header-links">
+
+            <a th:href="@{/admin}" class="header-link">
+                <i class="bi bi-grid-1x2 me-1"></i>
+                Dashboard
+            </a>
+
+            <a th:href="@{/admin/perfumes}" class="header-link">
+                <i class="bi bi-arrow-left me-1"></i>
+                Perfumes
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="page-wrapper">
+
+        <!-- BREADCRUMB -->
+
+        <nav class="breadcrumb-bar">
+
+            <a th:href="@{/admin}">Dashboard</a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            <a th:href="@{/admin/perfumes}">Perfume Management</a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            <span class="current"
+                  th:text="${isEdit ? 'Edit Perfume' : 'Add Perfume'}">
+                Add Perfume
+            </span>
+
+        </nav>
+
+
+        <div class="editor-layout">
+
+            <!-- LEFT PANEL -->
+
+            <aside class="luxury-panel">
+
+                <div class="panel-content">
+
+                    <div class="panel-tag">
+                        <i class="bi bi-stars"></i>
+                        LUXURY FRAGRANCE COLLECTION
+                    </div>
+
+                    <h1 class="panel-heading">
+                        Create Your
+                        <span>Signature Scent.</span>
+                    </h1>
+
+                    <p class="panel-description">
+                        Manage your perfume collection with care.
+                        Maintain product details, pricing, images
+                        and available stock from one place.
+                    </p>
+
+                </div>
+
+
+                <div class="bottle-art">
+
+                    <div class="bottle-ring"></div>
+
+                    <div class="bottle-icon">
+                        <i class="bi bi-droplet-half"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="panel-content">
+
+                    <div class="panel-features">
+
+                        <div class="feature">
+
+                            <div class="feature-icon">
+                                <i class="bi bi-image"></i>
+                            </div>
+
+                            <div>
+                                <div class="feature-title">
+                                    Premium Product Images
+                                </div>
+
+                                <div class="feature-text">
+                                    Upload product images for your catalogue.
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="feature">
+
+                            <div class="feature-icon">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+
+                            <div>
+                                <div class="feature-title">
+                                    Inventory Management
+                                </div>
+
+                                <div class="feature-text">
+                                    Manage product prices and available stock.
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel-bottom">
+
+                    <div class="panel-quote">
+                        "A fragrance tells a story without a word."
+                    </div>
+
+                    <div class="panel-copyright">
+                        ONLINE PERFUME & GIFTING HUB · 2026
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+
+            <!-- RIGHT FORM -->
+
+            <section class="form-card">
+
+                <div class="form-header">
+
+                    <div class="form-header-left">
+
+                        <div class="form-header-icon">
+                            <i th:class="${isEdit ? 'bi bi-pencil-square' : 'bi bi-droplet-half'}"></i>
+                        </div>
+
+                        <div>
+                            <div class="eyebrow">PRODUCT MANAGEMENT</div>
+
+                            <h2 class="form-title"
+                                th:text="${isEdit ? 'Edit Perfume' : 'Add New Perfume'}">
+                                Add New Perfume
+                            </h2>
+
+                            <p class="form-subtitle"
+                               th:text="${isEdit ? 'Update the perfume information below.' : 'Enter the perfume details to add it to your catalogue.'}">
+                                Enter perfume information.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <span class="mode-badge mode-edit" th:if="${isEdit}">
+                        <i class="bi bi-pencil-fill"></i>
+                        EDIT MODE
+                    </span>
+
+                    <span class="mode-badge mode-create" th:unless="${isEdit}">
+                        <i class="bi bi-plus-circle-fill"></i>
+                        NEW PRODUCT
+                    </span>
+
+                </div>
+
+
+                <!-- SERVER ERROR -->
+
+                <div th:if="${error}" class="form-error">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+
+                    <div th:text="${error}">
+                        Please check the entered information.
+                    </div>
+                </div>
+
+
+                <!-- FORM -->
+
+                <form th:action="@{/admin/perfumes/save}"
+                      th:object="${perfume}"
+                      method="post"
+                      enctype="multipart/form-data"
+                      id="perfumeForm">
+
+                    <input type="hidden" th:field="*{id}">
+
+
+                    <!-- PRODUCT INFORMATION -->
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-left">
+
+                            <div class="section-icon">
+                                <i class="bi bi-info-circle"></i>
+                            </div>
+
+                            <div>
+                                <h3 class="section-title">Product Information</h3>
+                                <div class="section-caption">Basic perfume details</div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- NAME -->
+
+                        <div class="field-group field-full">
+
+                            <label for="name" class="field-label">
+                                Perfume Name <span class="required">*</span>
+                            </label>
+
+                            <div class="input-shell">
+
+                                <span class="input-prefix">
+                                    <i class="bi bi-droplet"></i>
+                                </span>
+
+                                <input type="text"
+                                       id="name"
+                                       th:field="*{name}"
+                                       placeholder="e.g. Rose Velvet"
+                                       maxlength="150"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BRAND -->
+
+                        <div class="field-group">
+
+                            <label for="brand" class="field-label">
+                                Brand Name <span class="required">*</span>
+                            </label>
+
+                            <div class="input-shell">
+
+                                <span class="input-prefix">
+                                    <i class="bi bi-gem"></i>
+                                </span>
+
+                                <input type="text"
+                                       id="brand"
+                                       th:field="*{brand}"
+                                       placeholder="Enter brand name"
+                                       maxlength="100"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CATEGORY -->
+
+                        <div class="field-group">
+
+                            <label for="category" class="field-label">
+                                Category <span class="required">*</span>
+                            </label>
+
+                            <div class="input-shell">
+
+                                <span class="input-prefix">
+                                    <i class="bi bi-grid"></i>
+                                </span>
+
+                                <select id="category"
+                                        th:field="*{category}"
+                                        required>
+
+                                    <option value="">Select category</option>
+
+                                    <option th:each="cat : ${categories}"
+                                            th:value="${cat}"
+                                            th:text="${cat}">
+                                        Premium
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PRICE -->
+
+                        <div class="field-group">
+
+                            <label for="price" class="field-label">
+                                Price (INR) <span class="required">*</span>
+                            </label>
+
+                            <div class="input-shell">
+
+                                <span class="input-prefix">
+                                    <i class="bi bi-currency-rupee"></i>
+                                </span>
+
+                                <input type="number"
+                                       id="price"
+                                       th:field="*{price}"
+                                       min="0.01"
+                                       step="0.01"
+                                       placeholder="2499.00"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- STOCK -->
+
+                        <div class="field-group">
+
+                            <label for="stock" class="field-label">
+                                Available Stock <span class="required">*</span>
+                            </label>
+
+                            <div class="input-shell">
+
+                                <span class="input-prefix">
+                                    <i class="bi bi-box-seam"></i>
+                                </span>
+
+                                <input type="number"
+                                       id="stock"
+                                       th:field="*{stock}"
+                                       min="0"
+                                       step="1"
+                                       placeholder="10"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="field-group field-full">
+
+                            <label for="description" class="field-label">
+                                Product Description
+                            </label>
+
+                            <div class="input-shell textarea-shell">
+
+                                <span class="input-prefix">
+                                    <i class="bi bi-card-text"></i>
+                                </span>
+
+                                <textarea id="description"
+                                          th:field="*{description}"
+                                          maxlength="10000"
+                                          placeholder="Describe the perfume, its fragrance, notes and other details..."></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- IMAGE SECTION -->
+
+                    <hr class="form-divider">
+
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-left">
+
+                            <div class="section-icon">
+                                <i class="bi bi-image"></i>
+                            </div>
+
+                            <div>
+                                <h3 class="section-title">Perfume Image</h3>
+
+                                <div class="section-caption">
+                                    Upload or replace the product image
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="image-upload-box">
+
+                        <div class="upload-icon">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                        </div>
+
+                        <div class="upload-title">Upload Product Image</div>
+
+                        <div class="upload-description">
+                            Choose a JPG, JPEG, PNG or WEBP image.
+                            Maximum allowed size: 5 MB.
+                        </div>
+
+
+                        <input type="file"
+                               id="image"
+                               name="image"
+                               class="upload-input"
+                               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+
+                        <div class="field-help">
+                            <i class="bi bi-info-circle"></i>
+
+                            <span>
+                                When editing, leave this empty to retain
+                                the current saved image.
+                            </span>
+                        </div>
+
+
+
+                        <!-- CURRENT IMAGE -->
+
+                        <div class="current-image"
+                             id="currentImageBox"
+                             th:if="${isEdit and perfume.imagePath != null and !perfume.imagePath.isBlank()}">
+
+                            <img id="currentImage"
+                                 th:src="${perfume.imagePath}"
+                                 alt="Current perfume image">
+
+                            <div>
+
+                                <div class="current-image-title">
+                                    Current Saved Image
+                                </div>
+
+                                <div class="current-image-caption">
+                                    This image is currently saved.
+                                </div>
+
+                                <span class="preview-badge">
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Current Image
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- NEW IMAGE PREVIEW -->
+
+                        <div class="current-image"
+                             id="newImagePreviewBox"
+                             style="display:none;">
+
+                            <img id="newImagePreview"
+                                 src=""
+                                 alt="Selected new perfume image">
+
+                            <div>
+
+                                <div class="current-image-title">
+                                    New Image Selected
+                                </div>
+
+                                <div class="current-image-caption"
+                                     id="newImageName">
+                                    Your selected image will appear here.
+                                </div>
+
+                                <span class="preview-badge">
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Ready to Upload
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- BUTTONS -->
+
+                    <hr class="form-divider">
+
+
+                    <div class="form-bottom">
+
+                        <div class="form-note">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            <span>
+                                Review the details before saving.
+                            </span>
+
+                        </div>
+
+
+                        <div class="button-group">
+
+                            <a th:href="@{/admin/perfumes}"
+                               class="btn-cancel">
+
+                                <i class="bi bi-arrow-left"></i>
+                                Cancel
+
+                            </a>
+
+
+                            <button type="submit"
+                                    class="btn-save"
+                                    id="saveButton">
+
+                                <i id="saveIcon"
+                                   th:class="${isEdit ? 'bi bi-check2-circle' : 'bi bi-plus-circle'}">
+                                </i>
+
+                                <span id="saveButtonText"
+                                      th:text="${isEdit ? 'Save Changes' : 'Add Perfume'}">
+                                    Save Changes
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+
+        <footer class="page-footer">
+
+            Crafted for
+            <span>Online Perfume & Gifting Hub</span>
+
+            <div class="mt-2">
+                Elegant Experiences. Thoughtful Gifting.
+            </div>
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- IMAGE PREVIEW AND FORM SUBMISSION -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const imageInput = document.getElementById("image");
+
+            const currentImageBox =
+                document.getElementById("currentImageBox");
+
+            const previewBox =
+                document.getElementById("newImagePreviewBox");
+
+            const previewImage =
+                document.getElementById("newImagePreview");
+
+            const imageName =
+                document.getElementById("newImageName");
+
+            const form =
+                document.getElementById("perfumeForm");
+
+            const saveButton =
+                document.getElementById("saveButton");
+
+            const saveButtonText =
+                document.getElementById("saveButtonText");
+
+            const saveIcon =
+                document.getElementById("saveIcon");
+
+
+            let imagePreviewUrl = null;
+
+            let savingTimeout = null;
+
+
+            /*
+             * IMAGE PREVIEW
+             *
+             * After selecting a new image:
+             * 1. Hide the old image.
+             * 2. Display only the new image.
+             * 3. Keep the old image in the database until
+             *    the server successfully saves the replacement.
+             */
+
+            if (imageInput) {
+
+                imageInput.addEventListener("change", function () {
+
+                    const file = imageInput.files[0];
+
+
+                    if (!file) {
+
+                        previewBox.style.display = "none";
+
+                        if (currentImageBox) {
+                            currentImageBox.style.display = "flex";
+                        }
+
+                        previewImage.removeAttribute("src");
+
+                        if (imagePreviewUrl) {
+                            URL.revokeObjectURL(imagePreviewUrl);
+                            imagePreviewUrl = null;
+                        }
+
+                        return;
+
+                    }
+
+
+                    const allowedTypes = [
+                        "image/jpeg",
+                        "image/png",
+                        "image/webp"
+                    ];
+
+
+                    if (!allowedTypes.includes(file.type)) {
+
+                        alert("Please select a JPG, PNG or WEBP image.");
+
+                        imageInput.value = "";
+
+                        previewBox.style.display = "none";
+
+                        if (currentImageBox) {
+                            currentImageBox.style.display = "flex";
+                        }
+
+                        return;
+
+                    }
+
+
+                    const maxSize = 5 * 1024 * 1024;
+
+
+                    if (file.size > maxSize) {
+
+                        alert("Image size must be 5 MB or less.");
+
+                        imageInput.value = "";
+
+                        previewBox.style.display = "none";
+
+                        if (currentImageBox) {
+                            currentImageBox.style.display = "flex";
+                        }
+
+                        return;
+
+                    }
+
+
+                    if (imagePreviewUrl) {
+                        URL.revokeObjectURL(imagePreviewUrl);
+                    }
+
+
+                    imagePreviewUrl = URL.createObjectURL(file);
+
+                    previewImage.src = imagePreviewUrl;
+
+                    imageName.textContent = file.name;
+
+
+                    /*
+                     * THIS FIXES THE TWO-IMAGE PROBLEM.
+                     * The previous image disappears when a new
+                     * image is selected.
+                     */
+
+                    if (currentImageBox) {
+                        currentImageBox.style.display = "none";
+                    }
+
+                    previewBox.style.display = "flex";
+
+                });
+
+            }
+
+
+
+            /*
+             * SAVE BUTTON
+             *
+             * Disable duplicate submissions while sending the form.
+             * If navigation doesn't happen, restore the button so
+             * it does not remain stuck on "Saving...".
+             */
+
+            if (form && saveButton) {
+
+                form.addEventListener("submit", function (event) {
+
+                    /*
+                     * Native validation runs before the submit event.
+                     * Still perform a check for custom validation.
+                     */
+
+                    if (!form.checkValidity()) {
+
+                        return;
+
+                    }
+
+
+                    if (saveButton.dataset.submitting === "true") {
+
+                        event.preventDefault();
+
+                        return;
+
+                    }
+
+
+                    saveButton.dataset.submitting = "true";
+
+                    saveButton.disabled = true;
+
+
+                    if (saveButtonText) {
+                        saveButtonText.textContent = "Saving...";
+                    }
+
+                    if (saveIcon) {
+                        saveIcon.className = "bi bi-arrow-repeat";
+                    }
+
+
+                    /*
+                     * Failsafe:
+                     * If the browser remains on this page instead of
+                     * navigating to the response, reset the button.
+                     */
+
+                    savingTimeout = window.setTimeout(function () {
+
+                        if (saveButton.isConnected) {
+
+                            saveButton.disabled = false;
+
+                            saveButton.dataset.submitting = "false";
+
+
+                            if (saveButtonText) {
+
+                                saveButtonText.textContent =
+                                    document.getElementById("isEdit")
+                                        ? "Save Changes"
+                                        : "Save Changes";
+
+                            }
+
+                            if (saveIcon) {
+                                saveIcon.className = "bi bi-check2-circle";
+                            }
+
+
+                            alert(
+                                "The save request is taking longer than expected. " +
+                                "Please check whether an error message appears on the page " +
+                                "and check the Eclipse console before trying again."
+                            );
+
+                        }
+
+                    }, 20000);
+
+                });
+
+            }
+
+
+            /*
+             * Clean up preview URL when the page is left.
+             */
+
+            window.addEventListener("pagehide", function () {
+
+                if (savingTimeout) {
+                    clearTimeout(savingTimeout);
+                }
+
+                if (imagePreviewUrl) {
+                    URL.revokeObjectURL(imagePreviewUrl);
+                }
+
+            });
+
+
+        });
+
+    </script>
+
+    <script th:src="@{/js/admin-common.js(v=20261104)}"></script>
+</body>
+</html>

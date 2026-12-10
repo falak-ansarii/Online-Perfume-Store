@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My Orders | Perfume & Gifting Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #542A35;
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(246, 231, 215, 0.90),
+                    rgba(255, 246, 235, 0.94)
+                ),
+                url('/images/login-bg.jpeg')
+                center center / cover fixed no-repeat;
+        }
+
+        /* NAVBAR */
+
+        .navbar-custom {
+            background: rgba(91, 37, 51, 0.97);
+            border-bottom: 1px solid #A87842;
+            padding: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 18px rgba(70, 30, 38, 0.12);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            color: #F1D9B8 !important;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #F7EBDD !important;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            margin-left: 18px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #E8C18C !important;
+        }
+
+        .nav-icon {
+            color: #F1D9B8;
+            font-size: 20px;
+            text-decoration: none;
+            margin-left: 18px;
+            transition: 0.3s;
+        }
+
+        .nav-icon:hover {
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+
+        .page-header h1 {
+            font-family: 'Cinzel', serif;
+            color: #682F3D;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #806B66;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .page-header strong {
+            color: #A66A63;
+        }
+
+        /* ORDER WRAPPER */
+
+        .order-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .order-box {
+            background: rgba(255, 249, 240, 0.97);
+            border: 1px solid #E2CEB8;
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: 0 12px 35px rgba(90, 50, 40, 0.09);
+        }
+
+        /* USER MESSAGE */
+
+        .user-message {
+            text-align: center;
+            padding: 18px;
+            margin-bottom: 25px;
+            border-radius: 14px;
+            background: #F1E1CF;
+            border: 1px solid #DFC5A9;
+            color: #806B66;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .user-message strong {
+            color: #8B4654;
+        }
+
+        /* ORDER CARD */
+
+        .order-card {
+            background: #FFFDF9;
+            border: 1px solid #E6D4C0;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 18px;
+            transition: 0.3s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            border-color: #CBA783;
+            box-shadow: 0 8px 20px rgba(90, 50, 40, 0.07);
+        }
+
+        .order-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .order-number {
+            color: #682F3D;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .order-date {
+            color: #9A8580;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .order-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .order-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            background: #F0DFCB;
+            color: #8B4654;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            flex-shrink: 0;
+        }
+
+        .order-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .order-details h5 {
+            color: #682F3D;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .order-details p {
+            color: #806B66;
+            font-size: 12px;
+            margin: 5px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .order-price {
+            color: #8B4654;
+            font-size: 17px;
+            font-weight: 700;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-block;
+            margin-top: 8px;
+            margin-right: 5px;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .status-success,
+        .status-delivered {
+            background: #DCEEDC;
+            color: #347047;
+        }
+
+        .status-pending,
+        .status-placed {
+            background: #F5E5C7;
+            color: #80551D;
+        }
+
+        .status-processing,
+        .status-confirmed {
+            background: #DFE8F2;
+            color: #365B83;
+        }
+
+        .status-shipped {
+            background: #E9DFF2;
+            color: #67488A;
+        }
+
+        .status-out_for_delivery {
+            background: #F6DDC9;
+            color: #98562E;
+        }
+
+        .status-failed,
+        .status-cancelled {
+            background: #F4D9D9;
+            color: #A13E45;
+        }
+
+        .status-refunded {
+            background: #E8DDF0;
+            color: #704B86;
+        }
+
+        /* ORDER ITEMS */
+
+        .order-items {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #E6D4C0;
+        }
+
+        .order-items-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #682F3D;
+            margin-bottom: 12px;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #F0E5D8;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            color: #654C46;
+            font-size: 12px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .item-quantity {
+            color: #9A8580;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .item-price {
+            color: #8B4654;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* SUMMARY */
+
+        .order-summary {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #E6D4C0;
+        }
+
+        .summary-label {
+            color: #806B66;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .summary-value {
+            color: #682F3D;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: right;
+            line-height: 1.9;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed #D8BFA5;
+        }
+
+        .total-label {
+            color: #682F3D;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .total-value {
+            color: #8B4654;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        /* BUTTONS */
+
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .details-btn {
+            background: #713746;
+            color: #FFF5E8;
+        }
+
+        .details-btn:hover {
+            background: #8B5260;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        .receipt-btn {
+            border: 1px solid #A77B68;
+            color: #713746;
+            background: #FFF9F0;
+        }
+
+        .receipt-btn:hover {
+            background: #EBD9C2;
+            color: #642E3C;
+        }
+
+        .track-btn {
+            background: #EBD9C2;
+            border: 1px solid #D0B393;
+            color: #713746;
+        }
+
+        .track-btn:hover {
+            background: #DCC3A4;
+            color: #542A35;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-orders {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-orders i {
+            font-size: 65px;
+            color: #A87842;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .empty-orders h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            color: #682F3D;
+            margin-bottom: 12px;
+        }
+
+        .empty-orders p {
+            font-size: 13px;
+            color: #806B66;
+            line-height: 1.8;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        /* INFORMATION */
+
+        .order-note {
+            margin-top: 25px;
+            padding: 18px;
+            background: #F1E1CF;
+            border: 1px solid #DFC5A9;
+            border-radius: 13px;
+            color: #806B66;
+            font-size: 12px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        /* SHOP BUTTON */
+
+        .shop-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: #713746;
+            color: #FFF5E8;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .shop-btn:hover {
+            background: #8B5260;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #682F3D;
+            border-top: 1px solid #A87842;
+            padding: 32px 15px;
+            margin-top: 60px;
+            text-align: center;
+            color: #F1D9B8;
+            font-size: 12px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:650px) {
+
+            body {
+                background-attachment: scroll;
+            }
+
+            .page-header {
+                padding-top: 40px;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .order-box {
+                padding: 20px 15px;
+            }
+
+            .order-content {
+                flex-wrap: wrap;
+            }
+
+            .order-price {
+                width: 100%;
+                text-align: left;
+                padding-left: 76px;
+            }
+
+            .order-actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .nav-link {
+                margin-left: 8px;
+                font-size: 12px;
+            }
+
+            .nav-icon {
+                margin-left: 10px;
+            }
+
+            .order-card {
+                padding: 17px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+
+        <div class="container">
+
+            <a class="navbar-brand logo"
+               th:href="@{/dashboard}">
+
+                Perfume &amp; Gifting Hub
+
+            </a>
+
+            <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
+<a class="nav-link d-inline-block" th:href="@{/dashboard}">Home</a>
+<a class="nav-link d-inline-block" th:href="@{/perfumes}">Perfumes</a>
+<a class="nav-link d-inline-block" th:href="@{/mood-finder}">Mood Finder</a>
+<a class="nav-link d-inline-block" th:href="@{/allergy-preferences}">Allergy Checker</a>
+<a class="nav-link d-inline-block" th:href="@{/gifting-collection}">Gifts</a>
+<a class="nav-link d-inline-block" th:href="@{/budget-gifts}">Budget Gifts</a>
+<a class="nav-link d-inline-block" th:href="@{/custom-hamper}">Customize Hamper</a>
+<a class="nav-link d-inline-block" th:href="@{/offers}">Offers</a>
+<a class="nav-link d-inline-block" th:href="@{/contact}">Contact</a>
+<a class="nav-icon" th:href="@{/cart}" title="Shopping Cart"><i class="bi bi-bag-heart-fill"></i></a>
+<a class="nav-icon" th:href="@{/profile}" title="Profile"><i class="bi bi-person-circle"></i></a>
+</div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <h1>My Orders</h1>
+
+        <p>
+            Orders for
+            <strong th:text="${user.fullName}">Customer</strong>
+        </p>
+
+    </section>
+
+
+    <!-- ORDERS -->
+
+    <div class="order-wrapper">
+
+        <div class="order-box">
+
+
+            <!-- CUSTOMER INFORMATION -->
+
+            <div class="user-message">
+
+                <i class="bi bi-person-circle"></i>
+
+                &nbsp; Welcome,
+
+                <strong th:text="${user.fullName}">
+                    Customer
+                </strong>
+
+                &nbsp;•&nbsp;
+
+                <span th:text="${user.email}">
+                    email@example.com
+                </span>
+
+            </div>
+
+
+            <!-- SUCCESS MESSAGE -->
+
+            <div class="alert alert-success"
+                 th:if="${successMessage != null}"
+                 th:text="${successMessage}">
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+
+            <div class="alert alert-danger"
+                 th:if="${errorMessage != null}"
+                 th:text="${errorMessage}">
+            </div>
+
+
+            <!-- CUSTOMER ORDERS -->
+
+            <div th:if="${orders != null and !orders.isEmpty()}"
+                 th:each="order : ${orders}"
+                 class="order-card">
+
+
+                <!-- ORDER HEADER -->
+
+                <div class="order-top">
+
+                    <div>
+
+                        <div class="order-number">
+
+                            <i class="bi bi-box-seam"></i>
+
+                            Order #
+
+                            <span th:text="${order.id}">1</span>
+
+                        </div>
+
+                        <div class="order-date">
+
+                            <i class="bi bi-calendar3"></i>
+
+                            <span th:if="${order.orderDate != null}"
+                                  th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy, hh:mm a')}">
+                                Order Date
+                            </span>
+
+                            <span th:if="${order.orderDate == null}">
+                                Date unavailable
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="status"
+                              th:classappend="${order.orderStatus != null ? 'status-' + #strings.toLowerCase(order.orderStatus) : 'status-placed'}"
+                              th:text="${order.orderStatus != null ? order.orderStatus : 'PLACED'}">
+                            PLACED
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ORDER CONTENT -->
+
+                <div class="order-content">
+
+                    <div class="order-icon">
+                        <i class="bi bi-gift"></i>
+                    </div>
+
+
+                    <div class="order-details">
+
+                        <h5>Order Summary</h5>
+
+                        <p>
+
+                            <i class="bi bi-bag-check"></i>
+
+                            <span th:text="${order.items != null ? order.items.size() : 0}">
+                                0
+                            </span>
+
+                            product type(s)
+
+                        </p>
+
+
+                        <p>
+
+                            <i class="bi bi-credit-card"></i>
+
+                            Payment Method:
+
+                            <strong th:text="${order.paymentMethod != null ? order.paymentMethod : 'Not specified'}">
+                                COD
+                            </strong>
+
+                        </p>
+
+
+                        <p>
+
+                            <i class="bi bi-wallet2"></i>
+
+                            Payment Status:
+
+                            <strong th:text="${order.paymentStatus != null ? order.paymentStatus : 'PENDING'}">
+                                PENDING
+                            </strong>
+
+                        </p>
+
+
+                        <span class="status"
+                              th:classappend="${order.paymentStatus != null ? 'status-' + #strings.toLowerCase(order.paymentStatus) : 'status-pending'}"
+                              th:text="${order.paymentStatus != null ? order.paymentStatus : 'PENDING'}">
+                            PENDING
+                        </span>
+
+                    </div>
+
+
+                    <div class="order-price">
+
+                        ₹<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">
+                            0.00
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ORDER ITEMS -->
+
+                <div class="order-items"
+                     th:if="${order.items != null and !order.items.isEmpty()}">
+
+                    <div class="order-items-title">
+
+                        <i class="bi bi-list-ul"></i>
+
+                        Ordered Products
+
+                    </div>
+
+
+                    <div class="item-row"
+                         th:each="item : ${order.items}">
+
+                        <div>
+
+                            <div class="item-name"
+                                 th:text="${item.productName}">
+                                Product Name
+                            </div>
+
+                            <div class="item-quantity">
+
+                                Quantity:
+
+                                <span th:text="${item.quantity}">
+                                    1
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="item-price">
+
+                            ₹<span th:text="${#numbers.formatDecimal(item.price * item.quantity, 1, 2)}">
+                                0.00
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRICE SUMMARY -->
+
+                <div class="order-summary">
+
+                    <div class="summary-label">
+
+                        <div>Subtotal</div>
+
+                        <div th:if="${order.discount > 0}">
+                            Discount
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-value">
+
+                        <div>
+
+                            ₹<span th:text="${#numbers.formatDecimal(order.subtotal, 1, 2)}">
+                                0.00
+                            </span>
+
+                        </div>
+
+                        <div th:if="${order.discount > 0}"
+                             style="color:#39804B;">
+
+                            -₹<span th:text="${#numbers.formatDecimal(order.discount, 1, 2)}">
+                                0.00
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="total-row">
+
+                    <div class="total-label">
+                        Total Amount
+                    </div>
+
+                    <div class="total-value">
+
+                        ₹<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">
+                            0.00
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <div class="order-actions">
+
+
+                    <a class="action-btn details-btn"
+                       th:href="@{/order-confirmation/{id}(id=${order.id})}">
+
+                        <i class="bi bi-eye"></i>
+
+                        View Order
+
+                    </a>
+
+
+                    <a class="action-btn track-btn"
+                       th:href="@{/orders/{id}/track(id=${order.id})}">
+
+                        <i class="bi bi-truck"></i>
+
+                        Track Order
+
+                    </a>
+
+
+                    <a class="action-btn receipt-btn"
+                       th:href="@{/receipt/{id}(id=${order.id})}">
+
+                        <i class="bi bi-receipt"></i>
+
+                        View Receipt
+
+                    </a>
+
+
+                    <a class="action-btn receipt-btn"
+                       th:if="${order.paymentMethod != null and #strings.equalsIgnoreCase(order.paymentMethod, 'UPI') and order.paymentStatus != null and !#strings.equalsIgnoreCase(order.paymentStatus, 'SUCCESS')}"
+                       th:href="@{/payment/{id}(id=${order.id})}">
+
+                        <i class="bi bi-credit-card"></i>
+
+                        Complete Payment
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMPTY ORDER HISTORY -->
+
+            <div class="empty-orders"
+                 th:if="${orders == null or orders.isEmpty()}">
+
+                <i class="bi bi-bag-x"></i>
+
+                <h3>No Orders Yet</h3>
+
+                <p>
+
+                    You have not placed any orders yet.
+
+                    Explore our perfume collection and gifting products
+                    to find something special for yourself or your loved ones.
+
+                </p>
+
+                <a th:href="@{/perfumes}"
+                   class="shop-btn">
+
+                    <i class="bi bi-shop"></i>
+
+                    Continue Shopping
+
+                </a>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="order-note">
+
+                <i class="bi bi-info-circle"></i>
+
+                &nbsp;
+
+                Your order history displays orders placed using your account.
+
+                You can view your order details, track delivery,
+                check payment status and open your receipt from this page.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        © 2026 Perfume &amp; Gifting Hub
+        | Luxury Fragrances &amp; Beautiful Gifts
+
+    </footer>
+
+</body>
+
+</html>

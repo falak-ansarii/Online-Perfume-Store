@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ingredient Form | Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F3E5D4;
+            color: #542A35;
+        }
+
+        .form-container {
+            max-width: 850px;
+            margin: 40px auto;
+            background: #FFF9F0;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(80, 35, 45, 0.10);
+        }
+
+        h2 {
+            color: #682F3D;
+            font-weight: 700;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #682F3D;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 9px;
+            padding: 11px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #A65D6D;
+            box-shadow: 0 0 0 0.2rem rgba(104, 47, 61, 0.12);
+        }
+
+        .btn-maroon {
+            background: #682F3D;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+        }
+
+        .btn-maroon:hover {
+            background: #4F202D;
+            color: white;
+        }
+
+        .btn-back {
+            border: 1px solid #682F3D;
+            color: #682F3D;
+            padding: 11px 22px;
+        }
+
+        .btn-back:hover {
+            background: #682F3D;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="form-container">
+
+        <h2 th:text="${isEdit ? 'Edit Ingredient Information' : 'Add Ingredient Information'}">
+            Add Ingredient Information
+        </h2>
+
+        <p class="text-muted mb-4">
+            Enter perfume ingredients, fragrance notes and verification details.
+        </p>
+
+        <!-- ERROR MESSAGE -->
+        <div th:if="${error}"
+             class="alert alert-danger"
+             th:text="${error}">
+        </div>
+
+        <!-- EMPTY PERFUME LIST -->
+        <div th:if="${perfumes == null or #lists.isEmpty(perfumes)}"
+             class="alert alert-warning">
+
+            <i class="bi bi-exclamation-triangle"></i>
+            No perfumes found. Please add a perfume first in Perfume Management.
+
+        </div>
+
+        <form th:action="@{/admin/ingredients/save}"
+              th:object="${ingredient}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <!-- PERFUME NAME -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Perfume Name *
+                </label>
+
+                <!-- SEARCH PERFUME -->
+                <input type="text"
+                       id="perfumeSearch"
+                       class="form-control mb-2"
+                       placeholder="Search perfume by name or brand..."
+                       autocomplete="off">
+
+                <!-- PERFUME DROPDOWN -->
+                <select th:field="*{perfumeName}"
+                        id="perfumeSelect"
+                        class="form-select"
+                        required>
+
+                    <option value="">
+                        -- Select Perfume --
+                    </option>
+
+                    <option th:each="perfume : ${perfumes}"
+                            th:value="${perfume.name}"
+                            th:text="${perfume.name + ' - ' + perfume.brand}"
+                            th:attr="data-search=${#strings.toLowerCase(perfume.name + ' ' + perfume.brand)}">
+                    </option>
+
+                </select>
+
+                <small class="text-muted d-block mt-2">
+
+                    Select from your existing perfume collection.
+
+                    <span th:if="${perfumes != null}"
+                          th:text="'Total perfumes: ' + ${#lists.size(perfumes)}">
+                    </span>
+
+                </small>
+
+            </div>
+
+            <!-- FULL INGREDIENTS -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Full Ingredients
+                </label>
+
+                <textarea th:field="*{fullIngredients}"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Enter complete ingredient list">
+                </textarea>
+
+            </div>
+
+            <!-- FRAGRANCE NOTES -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Fragrance Notes
+                </label>
+
+                <textarea th:field="*{fragranceNotes}"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Example: Rose, Oud, Vanilla">
+                </textarea>
+
+            </div>
+
+            <!-- ALLERGEN INFORMATION -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Allergen Information
+                </label>
+
+                <textarea th:field="*{allergenInformation}"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Enter allergen information">
+                </textarea>
+
+            </div>
+
+            <!-- PRODUCT DESCRIPTION -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Product Description
+                </label>
+
+                <textarea th:field="*{productDescription}"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Enter product description">
+                </textarea>
+
+            </div>
+
+            <!-- SOURCE NAME -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Information Source
+                </label>
+
+                <input type="text"
+                       th:field="*{sourceName}"
+                       class="form-control"
+                       placeholder="Enter source name">
+
+            </div>
+
+            <!-- SOURCE URL -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Source URL
+                </label>
+
+                <input type="url"
+                       th:field="*{sourceUrl}"
+                       class="form-control"
+                       placeholder="https://example.com">
+
+            </div>
+
+            <!-- VERIFICATION STATUS -->
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Verification Status
+                </label>
+
+                <select th:field="*{verificationStatus}"
+                        class="form-select">
+
+                    <option value="NOT_VERIFIED">
+                        Not Verified
+                    </option>
+
+                    <option value="VERIFIED">
+                        Verified
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- VERIFIED DATE -->
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Verified Date
+                </label>
+
+                <input type="date"
+                       th:field="*{verifiedAt}"
+                       class="form-control">
+
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="d-flex gap-2 flex-wrap">
+
+                <button type="submit"
+                        class="btn btn-maroon"
+                        th:disabled="${perfumes == null or #lists.isEmpty(perfumes)}">
+
+                    <span th:text="${isEdit ? 'Update Ingredient' : 'Save Ingredient'}">
+                        Save Ingredient
+                    </span>
+
+                </button>
+
+                <a th:href="@{/admin/ingredients}"
+                   class="btn btn-back">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const searchInput = document.getElementById("perfumeSearch");
+        const perfumeSelect = document.getElementById("perfumeSelect");
+
+        if (!searchInput || !perfumeSelect) {
+            return;
+        }
+
+        const allOptions = Array.from(perfumeSelect.options);
+
+        searchInput.addEventListener("input", function () {
+
+            const searchValue = this.value.trim().toLowerCase();
+
+            allOptions.forEach(function (option) {
+
+                if (option.value === "") {
+                    option.hidden = false;
+                    return;
+                }
+
+                const searchText = option.getAttribute("data-search") || "";
+
+                option.hidden = !searchText.includes(searchValue);
+
+            });
+
+            const selectedOption = perfumeSelect.options[perfumeSelect.selectedIndex];
+
+            if (selectedOption && selectedOption.hidden) {
+                perfumeSelect.value = "";
+            }
+
+        });
+
+    });
+</script>
+
+<script th:src="@{/js/admin-common.js(v=20261104)}"></script>
+
+</body>
+</html>

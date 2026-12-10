@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Gifting Collection | Perfume &amp; Gifting Hub</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #5A3A38;
+            min-height: 100vh;
+            background: #FBF5F1;
+        }
+
+        /* NAVBAR */
+
+        .navbar-custom {
+            background: rgba(255,250,247,0.97);
+            border-bottom: 1px solid rgba(167,103,98,0.14);
+            padding: 11px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 3px 15px rgba(84,49,46,0.06);
+        }
+
+        .navbar-custom .container {
+            max-width: 1400px;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            color: #734340 !important;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .logo:hover {
+            color: #B56D69 !important;
+        }
+
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #654F4B !important;
+            font-size: 13px;
+            font-weight: 500;
+            margin: 0 2px;
+            padding: 7px 8px !important;
+            transition: 0.3s;
+            white-space: nowrap;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #B86F6F !important;
+        }
+
+        .nav-link.active {
+            font-weight: 600;
+        }
+
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -2px;
+            width: 26px;
+            height: 2px;
+            border-radius: 10px;
+            background: #C98278;
+        }
+
+        .nav-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A66A63 !important;
+            text-decoration: none;
+            font-size: 18px;
+            margin-left: 4px;
+            transition: 0.3s;
+            position: relative;
+            border-radius: 50%;
+        }
+
+        .nav-icon:hover {
+            color: #7C4141 !important;
+            background: rgba(184,111,111,0.08);
+            transform: translateY(-1px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 0;
+            right: -2px;
+            min-width: 16px;
+            height: 16px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: #C98278;
+            color: #FFFFFF;
+            padding: 0 4px;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(115,67,64,0.22) !important;
+            box-shadow: none !important;
+            padding: 6px 9px;
+        }
+
+        .navbar-toggler i {
+            color: #734340;
+            font-size: 23px;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 45px 20px 38px;
+            background:
+                linear-gradient(
+                    rgba(255,250,246,0.72),
+                    rgba(255,246,241,0.80)
+                ),
+                url('/images/dashboard-page.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            text-align: center;
+            color: #4A2929;
+            min-height: 255px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-small {
+            color: #B57B3C;
+            font-size: 12px;
+            letter-spacing: 2.3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            color: #4C2728;
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.18;
+            margin: 0 auto 10px;
+            max-width: 800px;
+        }
+
+        .hero h1 span {
+            color: #B86F6F;
+        }
+
+        .hero p {
+            max-width: 690px;
+            margin: 0 auto;
+            color: #806B66;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* COLLECTION */
+
+        .collection-area {
+            max-width: 1400px;
+            margin: auto;
+            padding: 30px 5% 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-mini {
+            color: #B57B3C;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .section-title h2 {
+            font-family: 'Cinzel', serif;
+            color: #5A3535;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .section-title p {
+            color: #806B66;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        /* CATEGORY FILTERS */
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 27px;
+        }
+
+        .category-btn {
+            border: 1px solid #E1CFC8;
+            background: rgba(255,255,255,0.94);
+            color: #6C4E4A;
+            border-radius: 30px;
+            padding: 9px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 2px 8px rgba(90,50,40,0.025);
+        }
+
+        .category-btn:hover {
+            background: #F3DCD5;
+            color: #6A3C39;
+            border-color: #D5AAA2;
+            transform: translateY(-1px);
+        }
+
+        .category-btn.active {
+            background: #B86F6F;
+            color: #FFFFFF;
+            border-color: #B86F6F;
+            box-shadow: 0 4px 13px rgba(184,111,111,0.16);
+        }
+
+        /* PRODUCT CARDS */
+
+        .product-item {
+            display: block;
+        }
+
+        .product-card {
+            background: rgba(255,255,255,0.98);
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            min-height: 410px;
+            border: 1px solid #EADBD5;
+            box-shadow: 0 6px 20px rgba(70,40,35,0.06);
+            transition: 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(70,40,35,0.11);
+            border-color: #D9AAA1;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            background: #F6ECE7;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: 0.4s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 37px;
+            height: 37px;
+            border: 1px solid rgba(168,111,106,0.12);
+            border-radius: 50%;
+            background: rgba(255,252,250,0.96);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            color: #A66A63;
+            font-size: 17px;
+            cursor: pointer;
+            box-shadow: 0 3px 11px rgba(0,0,0,0.07);
+            transition: 0.25s;
+        }
+
+        .wishlist-btn:hover {
+            transform: scale(1.07);
+            color: #B86F6F;
+            background: #FFF7F4;
+        }
+
+        .wishlist-btn.active {
+            color: #B86F6F;
+            background: #F9E2DC;
+        }
+
+        .product-body {
+            padding: 17px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .category-tag {
+            display: inline-block;
+            width: max-content;
+            background: #F7E6E0;
+            color: #98635C;
+            border: 1px solid #F0D6CF;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .product-name {
+            color: #5A3535;
+            font-size: 17px;
+            font-weight: 600;
+            margin: 8px 0 5px;
+            line-height: 1.32;
+        }
+
+        .product-desc {
+            color: #806B66;
+            font-size: 10px;
+            line-height: 1.55;
+            min-height: 35px;
+            margin-bottom: 0;
+        }
+
+        .product-price {
+            color: #A66A63;
+            font-size: 19px;
+            font-weight: 700;
+            margin-top: auto;
+            padding-top: 10px;
+        }
+
+        /* ADD TO CART */
+
+        .add-btn {
+            width: 100%;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            background: linear-gradient(135deg, #C98278, #B86F6F);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: linear-gradient(135deg, #B86F6F, #A86159);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 13px rgba(184,111,111,0.14);
+        }
+
+        .add-btn.added {
+            background: #6D8A70;
+        }
+
+        .added-msg {
+            display: none;
+            text-align: center;
+            color: #58735E;
+            font-size: 9px;
+            margin-top: 5px;
+        }
+
+        /* CUSTOM HAMPER CTA */
+
+        .cta-box {
+            margin-top: 42px;
+            padding: 38px 25px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #5B3030, #744441);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #FFFFFF;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(70,35,35,0.10);
+        }
+
+        .cta-box h3 {
+            font-family: 'Cinzel', serif;
+            color: #FFF6F3;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .cta-box p {
+            color: #EEDAD5;
+            font-size: 12px;
+            max-width: 670px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 16px;
+            padding: 11px 22px;
+            border-radius: 25px;
+            background: #F0CFC6;
+            color: #5A3030;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #FFFFFF;
+            color: #5A3030;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #F3E8E2;
+            color: #806B66;
+            padding: 35px 6% 20px;
+            margin-top: 0;
+            border-top: 1px solid #E5D3CC;
+        }
+
+        footer h4 {
+            color: #734340;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 9px;
+            font-size: 18px;
+        }
+
+        footer h6 {
+            color: #7E4E49;
+            margin-bottom: 9px;
+            font-size: 12px;
+        }
+
+        footer p {
+            color: #806B66;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: #806B66;
+            text-decoration: none;
+            font-size: 11px;
+            display: block;
+            margin-bottom: 6px;
+            transition: 0.2s;
+        }
+
+        footer a:hover {
+            color: #B86F6F;
+        }
+
+        .footer-bottom {
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px solid #E1D0CA;
+            text-align: center;
+            color: #9A817B;
+            font-size: 9px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1200px) {
+            .nav-link {
+                padding-left: 5px !important;
+                padding-right: 5px !important;
+                font-size: 12px;
+            }
+        }
+
+        @media(max-width: 992px) {
+            .navbar-nav {
+                margin-top: 12px;
+                align-items: flex-start;
+            }
+
+            .nav-link {
+                margin-left: 0;
+                margin-top: 2px;
+            }
+
+            .nav-icon {
+                margin-left: 0;
+                margin-top: 3px;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .hero {
+                padding: 45px 18px 38px;
+                min-height: 245px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 12px;
+            }
+
+            .collection-area {
+                padding: 25px 5% 45px;
+            }
+
+            .section-title {
+                margin-bottom: 17px;
+            }
+
+            .section-title h2 {
+                font-size: 27px;
+            }
+
+            .section-title p {
+                font-size: 11px;
+            }
+
+            .category-tabs {
+                gap: 7px;
+                margin-bottom: 23px;
+            }
+
+            .category-btn {
+                padding: 8px 13px;
+                font-size: 11px;
+            }
+
+            .product-img {
+                height: 220px;
+            }
+
+            .product-card {
+                min-height: 400px;
+            }
+
+            .cta-box {
+                margin-top: 35px;
+                padding: 31px 20px;
+            }
+
+            .cta-box h3 {
+                font-size: 24px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .logo {
+                font-size: 17px;
+            }
+
+            .hero {
+                min-height: 230px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-small {
+                font-size: 9px;
+                letter-spacing: 1.6px;
+            }
+
+            .section-title h2 {
+                font-size: 24px;
+            }
+
+            .category-btn {
+                padding: 7px 11px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body th:attr="data-logged-in=${loggedIn}">
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+
+    <div class="container">
+
+        <a class="navbar-brand logo"
+           th:href="@{/dashboard}">
+
+            Perfume &amp; Gifting Hub
+
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navMenu">
+
+            <i class="bi bi-list"></i>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/dashboard}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/perfumes}">
+                        Perfumes
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/mood-finder}">
+                        Mood Finder
+                    </a>
+                </li>
+				<li class="nav-item">
+				<a class="nav-link" th:href="@{/allergy-preferences}">
+				Allergy Checker</a>
+				</li>
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       th:href="@{/gifting-collection}">
+                        Gifts
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/budget-gifts}">
+                        Budget Gifts
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/offers}">
+                        Offers
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/contact}">
+                        Contact
+                    </a>
+                </li>
+
+
+<li class="nav-item"><a class="nav-link" th:href="@{/custom-hamper}">Customize Hamper</a></li>
+
+                <li class="nav-item">
+                    <a class="nav-icon"
+                       th:href="@{/wishlist}"
+                       title="Wishlist">
+
+                        <i class="bi bi-heart-fill"></i>
+
+                    </a>
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-icon"
+                       th:href="@{/cart}"
+                       title="Cart">
+
+                        <i class="bi bi-bag-heart-fill"></i>
+
+                        <span class="cart-badge" id="cartCount">
+                            0
+                        </span>
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-icon"
+                       th:href="@{/profile}"
+                       title="Profile">
+
+                        <i class="bi bi-person-circle"></i>
+
+                    </a>
+                </li>
+
+</ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-small">
+            Curated Gifting Collection
+        </div>
+
+        <h1>
+            Find A Gift They’ll
+            <span>Remember</span>
+        </h1>
+
+        <p>
+            Explore jewellery, chocolates, wallets, watches,
+            bouquets, teddies, gift hampers and keepsakes
+            for every special occasion.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- COLLECTION -->
+
+<section class="collection-area">
+
+    <div class="section-title">
+
+        <div class="section-mini">
+            Something Special For Everyone
+        </div>
+
+        <h2>Gifting Collection</h2>
+
+        <p>
+            Choose a category and discover something special.
+        </p>
+
+    </div>
+
+    <!-- YOUR EXISTING CATEGORIES -->
+
+    <div class="category-tabs">
+
+        <button class="category-btn active"
+                data-category="all"
+                onclick="filterProducts('all', this)">
+            All Gifts
+        </button>
+
+        <button class="category-btn"
+                data-category="jewellery"
+                onclick="filterProducts('jewellery', this)">
+            Jewellery
+        </button>
+
+        <button class="category-btn"
+                data-category="chocolates"
+                onclick="filterProducts('chocolates', this)">
+            Chocolates
+        </button>
+
+        <button class="category-btn"
+                data-category="wallets"
+                onclick="filterProducts('wallets', this)">
+            Wallets
+        </button>
+
+        <button class="category-btn"
+                data-category="watches"
+                onclick="filterProducts('watches', this)">
+            Watches
+        </button>
+
+        <button class="category-btn"
+                data-category="bouquets"
+                onclick="filterProducts('bouquets', this)">
+            Bouquets
+        </button>
+
+        <button class="category-btn"
+                data-category="teddies"
+                onclick="filterProducts('teddies', this)">
+            Teddies
+        </button>
+
+        <button class="category-btn"
+                data-category="giftsets"
+                onclick="filterProducts('giftsets', this)">
+            Gift Sets
+        </button>
+
+        <button class="category-btn"
+                data-category="keepsakes"
+                onclick="filterProducts('keepsakes', this)">
+            Keepsakes
+        </button>
+
+    </div>
+
+    <!-- PRODUCTS ARE DISPLAYED HERE -->
+
+    <div class="row g-3" id="productContainer"></div>
+
+    <!-- CUSTOM HAMPER -->
+
+    <div class="cta-box">
+
+        <h3>Want To Create Your Own Gift?</h3>
+
+        <p>
+            Select your budget, occasion, perfume, chocolates,
+            flowers and extra gifts to create a personalized hamper.
+        </p>
+
+        <a th:href="@{/custom-hamper}" class="cta-btn">
+
+            <i class="bi bi-gift-fill"></i>
+
+            Create Custom Hamper
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="row g-4">
+
+        <div class="col-md-5">
+
+            <h4>Perfume &amp; Gifting Hub</h4>
+
+            <p>
+                Your destination for perfumes, thoughtful gifts
+                and memorable gifting experiences.
+            </p>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <h6>Explore</h6>
+
+            <a th:href="@{/dashboard}">Home</a>
+
+            <a th:href="@{/perfumes}">Perfumes</a>
+
+            <a th:href="@{/gifting-collection}">Gifts</a>
+
+            <a th:href="@{/budget-gifts}">Budget Gifts</a>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <h6>Services</h6>
+
+            <a th:href="@{/mood-finder}">Mood Finder</a>
+
+            <a th:href="@{/custom-hamper}">Custom Hamper</a>
+
+            <a th:href="@{/offers}">Offers</a>
+
+            <a th:href="@{/contact}">Contact</a>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <h6>My Account</h6>
+
+            <a th:href="@{/profile}">Profile</a>
+
+            <a th:href="@{/orders}">Orders</a>
+
+            <a th:href="@{/wishlist}">Wishlist</a>
+
+            <a th:href="@{/cart}">Cart</a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 Perfume &amp; Gifting Hub
+        | Luxury Fragrances &amp; Beautiful Gifts
+
+    </div>
+
+</footer>
+
+<script>
+
+    /*
+     * GIFTS ARE LOADED ONLY FROM DATABASE
+     */
+
+    let productData = [];
+
+    /* =====================================================
+       CATEGORY LABEL
+    ===================================================== */
+
+    function formatCategory(category) {
+
+        const categoryNames = {
+            jewellery: "Jewellery",
+            chocolates: "Chocolates",
+            wallets: "Wallets",
+            watches: "Watches",
+            bouquets: "Bouquets",
+            teddies: "Teddies",
+            giftsets: "Gift Sets",
+            keepsakes: "Keepsakes"
+        };
+
+        return categoryNames[category] || category;
+
+    }
+
+    /* =====================================================
+       LOGIN CHECK
+    ===================================================== */
+
+    function requireLogin() {
+
+        const loggedIn =
+            document.body.getAttribute("data-logged-in");
+
+        if (loggedIn !== "true") {
+
+            alert("Please login to use Cart or Wishlist.");
+
+            window.location.href = "/login";
+
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+    /* =====================================================
+       WISHLIST STORAGE
+    ===================================================== */
+
+    function getWishlist() {
+
+        return JSON.parse(
+            localStorage.getItem("giftWishlist")
+        ) || [];
+
+    }
+
+    function saveWishlist(wishlist) {
+
+        localStorage.setItem(
+            "giftWishlist",
+            JSON.stringify(wishlist)
+        );
+
+    }
+
+    /* =====================================================
+       CART COUNT
+    ===================================================== */
+
+    function updateCartCount() {
+
+        const cart = JSON.parse(
+            localStorage.getItem("giftCart")
+        ) || [];
+
+        const count = cart.reduce(function (total, item) {
+
+            return total + (Number(item.quantity) || 0);
+
+        }, 0);
+
+        const cartCount = document.getElementById("cartCount");
+
+        if (cartCount) {
+
+            cartCount.innerText = count;
+
+            cartCount.style.display =
+                count > 0 ? "flex" : "none";
+
+        }
+
+    }
+
+    /* =====================================================
+       WISHLIST
+    ===================================================== */
+
+    function toggleWishlist(button, product) {
+
+        if (!requireLogin()) {
+            return;
+        }
+
+        let wishlist = getWishlist();
+
+        const existingIndex = wishlist.findIndex(function (item) {
+
+            return item.id === product.id;
+
+        });
+
+        const icon = button.querySelector("i");
+
+        if (existingIndex === -1) {
+
+            wishlist.push({
+                id: product.id,
+                name: product.name,
+                category: product.category,
+                price: product.price,
+                image: product.image
+            });
+
+            button.classList.add("active");
+            icon.className = "bi bi-heart-fill";
+
+        } else {
+
+            wishlist.splice(existingIndex, 1);
+
+            button.classList.remove("active");
+            icon.className = "bi bi-heart";
+
+        }
+
+        saveWishlist(wishlist);
+
+    }
+
+    /* =====================================================
+       ADD TO CART
+    ===================================================== */
+
+    function addToCart(product, button) {
+
+        if (!requireLogin()) {
+            return;
+        }
+
+        let cart = JSON.parse(
+            localStorage.getItem("giftCart")
+        ) || [];
+
+        const existing = cart.find(function (item) {
+
+            return item.id === product.id;
+
+        });
+
+        if (product.stock <= 0) {
+
+            alert("This gift is currently out of stock.");
+
+            return;
+
+        }
+
+        if (existing
+                && Number(existing.quantity || 0) >= product.stock) {
+
+            alert("Only " + product.stock + " unit(s) are available.");
+
+            return;
+
+        }
+
+        if (existing) {
+
+            existing.quantity += 1;
+
+            existing.databaseId = product.databaseId;
+            existing.stock = product.stock;
+
+        } else {
+
+            cart.push({
+
+                id: product.id,
+
+                name: product.name,
+
+                category: product.category,
+
+                price: product.price,
+
+                image: product.image,
+
+                quantity: 1,
+
+                databaseId: product.databaseId,
+
+                stock: product.stock
+
+            });
+
+        }
+
+        localStorage.setItem(
+            "giftCart",
+            JSON.stringify(cart)
+        );
+
+        updateCartCount();
+
+        button.innerHTML =
+            '<i class="bi bi-check2"></i> Added';
+
+        button.classList.add("added");
+
+        const message = button.nextElementSibling;
+
+        if (message) {
+            message.style.display = "block";
+        }
+
+        setTimeout(function () {
+
+            button.innerHTML =
+                '<i class="bi bi-bag-plus"></i> Add to Cart';
+
+            button.classList.remove("added");
+
+        }, 1500);
+
+    }
+
+    /* =====================================================
+       RESTORE WISHLIST BUTTONS
+    ===================================================== */
+
+    function restoreWishlist() {
+
+        const wishlist = getWishlist();
+
+        document.querySelectorAll(".product-item").forEach(
+            function (productElement) {
+
+                const button =
+                    productElement.querySelector(".wishlist-btn");
+
+                if (!button) {
+                    return;
+                }
+
+                const productId = button.dataset.productId;
+
+                const exists = wishlist.some(function (item) {
+
+                    return item.id === productId;
+
+                });
+
+                if (exists) {
+
+                    button.classList.add("active");
+
+                    const icon = button.querySelector("i");
+
+                    if (icon) {
+                        icon.className = "bi bi-heart-fill";
+                    }
+
+                }
+
+            }
+        );
+
+    }
+
+    /* =====================================================
+       RENDER PRODUCTS
+    ===================================================== */
+
+    function renderProducts(list) {
+
+        const container =
+            document.getElementById("productContainer");
+
+        container.innerHTML = "";
+
+        if (!list || list.length === 0) {
+
+            container.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <i class="bi bi-gift"
+                       style="font-size:45px;color:#C98278;"></i>
+
+                    <h5 style="color:#5A3535;margin-top:15px;">
+                        No Gifts Available
+                    </h5>
+
+                    <p style="color:#806B66;font-size:13px;">
+                        No products are currently available in this category.
+                    </p>
+                </div>
+            `;
+
+            return;
+
+        }
+
+        list.forEach(function (product) {
+
+            const column = document.createElement("div");
+
+            column.className =
+                "col-12 col-sm-6 col-lg-3 product-item";
+
+            column.dataset.category = product.category;
+
+            const card = document.createElement("div");
+
+            card.className = "product-card";
+
+            const imageBox = document.createElement("div");
+
+            imageBox.className = "product-img";
+
+            const wishlistButton = document.createElement("button");
+
+            wishlistButton.type = "button";
+            wishlistButton.className = "wishlist-btn";
+            wishlistButton.title = "Add to Wishlist";
+            wishlistButton.dataset.productId = product.id;
+
+            wishlistButton.innerHTML =
+                '<i class="bi bi-heart"></i>';
+
+            wishlistButton.addEventListener("click", function () {
+
+                toggleWishlist(wishlistButton, product);
+
+            });
+
+            const image = document.createElement("img");
+
+            image.src = product.image;
+            image.alt = product.name;
+            image.loading = "lazy";
+
+            image.onerror = function () {
+
+                image.style.opacity = "0";
+
+            };
+
+            imageBox.appendChild(wishlistButton);
+            imageBox.appendChild(image);
+
+            const body = document.createElement("div");
+
+            body.className = "product-body";
+
+            const categoryTag = document.createElement("span");
+
+            categoryTag.className = "category-tag";
+
+            categoryTag.textContent =
+                formatCategory(product.category);
+
+            const name = document.createElement("div");
+
+            name.className = "product-name";
+            name.textContent = product.name;
+
+            const description = document.createElement("div");
+
+            description.className = "product-desc";
+            description.textContent = product.description;
+
+            const price = document.createElement("div");
+
+            price.className = "product-price";
+
+            price.textContent =
+                "₹" + product.price.toLocaleString("en-IN");
+
+            const addButton = document.createElement("button");
+
+            addButton.type = "button";
+            addButton.className = "add-btn";
+
+            const outOfStock = product.stock <= 0;
+
+            addButton.disabled = outOfStock;
+
+            addButton.innerHTML = outOfStock
+                ? 'Out of Stock'
+                : '<i class="bi bi-bag-plus"></i> Add to Cart';
+
+            if (outOfStock) {
+
+                addButton.style.background = "#9B9290";
+                addButton.style.cursor = "not-allowed";
+
+            }
+
+            addButton.addEventListener("click", function () {
+
+                addToCart(product, addButton);
+
+            });
+
+            const addedMessage = document.createElement("div");
+
+            addedMessage.className = "added-msg";
+
+            addedMessage.innerHTML =
+                '<i class="bi bi-check-circle-fill"></i> Added to Cart';
+
+            body.appendChild(categoryTag);
+            body.appendChild(name);
+            body.appendChild(description);
+            body.appendChild(price);
+            body.appendChild(addButton);
+            body.appendChild(addedMessage);
+
+            card.appendChild(imageBox);
+            card.appendChild(body);
+
+            column.appendChild(card);
+
+            container.appendChild(column);
+
+        });
+
+        restoreWishlist();
+
+    }
+
+    /* =====================================================
+       FILTER PRODUCTS
+    ===================================================== */
+
+    function filterProducts(category, button) {
+
+        document.querySelectorAll(".category-btn").forEach(
+            function (btn) {
+
+                btn.classList.remove("active");
+
+            }
+        );
+
+        if (button) {
+            button.classList.add("active");
+        }
+
+        if (category === "all") {
+
+            renderProducts(productData);
+
+            return;
+
+        }
+
+        const filteredProducts = productData.filter(
+            function (product) {
+
+                return product.category === category;
+
+            }
+        );
+
+        renderProducts(filteredProducts);
+
+    }
+
+    /* =====================================================
+       DATABASE GIFT CATEGORIES
+    ===================================================== */
+
+    function normalizeDatabaseGiftCategory(value) {
+
+        const category = String(value || "")
+            .trim()
+            .toLowerCase()
+            .replace(/[ _-]+/g, "");
+
+        const categoryMap = {
+
+            jewellery: "jewellery",
+
+            jewelry: "jewellery",
+
+            chocolates: "chocolates",
+
+            wallets: "wallets",
+
+            watches: "watches",
+
+            bouquets: "bouquets",
+
+            teddies: "teddies",
+
+            giftsets: "giftsets",
+
+            keepsakes: "keepsakes"
+
+        };
+
+        return categoryMap[category] || "";
+
+    }
+
+    function databaseGiftDescription(category) {
+
+        const descriptions = {
+
+            jewellery:
+                "Elegant jewellery piece perfect for gifting.",
+
+            chocolates:
+                "Delicious chocolates beautifully packed for gifting.",
+
+            wallets:
+                "Stylish wallet designed for elegant everyday gifting.",
+
+            watches:
+                "Stylish watch perfect for birthdays and celebrations.",
+
+            bouquets:
+                "Beautiful bouquet made for memorable occasions.",
+
+            teddies:
+                "Soft and adorable teddy perfect for gifting.",
+
+            giftsets:
+                "Beautifully arranged gift hamper for special moments.",
+
+            keepsakes:
+                "A thoughtful keepsake to preserve beautiful memories."
+
+        };
+
+        return descriptions[category]
+            || "A thoughtful gift for someone special.";
+
+    }
+
+    /* =====================================================
+       LOAD GIFTS ONLY FROM DATABASE
+    ===================================================== */
+
+    async function loadDatabaseGifts() {
+
+        const container =
+            document.getElementById("productContainer");
+
+        container.innerHTML = `
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border"
+                     style="color:#B86F6F;"
+                     role="status">
+                </div>
+
+                <p style="color:#806B66;margin-top:12px;font-size:13px;">
+                    Loading gifts...
+                </p>
+            </div>
+        `;
+
+        try {
+
+            const response = await fetch(
+                "/api/customer-gifts",
+                {
+                    method: "GET",
+
+                    headers: {
+                        "Accept": "application/json"
+                    },
+
+                    credentials: "same-origin",
+
+                    cache: "no-store"
+                }
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Gift API returned HTTP " + response.status
+                );
+
+            }
+
+            const records = await response.json();
+
+            if (!Array.isArray(records)) {
+
+                throw new Error(
+                    "Gift API response was not a list."
+                );
+
+            }
+
+            productData = records
+                .filter(function (gift) {
+
+                    return gift
+                        && gift.id != null
+                        && String(gift.name || "").trim() !== ""
+                        && Number.isFinite(Number(gift.price))
+                        && Number(gift.price) > 0;
+
+                })
+                .map(function (gift) {
+
+                    const category =
+                        normalizeDatabaseGiftCategory(gift.category);
+
+                    return {
+
+                        id: "dbgift-" + String(gift.id),
+
+                        databaseId: Number(gift.id),
+
+                        image: String(gift.imagePath || ""),
+
+                        category: category,
+
+                        name: String(gift.name || "").trim(),
+
+                        price: Number(gift.price),
+
+                        description: String(gift.description || "").trim()
+                            || databaseGiftDescription(category),
+
+                        stock: Math.max(0, Number(gift.stock) || 0),
+
+                        databaseProduct: true
+
+                    };
+
+                })
+                .filter(function (product) {
+
+                    return product.category !== ""
+                        && product.image.trim() !== ""
+                        && Number.isFinite(product.price);
+
+                });
+
+            console.log(
+                "Gifts loaded from database:",
+                productData.length
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Could not load gifts from database:",
+                error
+            );
+
+            productData = [];
+
+            container.innerHTML = `
+                <div class="col-12 text-center py-5">
+
+                    <i class="bi bi-exclamation-circle"
+                       style="font-size:40px;color:#B86F6F;"></i>
+
+                    <h5 style="color:#5A3535;margin-top:12px;">
+                        Unable to Load Gifts
+                    </h5>
+
+                    <p style="color:#806B66;font-size:13px;">
+                        Please refresh the page or try again later.
+                    </p>
+
+                    <button class="category-btn"
+                            onclick="location.reload()">
+                        Try Again
+                    </button>
+
+                </div>
+            `;
+
+        }
+
+    }
+
+    /* =====================================================
+       OPEN CATEGORY FROM URL
+    ===================================================== */
+
+    function openCategoryFromURL() {
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        const category = params.get("category");
+
+        if (!category) {
+
+            renderProducts(productData);
+
+            updateCartCount();
+
+            return;
+
+        }
+
+        const button = Array.from(
+            document.querySelectorAll(".category-btn")
+        ).find(function (btn) {
+
+            return btn.dataset.category === category;
+
+        });
+
+        if (button) {
+
+            filterProducts(category, button);
+
+        } else {
+
+            renderProducts(productData);
+
+        }
+
+        updateCartCount();
+
+    }
+
+    /* =====================================================
+       PAGE LOAD
+    ===================================================== */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        async function () {
+
+            await loadDatabaseGifts();
+
+            openCategoryFromURL();
+
+            updateCartCount();
+
+        }
+    );
+
+</script>
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+</body>
+</html>

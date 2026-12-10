@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Contact Us | Perfume & Gifting Hub</title>
+
+<!-- BOOTSTRAP -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- BOOTSTRAP ICONS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* =====================================================
+   BASIC
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    color:#4A2929;
+    min-height:100vh;
+
+    background:
+        linear-gradient(
+            rgba(255,249,246,0.70),
+            rgba(255,242,237,0.88)
+        ),
+        url('/images/login-page.png')
+        center center / cover fixed no-repeat;
+}
+
+
+/* =====================================================
+   DASHBOARD STYLE NAVBAR
+===================================================== */
+.navbar-custom {
+    background: rgba(255,250,246,0.96);
+    border-bottom: 1px solid rgba(184,111,111,0.20);
+    padding: 13px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 4px 18px rgba(90,50,40,0.07);
+}
+
+.navbar-custom .container {
+    max-width: 1380px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    color: #7C4141 !important;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo:hover {
+    color: #B86F6F !important;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: nowrap;
+}
+
+.nav-item {
+    white-space: nowrap;
+}
+
+.nav-link {
+    color: #654C46 !important;
+    margin: 0 !important;
+    padding: 7px 9px !important;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    transition: .3s;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #B86F6F !important;
+}
+
+.nav-link.active {
+    font-weight: 600;
+}
+
+.nav-icon {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #A66A63 !important;
+    font-size: 20px;
+    margin-left: 3px;
+    text-decoration: none;
+    transition: .3s;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.nav-icon:hover {
+    color: #7C4141 !important;
+    background: rgba(184,111,111,.10);
+    border-radius: 50%;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   TOP INTRO
+===================================================== */
+
+.contact-intro{
+    text-align:center;
+    padding:72px 20px 55px;
+    position:relative;
+    overflow:hidden;
+}
+
+.contact-intro::before{
+    content:"";
+    position:absolute;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    border:1px solid rgba(184,111,111,.10);
+    left:-210px;
+    top:-230px;
+}
+
+.contact-intro::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    border:1px solid rgba(201,164,92,.11);
+    right:-160px;
+    bottom:-240px;
+}
+
+.intro-content{
+    position:relative;
+    z-index:2;
+}
+
+.intro-small{
+    color:#B88945;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.intro-title{
+    font-family:'Cinzel',serif;
+    color:#4B2929;
+    font-size:47px;
+    line-height:1.2;
+    font-weight:700;
+    margin-bottom:14px;
+}
+
+.intro-title span{
+    color:#B86F6F;
+}
+
+.intro-text{
+    max-width:650px;
+    margin:auto;
+    color:#806B66;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.ornament{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:11px;
+    margin-top:22px;
+}
+
+.ornament-line{
+    width:60px;
+    height:1px;
+    background:#C9A45C;
+}
+
+.ornament i{
+    color:#B86F6F;
+    font-size:15px;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.contact-area{
+    padding:15px 0 75px;
+}
+
+
+/* =====================================================
+   CONTACT WRAPPER
+===================================================== */
+
+.contact-wrapper{
+    max-width:1120px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:40% 60%;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 25px 65px rgba(61,31,31,.18);
+    border:1px solid rgba(255,255,255,.60);
+}
+
+
+/* =====================================================
+   LEFT MAROON PANEL
+===================================================== */
+
+.contact-panel{
+    position:relative;
+    padding:42px 35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #472323,
+            #683A39 60%,
+            #7A4A47
+        );
+
+    color:#fff;
+    overflow:hidden;
+}
+
+.contact-panel::before{
+    content:"";
+    position:absolute;
+    width:290px;
+    height:290px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.09);
+    top:-150px;
+    right:-130px;
+}
+
+.contact-panel::after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.06);
+    bottom:-120px;
+    left:-100px;
+}
+
+.panel-content{
+    position:relative;
+    z-index:2;
+}
+
+.panel-label{
+    color:#EAC8BF;
+    font-size:10px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+
+.panel-title{
+    font-family:'Cinzel',serif;
+    font-size:29px;
+    line-height:1.35;
+    margin-bottom:13px;
+}
+
+.panel-description{
+    color:#E4CFC9;
+    font-size:12px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+
+/* =====================================================
+   CONTACT DETAILS
+===================================================== */
+
+.detail-item{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    padding:15px 0;
+    border-bottom:1px solid rgba(255,255,255,.09);
+}
+
+.detail-item:last-child{
+    border-bottom:none;
+}
+
+.detail-icon{
+    min-width:42px;
+    height:42px;
+    border-radius:12px;
+    background:rgba(255,255,255,.10);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#F1D2C9;
+    font-size:18px;
+}
+
+.detail-item h6{
+    font-size:12px;
+    font-weight:600;
+    margin:0 0 4px;
+    color:#F8E6E1;
+}
+
+.detail-item p{
+    color:#D9C0BA;
+    font-size:11px;
+    line-height:1.6;
+    margin:0;
+}
+
+.detail-link{
+    color:#F0CFC6;
+    font-size:11px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.detail-link:hover{
+    color:#fff;
+}
+
+
+/* =====================================================
+   SOCIAL
+===================================================== */
+
+.social-area{
+    margin-top:27px;
+}
+
+.social-title{
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:#D9BBB5;
+    margin-bottom:12px;
+}
+
+.social-icons{
+    display:flex;
+    gap:9px;
+}
+
+.social-icon{
+    width:35px;
+    height:35px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.13);
+    color:#F2D8D2;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.social-icon:hover{
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    transform:translateY(-3px);
+}
+
+
+/* =====================================================
+   RIGHT FORM PANEL
+===================================================== */
+
+.form-panel{
+    background:rgba(255,255,255,.95);
+    padding:42px 43px;
+    backdrop-filter:blur(15px);
+}
+
+.form-heading{
+    margin-bottom:27px;
+}
+
+.form-heading small{
+    color:#B88945;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:2.5px;
+    font-weight:600;
+}
+
+.form-heading h2{
+    font-family:'Cinzel',serif;
+    color:#543030;
+    font-size:27px;
+    margin:8px 0 6px;
+}
+
+.form-heading p{
+    color:#8C7470;
+    font-size:12px;
+    margin:0;
+    line-height:1.7;
+}
+
+
+/* =====================================================
+   INPUTS
+===================================================== */
+
+.form-label{
+    color:#654C46;
+    font-size:11px;
+    font-weight:600;
+    margin-bottom:7px;
+}
+
+.field{
+    position:relative;
+}
+
+.field i{
+    position:absolute;
+    top:50%;
+    left:14px;
+    transform:translateY(-50%);
+    color:#B27B73;
+    font-size:15px;
+    z-index:2;
+}
+
+.field textarea + i{
+    top:16px;
+    transform:none;
+}
+
+.form-control,
+.form-select{
+    width:100%;
+    border:1px solid #E4CDC7;
+    background:#FFFDFC;
+    border-radius:12px;
+    padding:12px 13px 12px 40px;
+    color:#503333;
+    font-size:12px;
+    transition:.3s;
+    box-shadow:none;
+}
+
+.form-control::placeholder{
+    color:#B6A09B;
+}
+
+.form-control:focus,
+.form-select:focus{
+    background:#fff;
+    border-color:#C98278;
+    box-shadow:0 0 0 0.18rem rgba(201,130,120,.13);
+}
+
+textarea.form-control{
+    resize:none;
+    min-height:130px;
+    padding-top:13px;
+}
+
+
+/* =====================================================
+   SUBMIT BUTTON
+===================================================== */
+
+.submit-btn{
+    border:none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #A96161,
+            #D3978D
+        );
+
+    color:#fff;
+    border-radius:12px;
+    padding:13px 25px;
+    font-size:12px;
+    font-weight:600;
+    box-shadow:0 9px 23px rgba(169,97,97,.20);
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    background:
+        linear-gradient(
+            135deg,
+            #8D4F4F,
+            #BD7C73
+        );
+
+    color:#fff;
+    transform:translateY(-2px);
+    box-shadow:0 12px 27px rgba(169,97,97,.28);
+}
+
+
+/* =====================================================
+   FORM NOTE
+===================================================== */
+
+.form-note{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:15px;
+    color:#967A74;
+    font-size:10px;
+}
+
+.form-note i{
+    color:#B88945;
+    font-size:13px;
+}
+
+
+/* =====================================================
+   HIGHLIGHT STRIP
+===================================================== */
+
+.highlight-section{
+    max-width:1120px;
+    margin:35px auto 0;
+}
+
+.highlight-card{
+    background:rgba(255,255,255,.89);
+    border:1px solid rgba(201,164,92,.22);
+    border-radius:17px;
+    padding:20px;
+    height:100%;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    box-shadow:0 8px 24px rgba(75,39,39,.06);
+    transition:.3s;
+}
+
+.highlight-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px rgba(75,39,39,.10);
+    border-color:rgba(184,111,111,.32);
+}
+
+.highlight-icon{
+    width:43px;
+    height:43px;
+    min-width:43px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#F2DDD7;
+    color:#A66A63;
+    font-size:18px;
+}
+
+.highlight-card h6{
+    color:#5A3535;
+    font-size:12px;
+    margin:0 0 3px;
+    font-weight:700;
+}
+
+.highlight-card p{
+    color:#907873;
+    font-size:10px;
+    margin:0;
+    line-height:1.5;
+}
+
+
+/* =====================================================
+   FAQ
+===================================================== */
+
+.faq-section{
+    max-width:1120px;
+    margin:65px auto 0;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.section-heading small{
+    color:#B88945;
+    letter-spacing:2.5px;
+    font-size:10px;
+    font-weight:600;
+    text-transform:uppercase;
+}
+
+.section-heading h2{
+    font-family:'Cinzel',serif;
+    color:#523030;
+    font-size:28px;
+    margin:8px 0 6px;
+}
+
+.section-heading p{
+    color:#8D7772;
+    font-size:12px;
+    margin:0;
+}
+
+.faq-card{
+    background:rgba(255,255,255,.92);
+    border:1px solid rgba(201,164,92,.20);
+    border-radius:20px;
+    padding:22px 30px;
+    box-shadow:0 10px 28px rgba(75,39,39,.07);
+}
+
+.accordion-item{
+    border:none;
+    border-bottom:1px solid #ECDDD8;
+    background:transparent;
+}
+
+.accordion-item:last-child{
+    border-bottom:none;
+}
+
+.accordion-button{
+    background:transparent;
+    color:#5A3535;
+    font-size:12px;
+    font-weight:600;
+    padding:17px 4px;
+    box-shadow:none !important;
+}
+
+.accordion-button:not(.collapsed){
+    background:transparent;
+    color:#A15F59;
+}
+
+.accordion-body{
+    color:#806B66;
+    font-size:11px;
+    line-height:1.8;
+    padding:0 4px 17px;
+}
+
+
+/* =====================================================
+   CUSTOM HAMPER CTA
+===================================================== */
+
+.cta-section{
+    max-width:1120px;
+    margin:55px auto 0;
+    border-radius:23px;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4E2828,
+            #754541
+        );
+
+    padding:32px 36px;
+    box-shadow:0 14px 35px rgba(69,34,34,.16);
+    position:relative;
+}
+
+.cta-section::after{
+    content:"";
+    position:absolute;
+    width:240px;
+    height:240px;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:50%;
+    right:-90px;
+    top:-125px;
+}
+
+.cta-content{
+    position:relative;
+    z-index:2;
+}
+
+.cta-small{
+    color:#E7C5BD;
+    text-transform:uppercase;
+    font-size:9px;
+    letter-spacing:2.5px;
+    font-weight:600;
+}
+
+.cta-title{
+    color:#fff;
+    font-family:'Cinzel',serif;
+    font-size:23px;
+    margin:6px 0;
+}
+
+.cta-text{
+    color:#E1CAC4;
+    font-size:11px;
+    margin:0;
+    line-height:1.7;
+}
+
+.cta-btn{
+    display:inline-block;
+    background:#F4DDD7;
+    color:#673A38;
+    border-radius:10px;
+    padding:11px 19px;
+    text-decoration:none;
+    font-size:11px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.cta-btn:hover{
+    background:#fff;
+    color:#522C2C;
+    transform:translateY(-2px);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer{
+    background:rgba(250,239,233,.97);
+    border-top:1px solid rgba(201,164,92,.20);
+    padding:32px 0;
+    margin-top:70px;
+    box-shadow:0 -5px 20px rgba(90,50,40,.04);
+}
+
+.footer-logo{
+    font-family:'Cinzel',serif;
+    color:#7C4141;
+    font-size:19px;
+    font-weight:700;
+}
+
+.footer-text{
+    color:#8B7770;
+    font-size:11px;
+    margin-top:5px;
+}
+
+.footer-link{
+    color:#806B66;
+    font-size:11px;
+    text-decoration:none;
+    margin-left:18px;
+    transition:.3s;
+}
+
+.footer-link:hover{
+    color:#B86F6F;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:991px){
+
+    .nav-link{
+        margin-left:0;
+        margin-top:8px;
+        padding:10px 0 !important;
+    }
+
+    .nav-link.active::after{
+        left:18px;
+        transform:none;
+    }
+
+    .nav-icon{
+        margin-left:0;
+        margin-top:8px;
+        margin-right:15px;
+    }
+
+    .contact-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .contact-panel{
+        padding:35px 28px;
+    }
+
+    .form-panel{
+        padding:35px 28px;
+    }
+}
+
+
+@media(max-width:768px){
+
+    body{
+        background-attachment:scroll;
+    }
+
+    .contact-intro{
+        padding:55px 18px 42px;
+    }
+
+    .intro-title{
+        font-size:33px;
+    }
+
+    .intro-text{
+        font-size:12px;
+    }
+
+    .contact-area{
+        padding-left:15px;
+        padding-right:15px;
+    }
+
+    .contact-wrapper{
+        border-radius:21px;
+    }
+
+    .form-panel{
+        padding:28px 20px;
+    }
+
+    .contact-panel{
+        padding:30px 22px;
+    }
+
+    .highlight-section,
+    .faq-section,
+    .cta-section{
+        margin-left:15px;
+        margin-right:15px;
+    }
+
+    .faq-card{
+        padding:18px 20px;
+    }
+
+    .cta-section{
+        padding:27px 22px;
+        text-align:center;
+    }
+
+    .cta-btn{
+        margin-top:18px;
+    }
+
+    .footer{
+        text-align:center;
+    }
+
+    .footer-link{
+        margin:8px 7px 0;
+        display:inline-block;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<!-- SUCCESS MESSAGE -->
+
+<div class="container mt-3" th:if="${successMessage}">
+    <div class="alert alert-success" th:text="${successMessage}"></div>
+</div>
+
+
+<!-- =====================================================
+     DASHBOARD STYLE NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+
+    <div class="container">
+
+        <!-- LOGO -->
+
+        <a class="navbar-brand logo"
+           th:href="@{/dashboard}">
+
+            PERFUME & GIFTING HUB
+
+        </a>
+
+
+        <!-- MOBILE BUTTON -->
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <i class="bi bi-list"
+               style="color:#E8B4A8;font-size:25px;">
+            </i>
+
+        </button>
+
+
+        <!-- NAVIGATION LINKS -->
+
+        <div class="collapse navbar-collapse"
+             id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/dashboard}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/perfumes}">
+                        Perfumes
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/mood-finder}">
+                        Mood Finder
+                    </a>
+                </li>
+				 <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/allergy-preferences}">
+                        Allergy Checker
+                    </a>
+                </li>
+                 <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/gifting-collection}">
+                        Gift
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/budget-gifts}">
+                        Budget Gift
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/offers}">
+                        Offers
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       th:href="@{/contact}">
+                        Contact
+                    </a>
+                </li>
+
+               
+
+               
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/custom-hamper}">
+                        Customize Hamper
+                    </a>
+                </li>
+				 <li class="nav-item">
+                    <a class="nav-icon"
+                       th:href="@{/wishlist}"
+                       title="Wishlist">
+
+                        <i class="bi bi-heart-fill"></i>
+
+                    </a>
+                </li>
+                    <!-- CART -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-icon"
+                            th:href="@{/cart}"
+                            aria-label="Shopping cart"
+                            title="Shopping Cart">
+
+                            <i class="bi bi-bag-heart-fill"></i>
+
+                        </a>
+
+                    </li>
+               
+
+                <!-- PROFILE -->
+
+                <li class="nav-item">
+                    <a class="nav-icon"
+                       th:href="@{/profile}"
+                       title="My Profile">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     INTRO
+===================================================== -->
+
+<section class="contact-intro">
+
+    <div class="container">
+
+        <div class="intro-content">
+
+            <div class="intro-small">
+                Customer Concierge
+            </div>
+
+            <h1 class="intro-title">
+                Let's Create Something <span>Beautiful</span>
+            </h1>
+
+            <p class="intro-text">
+                Have a question about a fragrance, an order,
+                or a special gift? Our team is here to make
+                your experience smooth, personal and memorable.
+            </p>
+
+            <div class="ornament">
+                <div class="ornament-line"></div>
+                <i class="bi bi-stars"></i>
+                <div class="ornament-line"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT AREA
+===================================================== -->
+
+<section class="contact-area">
+
+    <div class="container">
+
+        <div class="contact-wrapper">
+
+
+            <!-- LEFT PANEL -->
+
+            <div class="contact-panel">
+
+                <div class="panel-content">
+
+                    <div class="panel-label">
+                        Reach Us
+                    </div>
+
+                    <h2 class="panel-title">
+                        We're Always
+                        Happy To Help
+                    </h2>
+
+                    <p class="panel-description">
+                        From choosing the right scent to creating
+                        a personalized hamper, our support team
+                        is just a message away.
+                    </p>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon">
+                            <i class="bi bi-envelope-heart"></i>
+                        </div>
+
+                        <div>
+                            <h6>Email</h6>
+                            <p>support@perfumehub.com</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon">
+                            <i class="bi bi-telephone-heart"></i>
+                        </div>
+
+                        <div>
+                            <h6>Phone</h6>
+                            <p>+91 98765 43210</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOCATION -->
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+
+                        <div>
+
+                            <h6>Location</h6>
+
+                            <p>Ahmedabad, Gujarat, India</p>
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=Ahmedabad,Gujarat,India"
+                                target="_blank"
+                                class="detail-link">
+
+                                View Location
+                                <i class="bi bi-arrow-up-right ms-1"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CUSTOM GIFT -->
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon">
+                            <i class="bi bi-gift"></i>
+                        </div>
+
+                        <div>
+
+                            <h6>Custom Gifting</h6>
+
+                            <p>
+                                Need something personalized?
+                                We can help you create it.
+                            </p>
+
+                            <a
+                                th:href="@{/custom-hamper}"
+                                class="detail-link">
+
+                                Create a Hamper
+                                <i class="bi bi-arrow-right ms-1"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SOCIAL -->
+
+                    <div class="social-area">
+
+                        <div class="social-title">
+                            Follow Our Journey
+                        </div>
+
+                        <div class="social-icons">
+
+                            <a href="#" class="social-icon">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+
+                            <a href="#" class="social-icon">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+
+                            <a href="#" class="social-icon">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+
+                            <a href="#" class="social-icon">
+                                <i class="bi bi-pinterest"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT FORM PANEL -->
+
+            <div class="form-panel" id="messageForm">
+
+                <div class="form-heading">
+
+                    <small>Send A Message</small>
+
+                    <h2>How Can We Help?</h2>
+
+                    <p>
+                        Share your question with us and
+                        we'll be happy to assist you.
+                    </p>
+
+                </div>
+
+
+                <form th:action="@{/contact}" method="post">
+
+                    <div class="row g-3">
+
+
+                        <!-- NAME -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Your Name
+                            </label>
+
+                            <div class="field">
+
+                                <i class="bi bi-person"></i>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    class="form-control"
+                                    placeholder="Enter your name"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Email Address
+                            </label>
+
+                            <div class="field">
+
+                                <i class="bi bi-envelope"></i>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="Enter your email"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SUBJECT -->
+
+                        <div class="col-12">
+
+                            <label class="form-label">
+                                Subject
+                            </label>
+
+                            <div class="field">
+
+                                <i class="bi bi-chat-left-text"></i>
+
+                                <select
+                                    name="subject"
+                                    class="form-select"
+                                    required>
+
+                                    <option value="">
+                                        Select a subject
+                                    </option>
+
+                                    <option>Order Support</option>
+
+                                    <option>Product Query</option>
+
+                                    <option>Custom Gift Request</option>
+
+                                    <option>Delivery Query</option>
+
+                                    <option>General Inquiry</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- MESSAGE -->
+
+                        <div class="col-12">
+
+                            <label class="form-label">
+                                Your Message
+                            </label>
+
+                            <div class="field">
+
+                                <textarea
+                                    name="message"
+                                    class="form-control"
+                                    rows="5"
+                                    placeholder="Tell us how we can help..."
+                                    required></textarea>
+
+                                <i class="bi bi-pencil"></i>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SUBMIT BUTTON -->
+
+                        <div class="col-12 pt-2">
+
+                            <button
+                                type="submit"
+                                class="submit-btn">
+
+                                <i class="bi bi-send me-2"></i>
+                                Send Message
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+
+                <div class="form-note">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    Your information is used only to respond to your request.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             HIGHLIGHTS
+        ================================================== -->
+
+        <div class="highlight-section">
+
+            <div class="row g-3">
+
+
+                <!-- SUPPORT -->
+
+                <div class="col-md-4">
+
+                    <div class="highlight-card">
+
+                        <div class="highlight-icon">
+                            <i class="bi bi-headset"></i>
+                        </div>
+
+                        <div>
+
+                            <h6>Personal Support</h6>
+
+                            <p>
+                                Get assistance for products,
+                                orders and gifting.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PERFUME HELP -->
+
+                <div class="col-md-4">
+
+                    <div class="highlight-card">
+
+                        <div class="highlight-icon">
+                            <i class="bi bi-stars"></i>
+                        </div>
+
+                        <div>
+
+                            <h6>Scent Guidance</h6>
+
+                            <p>
+                                Need help choosing a fragrance?
+                                We can guide you.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GIFTING -->
+
+                <div class="col-md-4">
+
+                    <div class="highlight-card">
+
+                        <div class="highlight-icon">
+                            <i class="bi bi-gift"></i>
+                        </div>
+
+                        <div>
+
+                            <h6>Custom Gifting</h6>
+
+                            <p>
+                                Build a memorable hamper
+                                according to your occasion.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             FAQ
+        ================================================== -->
+
+        <div class="faq-section">
+
+            <div class="section-heading">
+
+                <small>Need To Know</small>
+
+                <h2>Frequently Asked Questions</h2>
+
+                <p>
+                    A few quick answers for your convenience.
+                </p>
+
+            </div>
+
+
+            <div class="faq-card">
+
+                <div class="accordion" id="faqAccordion">
+
+
+                    <!-- FAQ 1 -->
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faqOne">
+
+                                How can I check my orders?
+
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faqOne"
+                            class="accordion-collapse collapse show"
+                            data-bs-parent="#faqAccordion">
+
+                            <div class="accordion-body">
+
+                                Open the My Orders section from
+                                your profile to view your order
+                                history and order details.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FAQ 2 -->
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faqTwo">
+
+                                Can I create a custom gift hamper?
+
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faqTwo"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion">
+
+                            <div class="accordion-body">
+
+                                Yes. Use the Custom Hamper section
+                                to select your budget, occasion,
+                                mood, perfume and other gift items.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FAQ 3 -->
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faqThree">
+
+                                Can you help me choose a perfume?
+
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faqThree"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion">
+
+                            <div class="accordion-body">
+
+                                Yes. You can use the Mood Finder
+                                or contact our support team for
+                                fragrance guidance.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FAQ 4 -->
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faqFour">
+
+                                How can I contact support?
+
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faqFour"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion">
+
+                            <div class="accordion-body">
+
+                                You can send us a message using
+                                the form above, email us or call
+                                our support number.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             CUSTOM HAMPER CTA
+        ================================================== -->
+
+        <div class="cta-section">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <div class="cta-content">
+
+                        <div class="cta-small">
+                            Thoughtful Gifting
+                        </div>
+
+                        <div class="cta-title">
+                            Have A Special Gift In Mind?
+                        </div>
+
+                        <p class="cta-text">
+                            Create a personalized hamper
+                            designed especially for your
+                            special occasion.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4 text-md-end">
+
+                    <a
+                        th:href="@{/custom-hamper}"
+                        class="cta-btn">
+
+                        <i class="bi bi-gift me-1"></i>
+                        Create Custom Hamper
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+
+                <div class="footer-logo">
+                    Perfume & Gifting Hub
+                </div>
+
+                <div class="footer-text">
+                    Luxury fragrances & beautiful gifts,
+                    all in one place.
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+
+                <a th:href="@{/dashboard}" class="footer-link">
+                    Home
+                </a>
+
+                <a th:href="@{/perfumes}" class="footer-link">
+                    Perfumes
+                </a>
+
+                <a th:href="@{/mood-finder}" class="footer-link">
+                    Mood Finder
+                </a>
+
+                <a th:href="@{/budget-gifts}" class="footer-link">
+                    Gifts
+                </a>
+
+                <a th:href="@{/offers}" class="footer-link">
+                    Offers
+                </a>
+
+                <a th:href="@{/profile}" class="footer-link">
+                    Profile
+                </a>
+
+                <a th:href="@{/cart}" class="footer-link">
+                    Cart
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     BOOTSTRAP JAVASCRIPT
+===================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

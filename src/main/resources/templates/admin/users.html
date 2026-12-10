@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management | Perfume & Gifting Hub</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- SweetAlert2 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --wine: #35171d;
+            --wine-dark: #241014;
+            --wine-medium: #50232d;
+            --cream: #fff7ef;
+            --gold: #c99a58;
+            --gold-light: #e7c99a;
+            --text-dark: #38272a;
+            --text-muted: #947c7d;
+            --border: #f0e2dc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f2ee;
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 245px;
+            background: linear-gradient(
+                180deg,
+                var(--wine),
+                var(--wine-dark)
+            );
+            color: var(--cream);
+            padding: 27px 17px;
+            z-index: 1000;
+            box-shadow: 5px 0 25px rgba(53, 23, 29, 0.08);
+        }
+
+        .brand {
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            color: var(--gold-light);
+            padding: 0 10px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.14);
+            margin-bottom: 23px;
+            line-height: 1.6;
+        }
+
+        .brand small {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            color: #c7aeb1;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #e8d6d3;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        .side-link i {
+            font-size: 18px;
+        }
+
+        .side-link:hover,
+        .side-link.active {
+            background: rgba(201, 154, 88, 0.17);
+            color: var(--gold-light);
+            transform: translateX(2px);
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 245px;
+            padding: 30px;
+        }
+
+        .page-title {
+            font-family: 'Cinzel', serif;
+            color: var(--wine);
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .admin-name {
+            color: var(--wine);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 16px;
+            font-size: 12px;
+            white-space: nowrap;
+            box-shadow: 0 5px 18px rgba(53, 23, 29, 0.04);
+        }
+
+        .admin-name i {
+            color: #95703b;
+            font-size: 18px;
+        }
+
+        /* CONTENT CARD */
+
+        .content-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(53, 23, 29, 0.045);
+        }
+
+        .card-heading {
+            color: var(--wine);
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            margin: 0 0 9px;
+        }
+
+        .card-description {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* CUSTOMER COUNT */
+
+        .count-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 13px;
+            background: #f8eee7;
+            border: 1px solid #edddd3;
+            border-radius: 10px;
+            color: var(--wine);
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .count-badge i {
+            color: #a57b49;
+            font-size: 17px;
+        }
+
+        /* BUTTONS */
+
+        .btn-wine {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(
+                110deg,
+                var(--wine-medium),
+                var(--wine-dark)
+            );
+            color: var(--cream);
+            border: 1px solid var(--wine);
+            border-radius: 9px;
+            padding: 12px 17px;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+
+        .btn-wine:hover {
+            background: #60303a;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px rgba(53, 23, 29, 0.13);
+        }
+
+        .search-input {
+            border: 1px solid #e6d5ce;
+            border-radius: 9px;
+            padding: 11px 14px;
+            font-size: 11px;
+            min-height: 42px;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.2rem rgba(201, 154, 88, 0.13);
+        }
+
+        .btn-clear {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 10px 14px;
+            font-size: 11px;
+            color: #765b60;
+            border: 1px solid #e2d2cc;
+            border-radius: 9px;
+            background: white;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .btn-clear:hover {
+            background: #faf2ee;
+            border-color: #cdb7ae;
+            color: var(--wine);
+        }
+
+        /* TABLE */
+
+        .table-responsive {
+            border-radius: 11px;
+            border: 1px solid #f0e5df;
+        }
+
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+            width: 100%;
+        }
+
+        .table thead th {
+            background: #f7ede7;
+            color: #633943;
+            border-bottom: 1px solid #eadbd4;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            padding: 16px 13px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            color: #614c50;
+            font-size: 11px;
+            padding: 16px 13px;
+            border-bottom: 1px solid #f2e8e3;
+            max-width: 220px;
+            overflow-wrap: anywhere;
+        }
+
+        .table tbody tr {
+            transition: background 0.2s;
+        }
+
+        .table tbody tr:hover {
+            background: #fffaf7;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* CUSTOMER */
+
+        .customer-avatar {
+            width: 37px;
+            height: 37px;
+            min-width: 37px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(
+                145deg,
+                #f5e2cb,
+                #ead0a0
+            );
+            color: var(--wine);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .customer-name {
+            color: var(--wine);
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .customer-id {
+            color: #ac9392;
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        /* ROLE COLUMN FIX */
+
+        .table thead th:nth-child(5),
+        .table tbody td:nth-child(5) {
+            min-width: 120px;
+            width: 120px;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-width: 94px;
+            width: auto;
+
+            padding: 7px 12px;
+
+            background: #f5e8d6;
+            color: #795425;
+
+            border: 1px solid #ead8b9;
+            border-radius: 20px;
+
+            font-size: 10px;
+            font-weight: 600;
+
+            white-space: nowrap;
+            overflow: visible;
+            word-break: normal;
+            overflow-wrap: normal;
+            line-height: 1.4;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border-radius: 7px;
+            padding: 8px 10px;
+            font-size: 10px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .btn-edit {
+            color: #77561f;
+            border: 1px solid #ead6b0;
+            background: #fff9eb;
+            text-decoration: none;
+        }
+
+        .btn-edit:hover {
+            background: #f3e2bd;
+            color: #543a13;
+            border-color: #d6b777;
+        }
+
+        .btn-delete {
+            color: #a23949;
+            border: 1px solid #f0d1d4;
+            background: #fff5f5;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            background: #a23949;
+            color: white;
+            border-color: #a23949;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: #967e80;
+            font-size: 12px;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 17px;
+            border-radius: 50%;
+            background: #f8eee7;
+            color: #ad8584;
+            font-size: 27px;
+        }
+
+        .empty-title {
+            font-family: 'Cinzel', serif;
+            color: var(--wine);
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        /* FOOTER */
+
+        .page-footer {
+            text-align: center;
+            color: #a18a8b;
+            font-size: 10px;
+            border-top: 1px solid #eadbd5;
+            padding-top: 22px;
+            margin-top: 30px;
+        }
+
+        /* SWEETALERT */
+
+        .sweet-popup {
+            border-radius: 20px !important;
+            padding: 30px 25px !important;
+            font-family: 'Poppins', sans-serif !important;
+            background: #fffaf5 !important;
+            border: 1px solid #eadbd0 !important;
+            box-shadow: 0 20px 70px rgba(36, 16, 20, 0.18) !important;
+        }
+
+        .sweet-title {
+            color: #35171d !important;
+            font-family: 'Cinzel', serif !important;
+            font-size: 23px !important;
+            font-weight: 600 !important;
+        }
+
+        .sweet-html {
+            color: #8b7074 !important;
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 12px !important;
+            line-height: 1.9 !important;
+        }
+
+        .sweet-confirm {
+            background: linear-gradient(
+                110deg,
+                #50232d,
+                #241014
+            ) !important;
+            color: #fff6ed !important;
+            border: none !important;
+            border-radius: 9px !important;
+            padding: 12px 22px !important;
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+        }
+
+        .sweet-cancel {
+            background: #f2e7df !important;
+            color: #63434a !important;
+            border: 1px solid #e8d7cd !important;
+            border-radius: 9px !important;
+            padding: 12px 22px !important;
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+        }
+
+        .sweet-confirm:hover {
+            background: #68343e !important;
+        }
+
+        .sweet-cancel:hover {
+            background: #e8d6ca !important;
+        }
+
+        .sweet-timer-progress {
+            background: var(--gold) !important;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+                padding: 24px 19px;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 68px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                text-align: center;
+                font-size: 12px;
+                padding: 0 0 18px;
+            }
+
+            .brand small,
+            .side-link span {
+                display: none;
+            }
+
+            .side-link {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .side-link i {
+                font-size: 21px;
+            }
+
+            .main {
+                margin-left: 68px;
+                padding: 20px 13px;
+            }
+
+            .page-title {
+                font-size: 23px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .main {
+                padding: 17px 10px;
+            }
+
+            .content-card {
+                padding: 14px;
+            }
+
+            .top-heading {
+                align-items: flex-start !important;
+            }
+
+            .table thead th,
+            .table tbody td {
+                padding: 12px 10px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-action {
+                justify-content: center;
+            }
+
+            .count-badge {
+                font-size: 10px;
+            }
+
+            .sweet-title {
+                font-size: 20px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            Perfume & Gift Hub
+            <small>ADMIN PANEL</small>
+        </div>
+
+        <a th:href="@{/admin}" class="side-link">
+            <i class="bi bi-grid-1x2"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a th:href="@{/admin/users}" class="side-link active">
+            <i class="bi bi-people"></i>
+            <span>User Management</span>
+        </a>
+
+        <a th:href="@{/logout}" class="side-link">
+            <i class="bi bi-box-arrow-left"></i>
+            <span>Logout</span>
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 top-heading">
+
+            <div>
+                <h1 class="page-title">User Management</h1>
+
+                <p class="page-subtitle mb-0">
+                    Manage your customers and their account details.
+                </p>
+            </div>
+
+            <div class="admin-name">
+                <i class="bi bi-person-circle"></i>
+                <span th:text="${adminName}">Admin</span>
+            </div>
+
+        </div>
+
+
+        <!-- FLASH MESSAGES -->
+
+        <div id="flashMessages" hidden>
+
+            <span
+                id="successMessageData"
+                th:if="${successMessage}"
+                th:text="${successMessage}">
+            </span>
+
+            <span
+                id="errorMessageData"
+                th:if="${errorMessage}"
+                th:text="${errorMessage}">
+            </span>
+
+        </div>
+
+
+        <!-- CUSTOMER LIST CARD -->
+
+        <section class="content-card">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+                    <h2 class="card-heading">Customer Records</h2>
+
+                    <p class="card-description mb-0">
+                        View, search, update and manage customer accounts.
+                    </p>
+                </div>
+
+                <div class="count-badge">
+                    <i class="bi bi-people-fill"></i>
+
+                    <span>
+                        Total Customers:
+                        <strong th:text="${totalUsers}">0</strong>
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND ADD -->
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                <form
+                    th:action="@{/admin/users}"
+                    method="get"
+                    class="d-flex flex-wrap gap-2">
+
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control search-input"
+                        placeholder="Search name, email or phone..."
+                        th:value="${q}"
+                        style="min-width: 240px;">
+
+                    <button type="submit" class="btn-wine">
+                        <i class="bi bi-search"></i>
+                        Search
+                    </button>
+
+                    <a th:href="@{/admin/users}" class="btn-clear">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+                        Clear
+                    </a>
+
+                </form>
+
+                <a th:href="@{/admin/users/new}" class="btn-wine">
+                    <i class="bi bi-person-plus-fill"></i>
+                    Add Customer
+                </a>
+
+            </div>
+
+
+            <!-- CUSTOMER TABLE -->
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>CUSTOMER</th>
+                            <th>EMAIL ADDRESS</th>
+                            <th>PHONE</th>
+                            <th>ADDRESS</th>
+                            <th>ROLE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="customer : ${customers}">
+
+                            <!-- CUSTOMER -->
+
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <div class="customer-avatar">
+                                        <span
+                                            th:text="${customer.fullName != null and !customer.fullName.isBlank() ? #strings.toUpperCase(#strings.substring(customer.fullName, 0, 1)) : 'C'}">
+                                            C
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <div
+                                            class="customer-name"
+                                            th:text="${customer.fullName}">
+                                            Customer Name
+                                        </div>
+
+                                        <div
+                                            class="customer-id"
+                                            th:text="'Customer ID: #' + ${customer.id}">
+                                            Customer ID: #1
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <!-- EMAIL -->
+
+                            <td th:text="${customer.email}">
+                                customer@gmail.com
+                            </td>
+
+                            <!-- PHONE -->
+
+                            <td
+                                th:text="${customer.phone != null and !customer.phone.isBlank() ? customer.phone : '—'}">
+                                —
+                            </td>
+
+                            <!-- ADDRESS -->
+
+                            <td
+                                th:text="${customer.address != null and !customer.address.isBlank() ? customer.address : '—'}">
+                                —
+                            </td>
+
+                            <!-- ROLE: CUSTOMER WILL STAY ON ONE LINE -->
+
+                            <td>
+                                <span
+                                    class="role-badge"
+                                    th:text="${customer.role != null ? customer.role : 'CUSTOMER'}">
+                                    CUSTOMER
+                                </span>
+                            </td>
+
+                            <!-- ACTIONS -->
+
+                            <td>
+                                <div class="action-buttons">
+
+                                    <a
+                                        th:href="@{/admin/users/{id}/edit(id=${customer.id})}"
+                                        class="btn-action btn-edit">
+
+                                        <i class="bi bi-pencil-square"></i>
+                                        Edit
+
+                                    </a>
+
+                                    <form
+                                        th:action="@{/admin/users/{id}/delete(id=${customer.id})}"
+                                        method="post"
+                                        class="delete-form"
+                                        th:attr="data-customer-name=${customer.fullName}">
+
+                                        <button
+                                            type="submit"
+                                            class="btn-action btn-delete">
+
+                                            <i class="bi bi-trash3"></i>
+                                            Delete
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <!-- EMPTY STATE -->
+
+                <div
+                    class="empty-state"
+                    th:if="${#lists.isEmpty(customers)}">
+
+                    <div class="empty-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <h3 class="empty-title">
+                        No Customers Found
+                    </h3>
+
+                    <p class="mb-3">
+                        No matching customer records are available.
+                    </p>
+
+                    <a th:href="@{/admin/users/new}" class="btn-wine">
+                        <i class="bi bi-person-plus"></i>
+                        Add Your First Customer
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            Online Perfume & Gifting Hub &copy; 2026
+
+            <div class="mt-2">
+                Elegant Experiences. Thoughtful Gifting.
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- BOOTSTRAP -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- SWEETALERT2 -->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <!-- SWEETALERT FUNCTIONALITY -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const sweetTheme = {
+                customClass: {
+                    popup: "sweet-popup",
+                    title: "sweet-title",
+                    htmlContainer: "sweet-html",
+                    confirmButton: "sweet-confirm",
+                    cancelButton: "sweet-cancel",
+                    timerProgressBar: "sweet-timer-progress"
+                },
+                buttonsStyling: false,
+                reverseButtons: true
+            };
+
+
+            // SUCCESS MESSAGE
+
+            const successElement =
+                document.getElementById("successMessageData");
+
+            const errorElement =
+                document.getElementById("errorMessageData");
+
+
+            if (successElement && successElement.textContent.trim()) {
+
+                Swal.fire({
+                    ...sweetTheme,
+                    icon: "success",
+                    title: "Successfully Completed!",
+                    text: successElement.textContent.trim(),
+                    confirmButtonText: "Wonderful!",
+                    timer: 3500,
+                    timerProgressBar: true
+                });
+
+            } else if (errorElement && errorElement.textContent.trim()) {
+
+                Swal.fire({
+                    ...sweetTheme,
+                    icon: "error",
+                    title: "Unable to Complete",
+                    text: errorElement.textContent.trim(),
+                    confirmButtonText: "Okay"
+                });
+
+            }
+
+
+            // DELETE CONFIRMATION
+
+            const deleteForms =
+                document.querySelectorAll(".delete-form");
+
+
+            deleteForms.forEach(function (form) {
+
+                form.addEventListener("submit", function (event) {
+
+                    if (form.dataset.confirmed === "true") {
+                        return;
+                    }
+
+                    event.preventDefault();
+
+                    const customerName =
+                        form.dataset.customerName || "this customer";
+
+
+                    Swal.fire({
+
+                        ...sweetTheme,
+
+                        icon: "warning",
+
+                        title: "Delete Customer?",
+
+                        html:
+                            'Are you sure you want to delete ' +
+                            '<strong style="color:#35171d;">' +
+                            escapeHtml(customerName) +
+                            '</strong>?' +
+                            '<br><br>' +
+                            '<span style="color:#a34b58;font-size:11px;">' +
+                            '<i class="bi bi-exclamation-triangle-fill"></i> ' +
+                            'This action cannot be undone.' +
+                            '</span>',
+
+                        showCancelButton: true,
+
+                        confirmButtonText:
+                            '<i class="bi bi-trash3 me-1"></i> Yes, Delete',
+
+                        cancelButtonText:
+                            '<i class="bi bi-arrow-left me-1"></i> Cancel',
+
+                        focusCancel: true,
+
+                        allowOutsideClick: false,
+
+                        allowEscapeKey: true
+
+                    }).then(function (result) {
+
+                        if (result.isConfirmed) {
+
+                            form.dataset.confirmed = "true";
+
+                            Swal.fire({
+
+                                ...sweetTheme,
+
+                                title: "Deleting Customer",
+
+                                html:
+                                    '<span style="color:#8b7074;">' +
+                                    'Please wait while we process your request...' +
+                                    '</span>',
+
+                                allowOutsideClick: false,
+
+                                allowEscapeKey: false,
+
+                                showConfirmButton: false,
+
+                                didOpen: function () {
+                                    Swal.showLoading();
+                                }
+
+                            });
+
+                            form.submit();
+
+                        }
+
+                    });
+
+                });
+
+            });
+
+
+            // HTML ESCAPE
+
+            function escapeHtml(value) {
+
+                return String(value)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+
+            }
+
+        });
+
+    </script>
+
+    <script th:src="@{/js/admin-common.js(v=20261104)}"></script>
+</body>
+</html>

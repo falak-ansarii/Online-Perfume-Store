@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Perfume &amp; Gifting Hub | Perfumes</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --maroon: #32191D;
+    --wine: #7C4141;
+    --rose: #B86F6F;
+    --gold: #C9A45C;
+    --cream: #FFF8F3;
+    --ink: #4A2929;
+    --muted: #806B66;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: var(--ink);
+
+    background:
+        linear-gradient(
+            rgba(255,250,246,.78),
+            rgba(255,244,238,.88)
+        ),
+        url('/images/dashboard-page.png')
+        center center / cover fixed no-repeat;
+}
+
+/* NAVBAR */
+
+.navbar-custom {
+    background: rgba(255,250,246,.96);
+    border-bottom: 1px solid rgba(184,111,111,.2);
+    padding: 13px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 4px 18px rgba(90,50,40,.07);
+}
+
+.navbar-custom .container {
+    max-width: 1450px;
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    color: var(--wine) !important;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo:hover {
+    color: var(--rose) !important;
+}
+
+.nav-link {
+    color: #654C46 !important;
+    margin-left: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    color: var(--rose) !important;
+}
+
+.nav-icon {
+    width: 34px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 7px;
+    color: #A66A63;
+    font-size: 19px;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.nav-icon:hover {
+    color: var(--wine);
+    transform: translateY(-2px);
+}
+
+.navbar-toggler {
+    border-color: #D9B7A4;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 .15rem #e9d5c4;
+}
+
+.cart-nav-icon {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: 0;
+    right: -3px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #C98278;
+    color: #fff;
+    border-radius: 12px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* PAGE HEADER */
+
+.page-header {
+    text-align: center;
+    padding: 68px 15px 48px;
+    background: linear-gradient(
+        rgba(255,248,243,.82),
+        rgba(255,244,238,.9)
+    );
+    border-bottom: 1px solid rgba(201,164,92,.18);
+    box-shadow: 0 5px 20px rgba(90,50,40,.04);
+}
+
+.eyebrow {
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.page-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(32px, 5vw, 46px);
+    color: var(--maroon);
+    margin: 9px 0 13px;
+    font-weight: 700;
+}
+
+.page-title span {
+    color: var(--rose);
+}
+
+.page-description {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 680px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* SEARCH AND CATEGORIES */
+
+.toolbar {
+    padding: 32px 0 17px;
+    background: rgba(255,250,246,.68);
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #A66A63;
+    font-size: 18px;
+}
+
+.search-box input,
+.filter-select {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    background: rgba(255,255,255,.92);
+    border: 1px solid rgba(201,164,92,.35);
+    border-radius: 8px;
+    color: #654C46;
+    outline: none;
+}
+
+.search-box input {
+    padding-left: 46px;
+}
+
+.search-box input:focus,
+.filter-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,164,92,.12);
+}
+
+.category-row {
+    margin-top: 22px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    background: rgba(255,255,255,.8);
+    color: #8A5A20;
+    border: 1px solid rgba(201,164,92,.4);
+    border-radius: 30px;
+    padding: 8px 19px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+    box-shadow: 0 5px 15px rgba(201,164,92,.15);
+}
+
+/* PRODUCT GRID */
+
+.products-section {
+    padding: 34px 0 80px;
+    background: rgba(255,250,246,.72);
+}
+
+.results-text {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.product-card {
+    height: 100%;
+    background: rgba(255,255,255,.96);
+    border: 1px solid rgba(201,164,92,.25);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow: 0 8px 25px rgba(90,50,40,.08);
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(184,111,111,.45);
+    box-shadow: 0 16px 35px rgba(90,50,40,.14);
+}
+
+.product-image {
+    height: 260px;
+    background: #F7EDE7;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: .5s;
+}
+
+.product-card:hover .product-photo {
+    transform: scale(1.05);
+}
+
+.product-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    background: var(--gold);
+    color: #fff;
+    font-size: 10px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+/* WISHLIST */
+
+.wishlist {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(201,164,92,.35);
+    border-radius: 50%;
+    background: rgba(255,250,246,.94);
+    color: #A66A63;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.wishlist:hover,
+.wishlist-added {
+    background: var(--rose);
+    color: #fff;
+    border-color: var(--rose);
+}
+
+/* PRODUCT INFORMATION */
+
+.product-body {
+    padding: 18px;
+}
+
+.product-brand {
+    color: #A18478;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.product-name {
+    color: #5A3535;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.product-description {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    min-height: 36px;
+    margin-bottom: 9px;
+}
+
+.product-category {
+    color: #9A827B;
+    font-size: 10px;
+    margin-bottom: 9px;
+}
+
+.rating {
+    color: var(--gold);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.rating span {
+    color: #9A827B;
+    margin-left: 4px;
+}
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+}
+
+.price {
+    color: #A66A63;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* ADD TO CART */
+
+.add-cart {
+    background: var(--rose);
+    color: #fff;
+    border: 0;
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.add-cart:hover {
+    background: #9E5959;
+    color: #fff;
+}
+
+.add-cart.added {
+    background: #6D8A70;
+    color: #fff;
+}
+
+.add-cart.added:hover {
+    background: #58735E;
+}
+
+.add-cart:disabled {
+    background: #B7A7A0;
+    cursor: not-allowed;
+}
+
+.added-msg {
+    display: none;
+    text-align: center;
+    color: #58735E;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.added-msg.show {
+    display: block;
+}
+
+/* VIEW DETAILS */
+
+.view-details-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid rgba(124,65,65,.35);
+    border-radius: 8px;
+    background: #FFF8F3;
+    color: var(--wine);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.view-details-btn:hover {
+    background: var(--wine);
+    color: #fff;
+    border-color: var(--wine);
+}
+
+.view-details-btn:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+/* VIEW DETAILS POPUP */
+
+.perfume-details-popup {
+    width: min(650px, 94vw) !important;
+    max-height: 88vh !important;
+    padding: 19px 22px 20px !important;
+    border: 1px solid rgba(201,164,92,.40) !important;
+    border-radius: 19px !important;
+    background: #FFFAF6 !important;
+    box-shadow: 0 22px 70px rgba(50,25,29,.25) !important;
+    overflow: hidden !important;
+}
+
+.perfume-details-title {
+    margin: 0 0 11px !important;
+    padding: 0 24px !important;
+    font-family: 'Cinzel', serif !important;
+    font-size: 23px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    color: #32191D !important;
+}
+
+.perfume-details-scroll {
+    margin: 0 !important;
+    padding: 0 4px 4px !important;
+    max-height: 61vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    text-align: left !important;
+}
+
+.perfume-details-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+.perfume-details-scroll::-webkit-scrollbar-track {
+    background: #F7EDE7;
+    border-radius: 10px;
+}
+
+.perfume-details-scroll::-webkit-scrollbar-thumb {
+    background: #C9A45C;
+    border-radius: 10px;
+}
+
+.perfume-details-html {
+    margin: 0 !important;
+}
+
+.details-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    text-align: left;
+}
+
+.details-hero {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px;
+    background: linear-gradient(135deg, #F8EDE5, #FFF9F4);
+    border: 1px solid rgba(201,164,92,.26);
+    border-radius: 13px;
+}
+
+.details-hero-image {
+    width: 76px;
+    height: 82px;
+    flex: 0 0 76px;
+    overflow: hidden;
+    background: #F0DED2;
+    border: 1px solid rgba(201,164,92,.36);
+    border-radius: 10px;
+}
+
+.details-hero-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.details-hero-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.details-brand {
+    margin-bottom: 5px;
+    color: #98766A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.details-hero-category {
+    color: #806B66;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.details-price {
+    color: #7C4141;
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.details-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.details-status.verified {
+    background: #E5F5E9;
+    color: #216E39;
+}
+
+.details-status.partial {
+    background: #FFF2CC;
+    color: #8A5A20;
+}
+
+.details-status.unverified {
+    background: #FFF0EE;
+    color: #8A2929;
+}
+
+.details-section-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 7px;
+    color: #7C4141;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .65px;
+    text-transform: uppercase;
+}
+
+.details-section-title i {
+    font-size: 13px;
+    color: #B86F6F;
+}
+
+.details-overview {
+    padding: 11px 12px;
+    border: 1px solid rgba(201,164,92,.22);
+    border-radius: 11px;
+    background: #fff;
+}
+
+.details-description {
+    margin: 0;
+    color: #6F5751;
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.details-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.details-information-card {
+    min-width: 0;
+    padding: 11px 12px;
+    background: #fff;
+    border: 1px solid rgba(201,164,92,.22);
+    border-radius: 11px;
+}
+
+.details-information-card.full-width {
+    grid-column: 1 / -1;
+}
+
+.details-value {
+    margin: 0;
+    color: #6F5751;
+    font-size: 11px;
+    line-height: 1.65;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.details-source {
+    color: #7C4141;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.details-source a {
+    color: #7C4141;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.details-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 11px;
+    background: #FFF6E7;
+    border: 1px solid #EAD8B2;
+    border-radius: 10px;
+    color: #795E2B;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.details-note i {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    font-size: 13px;
+}
+
+.perfume-details-close-btn {
+    min-width: 95px !important;
+    padding: 9px 23px !important;
+    border-radius: 8px !important;
+    background: #7C4141 !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+/* ALLERGY POPUPS */
+
+.allergy-swal-popup {
+    width: min(510px, 92vw) !important;
+    padding: 22px !important;
+    border: 1px solid rgba(201,164,92,.35) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 18px 55px rgba(74,41,41,.20) !important;
+}
+
+.allergy-swal-title {
+    font-family: 'Cinzel', serif !important;
+    color: #4A2929 !important;
+    font-size: 23px !important;
+}
+
+.allergy-swal-text {
+    color: #806B66 !important;
+    line-height: 1.65 !important;
+    font-size: 13px !important;
+}
+
+/* NO RESULTS */
+
+.no-result {
+    display: none;
+    text-align: center;
+    padding: 55px 20px;
+    color: #8B7770;
+}
+
+.no-result i {
+    font-size: 44px;
+    color: var(--rose);
+    display: block;
+    margin-bottom: 12px;
+}
+
+.no-result h4 {
+    color: #5A3535;
+    margin-bottom: 8px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: rgba(250,239,233,.96);
+    border-top: 1px solid rgba(201,164,92,.22);
+    padding: 32px 0;
+}
+
+.footer-logo {
+    font-family: 'Cinzel', serif;
+    color: var(--wine);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.footer-text {
+    color: #8B7770;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.footer-link {
+    color: #806B66;
+    font-size: 12px;
+    text-decoration: none;
+    margin-left: 16px;
+}
+
+.footer-link:hover {
+    color: var(--rose);
+}
+
+/* CART NOTICE */
+
+.cart-notice {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2000;
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 14px 18px;
+    background: var(--maroon);
+    color: var(--cream);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(40,20,20,.22);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: .25s;
+}
+
+.cart-notice.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1199px) {
+    .navbar-nav {
+        margin-top: 12px;
+        align-items: flex-start !important;
+    }
+
+    .nav-link {
+        margin-left: 0;
+        padding: 8px 0 !important;
+    }
+
+    .nav-icon {
+        justify-content: flex-start;
+        margin-left: 0;
+    }
+
+    .product-image {
+        height: 240px;
+    }
+}
+
+@media(max-width:768px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .page-header {
+        padding: 48px 12px 36px;
+    }
+
+    .product-image {
+        height: 240px;
+    }
+
+    .perfume-details-popup {
+        width: 94vw !important;
+        max-height: 90vh !important;
+        padding: 14px 13px 15px !important;
+    }
+
+    .perfume-details-title {
+        padding: 0 15px !important;
+        margin-bottom: 9px !important;
+        font-size: 20px !important;
+    }
+
+    .perfume-details-scroll {
+        max-height: 65vh !important;
+    }
+
+    .details-hero {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .details-hero-image {
+        width: 65px;
+        height: 72px;
+        flex-basis: 65px;
+    }
+
+    .details-price {
+        font-size: 17px;
+    }
+
+    .details-information-grid {
+        gap: 7px;
+    }
+
+    .details-information-card {
+        padding: 9px;
+    }
+}
+
+@media(max-width:575px) {
+    .logo {
+        font-size: 17px;
+    }
+
+    .page-title {
+        font-size: 32px;
+    }
+
+    .product-image {
+        height: 230px;
+    }
+
+    .product-body {
+        padding: 14px;
+    }
+
+    .price {
+        font-size: 16px;
+    }
+
+    .add-cart {
+        padding: 8px 9px;
+    }
+
+    .details-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-information-card.full-width {
+        grid-column: auto;
+    }
+
+    .details-hero-image {
+        width: 60px;
+        height: 68px;
+        flex-basis: 60px;
+    }
+
+    .details-value {
+        font-size: 11px;
+    }
+
+    .allergy-swal-popup {
+        padding: 17px !important;
+    }
+}
+</style>
+</head>
+
+<body th:attr="data-user-email=${user != null ? user.email : ''},data-logged-in=${loggedIn}">
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-xl navbar-custom">
+
+<div class="container">
+
+<a class="navbar-brand logo" th:href="@{/dashboard}">
+    Perfume &amp; Gifting Hub
+</a>
+
+<button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu"
+        aria-controls="navbarMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
+    <i class="bi bi-list" style="color:#A66A63;font-size:25px"></i>
+
+</button>
+
+<div class="collapse navbar-collapse" id="navbarMenu">
+
+<ul class="navbar-nav ms-auto align-items-xl-center">
+
+<li class="nav-item">
+    <a class="nav-link" th:href="@{/dashboard}">Home</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" th:href="@{/perfumes}">Perfumes</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" th:href="@{/mood-finder}">Mood Finder</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" th:href="@{/allergy-preferences}">
+        <i class="bi bi-shield-check"></i>
+        Allergy Checker
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" th:href="@{/gifting-collection}">Gifts</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" th:href="@{/budget-gifts}">Budget Gifts</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" th:href="@{/offers}">Offers</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" th:href="@{/contact}">Contact</a>
+</li>
+
+<li class="nav-item"><a class="nav-link" th:href="@{/custom-hamper}">Customize Hamper</a></li>
+<li class="nav-item">
+    <a class="nav-icon" th:href="@{/wishlist}" title="Wishlist">
+        <i class="bi bi-heart-fill"></i>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-icon cart-nav-icon" th:href="@{/cart}" title="Cart">
+        <i class="bi bi-bag-heart-fill"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-icon" th:href="@{/profile}" title="Profile">
+        <i class="bi bi-person-circle"></i>
+    </a>
+</li>
+
+
+</ul>
+</div>
+</div>
+</nav>
+
+
+<!-- PAGE HEADER -->
+
+<section class="page-header">
+
+<div class="container">
+
+<div class="eyebrow">Find your signature scent</div>
+
+<h1 class="page-title">
+    Discover Our <span>Perfumes</span>
+</h1>
+
+<p class="page-description">
+    Explore our premium collection of elegant fragrances,
+    crafted for every mood, moment and personality.
+</p>
+
+</div>
+</section>
+
+
+<!-- SEARCH AND CATEGORIES -->
+
+<section class="toolbar">
+
+<div class="container">
+
+<div class="row g-3">
+
+<div class="col-lg-8">
+
+    <div class="search-box">
+
+        <i class="bi bi-search"></i>
+
+        <input type="text"
+               id="searchInput"
+               placeholder="Search your favourite perfume..."
+               aria-label="Search perfumes">
+
+    </div>
+
+</div>
+
+<div class="col-lg-4">
+
+    <select class="filter-select"
+            id="sortSelect"
+            aria-label="Sort perfumes">
+
+        <option value="default">Sort By</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="name">Name: A to Z</option>
+        <option value="popular">Most Popular</option>
+
+    </select>
+
+</div>
+
+</div>
+
+
+<div class="category-row">
+
+<button type="button" class="category-btn active" data-category="all">All</button>
+<button type="button" class="category-btn" data-category="women">Women's</button>
+<button type="button" class="category-btn" data-category="men">Men's</button>
+<button type="button" class="category-btn" data-category="unisex">Unisex</button>
+<button type="button" class="category-btn" data-category="floral">Floral</button>
+<button type="button" class="category-btn" data-category="oud">Oud</button>
+<button type="button" class="category-btn" data-category="premium">Premium</button>
+
+</div>
+</div>
+</section>
+
+
+<!-- PRODUCT CATALOGUE -->
+
+<section class="products-section">
+
+<div class="container">
+
+<div class="results-text" id="resultsText">
+    Loading perfumes...
+</div>
+
+<div class="row g-4" id="productGrid"></div>
+
+<div class="no-result" id="noResult">
+    <i class="bi bi-search-heart"></i>
+    <h4>No perfumes found</h4>
+    <p>Try another category or search term.</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-md-6">
+
+<div class="footer-logo">Perfume &amp; Gifting Hub</div>
+
+<div class="footer-text">
+    Luxury fragrances &amp; beautiful gifts, all in one place.
+</div>
+
+</div>
+
+<div class="col-md-6 text-md-end mt-3 mt-md-0">
+
+<a class="footer-link" th:href="@{/mood-finder}">Mood Finder</a>
+<a class="footer-link" th:href="@{/allergy-preferences}">Allergy Checker</a>
+<a class="footer-link" th:href="@{/gifting-collection}">Gifts</a>
+<a class="footer-link" th:href="@{/contact}">Contact</a>
+
+</div>
+
+</div>
+</div>
+</footer>
+
+
+<div id="cartNotice"
+     class="cart-notice"
+     role="status"
+     aria-live="polite"></div>
+
+
+<!-- LIBRARIES -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script th:src="@{/js/allergy-checker.js}"></script>
+
+<script>
+
+/* =====================================================
+   DATABASE-ONLY PERFUME CATALOGUE
+   No static products or fallback catalogue.
+===================================================== */
+
+let productData = [];
+
+const productGrid = document.getElementById("productGrid");
+const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortSelect");
+
+const categoryButtons =
+    Array.from(document.querySelectorAll(".category-btn"));
+
+const resultsText = document.getElementById("resultsText");
+const noResult = document.getElementById("noResult");
+
+const isLoggedIn =
+    document.body.getAttribute("data-logged-in") === "true";
+
+const CURRENT_USER_EMAIL =
+    (document.body.getAttribute("data-user-email") || "guest")
+        .trim()
+        .toLowerCase();
+
+const CART_KEY = "giftCart_" + CURRENT_USER_EMAIL;
+
+const PENDING_CART_KEY =
+    "pendingPerfumeCartItem_" + CURRENT_USER_EMAIL;
+
+let selectedCategory = "all";
+let products = [];
+
+
+/* =====================================================
+   CATEGORY NORMALIZATION
+===================================================== */
+
+function categoryForDatabase(category) {
+
+    const value = String(category || "").toLowerCase();
+
+    const categories = [];
+
+    if (value.includes("women")) categories.push("women");
+    if (value.includes("men")) categories.push("men");
+    if (value.includes("unisex")) categories.push("unisex");
+    if (value.includes("floral")) categories.push("floral");
+    if (value.includes("oud")) categories.push("oud");
+    if (value.includes("premium")) categories.push("premium");
+
+    return categories.length ? categories.join(" ") : "other";
+}
+
+
+/* =====================================================
+   DATABASE PRODUCT MAPPING
+===================================================== */
+
+function databaseProductToCard(perfume) {
+
+    return {
+
+        id: "database-" + perfume.id,
+
+        databaseId: Number(perfume.id),
+
+        image: perfume.imagePath || "",
+
+        name: String(perfume.name || "Perfume"),
+
+        brand: String(perfume.brand || "Perfume Collection"),
+
+        price: Number(perfume.price),
+
+        category: categoryForDatabase(perfume.category),
+
+        displayCategory: String(perfume.category || "Other"),
+
+        rating: "NEW",
+
+        reviews: 0,
+
+        popular: 0,
+
+        badge: "New",
+
+        description: String(
+            perfume.description ||
+            "Discover this fragrance from our perfume collection."
+        ),
+
+        stock: Number(perfume.stock || 0),
+
+        databaseProduct: true
+    };
+}
+
+
+/* =====================================================
+   LOAD PERFUMES FROM DATABASE ONLY
+===================================================== */
+
+async function loadDatabasePerfumes() {
+
+    resultsText.textContent = "Loading perfumes...";
+
+    try {
+
+        const response = await fetch(
+            "/api/customer-perfumes",
+            {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json"
+                },
+                credentials: "same-origin",
+                cache: "no-store"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                "Perfume API returned HTTP " + response.status
+            );
+        }
+
+        const databaseRecords = await response.json();
+
+        if (!Array.isArray(databaseRecords)) {
+            throw new Error("Invalid perfume API response.");
+        }
+
+        productData = databaseRecords
+            .filter(function(perfume) {
+
+                return perfume &&
+                    perfume.id != null &&
+                    perfume.name &&
+                    Number.isFinite(Number(perfume.price)) &&
+                    Number(perfume.price) > 0;
+
+            })
+            .map(databaseProductToCard);
+
+        console.log(
+            "Database perfumes loaded:",
+            productData.length
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Unable to load perfumes:", error);
+
+        productData = [];
+
+        resultsText.textContent =
+            "Unable to load perfumes. Please refresh the page.";
+
+        return false;
+    }
+}
+
+
+/* =====================================================
+   CART NOTIFICATION
+===================================================== */
+
+function showCartNotice(message) {
+
+    const notice = document.getElementById("cartNotice");
+
+    notice.textContent = message;
+
+    notice.classList.add("show");
+
+    clearTimeout(window.cartNoticeTimer);
+
+    window.cartNoticeTimer = setTimeout(function() {
+
+        notice.classList.remove("show");
+
+    }, 2800);
+}
+
+
+/* =====================================================
+   LOGIN REDIRECT
+===================================================== */
+
+function redirectToLogin(returnTo) {
+
+    const destination =
+        returnTo ||
+        (window.location.pathname + window.location.search);
+
+    window.location.href =
+        "/login?returnTo=" + encodeURIComponent(destination);
+}
+
+
+/* =====================================================
+   SAFE HTML TEXT
+===================================================== */
+
+function escapeDetailsHtml(value) {
+
+    return String(value == null ? "" : value)
+        .replace(/[&<>"']/g, function(character) {
+
+            const map = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return map[character];
+        });
+}
+
+
+/* =====================================================
+   RENDER PRODUCT CARDS
+===================================================== */
+
+function renderProducts() {
+
+    productGrid.innerHTML = "";
+
+    productData.forEach(function(product, index) {
+
+        const card = document.createElement("div");
+
+        card.className = "col-12 col-sm-6 col-lg-3 product-item";
+
+        card.dataset.category = product.category;
+
+        card.dataset.name = product.name.toLowerCase();
+
+        card.dataset.price = product.price;
+
+        card.dataset.popular = product.popular || 0;
+
+        card.dataset.index = index;
+
+        card.dataset.productId = product.id;
+
+        const safeName = escapeDetailsHtml(product.name);
+
+        const safeBrand = escapeDetailsHtml(product.brand);
+
+        const safeImage = escapeDetailsHtml(product.image);
+
+        const safeDescription =
+            escapeDetailsHtml(product.description);
+
+        const safeCategory =
+            escapeDetailsHtml(product.displayCategory);
+
+        const imageMarkup = product.image
+            ? `
+                <img
+                    src="${safeImage}"
+                    alt="${safeName}"
+                    class="product-photo"
+                    loading="lazy"
+                    onerror="this.style.display='none'">
+            `
+            : `
+                <div class="d-flex align-items-center justify-content-center h-100">
+                    <i class="bi bi-droplet-half"
+                       style="font-size:45px;color:#B86F6F;"></i>
+                </div>
+            `;
+
+        const isOutOfStock = Number(product.stock) <= 0;
+
+        const stockBadge = isOutOfStock
+            ? '<div class="product-category text-danger fw-bold">Out of stock</div>'
+            : '<div class="product-category text-success">In stock</div>';
+
+        card.innerHTML = `
+
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    ${
+                        product.badge
+                        ? `<span class="product-badge">${escapeDetailsHtml(product.badge)}</span>`
+                        : ""
+                    }
+
+                    <button
+                        class="wishlist"
+                        type="button"
+                        onclick="toggleWishlist(this)"
+                        aria-label="Add ${safeName} to wishlist"
+                        title="Wishlist">
+
+                        <i class="bi bi-heart"></i>
+
+                    </button>
+
+                    ${imageMarkup}
+
+                </div>
+
+                <div class="product-body">
+
+                    <div class="product-brand">${safeBrand}</div>
+
+                    <div class="product-name">${safeName}</div>
+
+                    <div class="product-description">${safeDescription}</div>
+
+                    <div class="product-category">${safeCategory}</div>
+
+                    ${stockBadge}
+
+                    <div class="rating">
+                        ${escapeDetailsHtml(product.rating)}
+                        <span>(New)</span>
+                    </div>
+
+                    <div class="product-bottom">
+
+                        <div class="price">
+                            ₹${product.price.toLocaleString("en-IN")}
+                        </div>
+
+                        <button
+                            class="add-cart"
+                            type="button"
+                            onclick="addToCart(this)"
+                            ${isOutOfStock ? "disabled" : ""}>
+
+                            ${
+                                isOutOfStock
+                                    ? '<i class="bi bi-x-circle"></i> Out of Stock'
+                                    : '<i class="bi bi-bag-plus"></i> Add to Cart'
+                            }
+
+                        </button>
+
+                    </div>
+
+                    <div class="added-msg">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Added to Cart
+                    </div>
+
+                    <button
+                        class="view-details-btn"
+                        type="button"
+                        onclick="viewPerfumeDetails(this)">
+
+                        <i class="bi bi-info-circle"></i>
+                        View Details
+
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        productGrid.appendChild(card);
+
+    });
+
+    products = Array.from(
+        document.querySelectorAll(".product-item")
+    );
+
+    loadWishlistHearts();
+}
+
+
+/* =====================================================
+   GET SELECTED PRODUCT
+===================================================== */
+
+function getProductFromCard(card) {
+
+    if (!card) return null;
+
+    const productId = card.dataset.productId;
+
+    return productData.find(function(item) {
+
+        return item.id === productId;
+
+    }) || null;
+}
+
+
+/* =====================================================
+   WISHLIST
+===================================================== */
+
+function getWishlistKey() {
+
+    const email =
+        document.body.getAttribute("data-user-email") || "guest";
+
+    return "wishlist_" + email.toLowerCase();
+}
+
+
+function getWishlist() {
+
+    try {
+
+        const wishlist = JSON.parse(
+            localStorage.getItem(getWishlistKey()) || "[]"
+        );
+
+        return Array.isArray(wishlist) ? wishlist : [];
+
+    } catch (error) {
+
+        return [];
+    }
+}
+
+
+function saveWishlist(list) {
+
+    localStorage.setItem(
+        getWishlistKey(),
+        JSON.stringify(list)
+    );
+}
+
+
+function toggleWishlist(button) {
+
+    if (!isLoggedIn) {
+
+        redirectToLogin(
+            window.location.pathname + window.location.search
+        );
+
+        return;
+    }
+
+    const card = button.closest(".product-item");
+
+    const product = getProductFromCard(card);
+
+    if (!product) return;
+
+    const wishlist = getWishlist();
+
+    const existingIndex = wishlist.findIndex(function(item) {
+
+        return String(item.id) === String(product.id);
+
+    });
+
+    if (existingIndex >= 0) {
+
+        wishlist.splice(existingIndex, 1);
+
+        button.classList.remove("wishlist-added");
+
+        button.innerHTML = '<i class="bi bi-heart"></i>';
+
+    } else {
+
+        wishlist.push({
+
+            id: product.id,
+
+            name: product.name,
+
+            brand: product.brand,
+
+            price: product.price,
+
+            image: product.image
+
+        });
+
+        button.classList.add("wishlist-added");
+
+        button.innerHTML = '<i class="bi bi-heart-fill"></i>';
+    }
+
+    saveWishlist(wishlist);
+}
+
+
+function loadWishlistHearts() {
+
+    if (!isLoggedIn) return;
+
+    const ids = getWishlist().map(function(item) {
+
+        return String(item.id);
+
+    });
+
+    document.querySelectorAll(".product-item").forEach(function(card) {
+
+        const product = getProductFromCard(card);
+
+        const button = card.querySelector(".wishlist");
+
+        if (product && ids.includes(String(product.id))) {
+
+            button.classList.add("wishlist-added");
+
+            button.innerHTML = '<i class="bi bi-heart-fill"></i>';
+        }
+    });
+}
+
+
+/* =====================================================
+   SHARED CART
+===================================================== */
+
+function getSharedCart() {
+
+    try {
+
+        const cart = JSON.parse(
+            localStorage.getItem(CART_KEY) || "[]"
+        );
+
+        return Array.isArray(cart) ? cart : [];
+
+    } catch (error) {
+
+        return [];
+    }
+}
+
+
+function addCartItem(item) {
+
+    const cart = getSharedCart();
+
+    const existing = cart.find(function(product) {
+
+        return product.type === "perfume" &&
+            String(product.id) === String(item.id);
+
+    });
+
+    if (existing) {
+
+        existing.quantity =
+            Number(existing.quantity || 1) +
+            Number(item.quantity || 1);
+
+    } else {
+
+        cart.push({
+
+            id: item.id,
+
+            name: item.name,
+
+            brand: item.brand,
+
+            category: item.category,
+
+            price: Number(item.price),
+
+            image: item.image,
+
+            type: "perfume",
+
+            quantity: Number(item.quantity || 1)
+
+        });
+    }
+
+    localStorage.setItem(
+        CART_KEY,
+        JSON.stringify(cart)
+    );
+}
+
+
+/* =====================================================
+   GET SELECTED PERFUME
+===================================================== */
+
+function itemFromButton(button) {
+
+    const card = button.closest(".product-item");
+
+    const product = getProductFromCard(card);
+
+    if (!product) return null;
+
+    return {
+
+        id: product.id,
+
+        name: product.name,
+
+        brand: product.brand,
+
+        category: product.displayCategory,
+
+        price: Number(product.price),
+
+        image: product.image,
+
+        type: "perfume",
+
+        quantity: 1
+    };
+}
+
+
+/* =====================================================
+   CART COUNT
+===================================================== */
+
+function updateCartCount() {
+
+    const cart = getSharedCart();
+
+    const count = cart.reduce(function(total, item) {
+
+        return total + Number(item.quantity || 0);
+
+    }, 0);
+
+    const badge = document.getElementById("cartCount");
+
+    if (badge) {
+
+        badge.textContent = count;
+
+        badge.style.display =
+            count > 0 ? "flex" : "none";
+    }
+}
+
+
+/* =====================================================
+   ADDED BUTTON STATE
+===================================================== */
+
+function setProductAddedState(productId) {
+
+    const card = products.find(function(productCard) {
+
+        return productCard.dataset.productId === productId;
+
+    });
+
+    if (!card) return;
+
+    const button = card.querySelector(".add-cart");
+
+    const message = card.querySelector(".added-msg");
+
+    if (button) {
+
+        button.innerHTML =
+            '<i class="bi bi-check-circle-fill"></i> Added to Cart';
+
+        button.classList.add("added");
+    }
+
+    if (message) {
+        message.classList.add("show");
+    }
+
+    if (button) {
+
+        window.clearTimeout(button.addedTimer);
+
+        button.addedTimer = window.setTimeout(function() {
+
+            button.innerHTML =
+                '<i class="bi bi-bag-plus"></i> Add to Cart';
+
+            button.classList.remove("added");
+
+            if (message) {
+                message.classList.remove("show");
+            }
+
+        }, 2200);
+    }
+}
+
+
+/* =====================================================
+   SWEETALERT HELPER
+===================================================== */
+
+async function showPerfumeAlert(options) {
+
+    if (window.Swal && typeof window.Swal.fire === "function") {
+
+        return await window.Swal.fire({
+
+            icon: options.icon || "info",
+
+            title: options.title || "Perfume & Gifting Hub",
+
+            text: options.text || "",
+
+            html: options.html,
+
+            width: options.width || 510,
+
+            heightAuto: false,
+
+            showCancelButton: options.showCancelButton === true,
+
+            confirmButtonText: options.confirmButtonText || "OK",
+
+            cancelButtonText: options.cancelButtonText || "Cancel",
+
+            reverseButtons: true,
+
+            focusCancel: options.showCancelButton === true,
+
+            allowOutsideClick: false,
+
+            background: "#FFF8F3",
+
+            color: "#4A2929",
+
+            confirmButtonColor: "#7C4141",
+
+            cancelButtonColor: "#A68C83",
+
+            iconColor: options.iconColor || "#B86F6F",
+
+            customClass: {
+                popup: "allergy-swal-popup",
+                title: "allergy-swal-title",
+                htmlContainer: "allergy-swal-text"
+            }
+        });
+    }
+
+    return { isConfirmed: false };
+}
+
+
+/* =====================================================
+   VIEW PERFUME DETAILS
+===================================================== */
+
+async function viewPerfumeDetails(button) {
+
+    const card = button.closest(".product-item");
+
+    const product = getProductFromCard(card);
+
+    if (!product) return;
+
+    const originalButtonText = button.innerHTML;
+
+    button.disabled = true;
+
+    button.innerHTML =
+        '<span class="spinner-border spinner-border-sm"></span> Loading...';
+
+    let record = null;
+
+    let databaseUnavailable = false;
+
+    try {
+
+        const response = await fetch(
+            "/api/perfume-ingredients/" +
+            encodeURIComponent(product.name),
+            {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json"
+                },
+                credentials: "same-origin"
+            }
+        );
+
+        if (response.status === 404) {
+
+            record = null;
+
+        } else if (!response.ok) {
+
+            databaseUnavailable = true;
+
+        } else {
+
+            record = await response.json();
+        }
+
+    } catch (error) {
+
+        console.error("Unable to retrieve perfume details:", error);
+
+        databaseUnavailable = true;
+
+    } finally {
+
+        button.disabled = false;
+
+        button.innerHTML = originalButtonText;
+    }
+
+    const verificationStatus =
+        record && record.verificationStatus
+            ? String(record.verificationStatus).toUpperCase()
+            : "NOT_VERIFIED";
+
+    const isVerified = verificationStatus === "VERIFIED";
+
+    const isPartial = verificationStatus === "PARTIAL";
+
+    const statusClass =
+        isVerified ? "verified" :
+        isPartial ? "partial" : "unverified";
+
+    const statusLabel =
+        isVerified
+            ? '<i class="bi bi-patch-check-fill"></i> Verified'
+            : isPartial
+                ? '<i class="bi bi-exclamation-circle-fill"></i> Partial'
+                : '<i class="bi bi-info-circle-fill"></i> Not verified';
+
+    const databaseDescription =
+        record && record.productDescription
+            ? record.productDescription
+            : product.description;
+
+    const ingredients =
+        record && record.fullIngredients
+            ? record.fullIngredients
+            : "Ingredient list has not been verified or added to the database yet.";
+
+    const fragranceNotes =
+        record && record.fragranceNotes
+            ? record.fragranceNotes
+            : "Not available in the database.";
+
+    const allergenInformation =
+        record && record.allergenInformation
+            ? record.allergenInformation
+            : "No separate allergen information recorded.";
+
+    const sourceName =
+        record && record.sourceName
+            ? record.sourceName
+            : "No information source recorded.";
+
+    const sourceUrl =
+        record &&
+        typeof record.sourceUrl === "string" &&
+        /^https?:\/\//i.test(record.sourceUrl)
+            ? record.sourceUrl
+            : "";
+
+    const sourceHtml = sourceUrl
+        ? '<a href="' + escapeDetailsHtml(sourceUrl) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            escapeDetailsHtml(sourceName) +
+            ' <i class="bi bi-box-arrow-up-right"></i></a>'
+        : escapeDetailsHtml(sourceName);
+
+    let databaseMessage = "";
+
+    if (databaseUnavailable) {
+
+        databaseMessage =
+            '<section class="details-information-card full-width">' +
+                '<h3 class="details-section-title">' +
+                    '<i class="bi bi-wifi-off"></i> Database status' +
+                '</h3>' +
+                '<p class="details-value">' +
+                    'The ingredient database could not be reached. Please try again.' +
+                '</p>' +
+            '</section>';
+
+    } else if (!record) {
+
+        databaseMessage =
+            '<section class="details-information-card full-width">' +
+                '<h3 class="details-section-title">' +
+                    '<i class="bi bi-database"></i> Ingredient record' +
+                '</h3>' +
+                '<p class="details-value">' +
+                    'A verified ingredient record has not yet been added for this perfume.' +
+                '</p>' +
+            '</section>';
+    }
+
+    const detailsHtml =
+
+        '<div class="details-layout">' +
+
+            '<div class="details-hero">' +
+
+                '<div class="details-hero-image">' +
+                    (
+                        product.image
+                            ? '<img src="' +
+                                escapeDetailsHtml(product.image) +
+                                '" alt="' +
+                                escapeDetailsHtml(product.name) +
+                                '" onerror="this.style.display=\'none\'">'
+                            : '<i class="bi bi-droplet-half" style="font-size:30px;color:#B86F6F"></i>'
+                    ) +
+                '</div>' +
+
+                '<div class="details-hero-info">' +
+
+                    '<div class="details-brand">' +
+                        escapeDetailsHtml(product.brand) +
+                    '</div>' +
+
+                    '<div class="details-hero-category">' +
+                        escapeDetailsHtml(product.displayCategory) +
+                    '</div>' +
+
+                    '<div class="details-price">₹' +
+                        escapeDetailsHtml(product.price.toLocaleString("en-IN")) +
+                    '</div>' +
+
+                    '<span class="details-status ' + statusClass + '">' +
+                        statusLabel +
+                    '</span>' +
+
+                '</div>' +
+
+            '</div>' +
+
+            '<section class="details-overview">' +
+                '<h3 class="details-section-title">' +
+                    '<i class="bi bi-stars"></i> About this fragrance' +
+                '</h3>' +
+                '<p class="details-description">' +
+                    escapeDetailsHtml(databaseDescription) +
+                '</p>' +
+            '</section>' +
+
+            '<div class="details-information-grid">' +
+
+                '<section class="details-information-card">' +
+                    '<h3 class="details-section-title">' +
+                        '<i class="bi bi-flower1"></i> Fragrance notes' +
+                    '</h3>' +
+                    '<p class="details-value">' +
+                        escapeDetailsHtml(fragranceNotes) +
+                    '</p>' +
+                '</section>' +
+
+                '<section class="details-information-card">' +
+                    '<h3 class="details-section-title">' +
+                        '<i class="bi bi-shield-check"></i> Allergy information' +
+                    '</h3>' +
+                    '<p class="details-value">' +
+                        escapeDetailsHtml(allergenInformation) +
+                    '</p>' +
+                '</section>' +
+
+                '<section class="details-information-card full-width">' +
+                    '<h3 class="details-section-title">' +
+                        '<i class="bi bi-list-check"></i> Full ingredients' +
+                    '</h3>' +
+                    '<p class="details-value">' +
+                        escapeDetailsHtml(ingredients) +
+                    '</p>' +
+                '</section>' +
+
+                '<section class="details-information-card full-width">' +
+                    '<h3 class="details-section-title">' +
+                        '<i class="bi bi-patch-check"></i> Information source' +
+                    '</h3>' +
+                    '<p class="details-source">' +
+                        sourceHtml +
+                    '</p>' +
+                '</section>' +
+
+                databaseMessage +
+
+            '</div>' +
+
+            '<div class="details-note">' +
+                '<i class="bi bi-info-circle-fill"></i>' +
+                '<span>' +
+                    'Always check the current packaging or official manufacturer ' +
+                    'information. Missing ingredient information does not mean ' +
+                    'the perfume is allergy-free.' +
+                '</span>' +
+            '</div>' +
+
+        '</div>';
+
+    if (window.Swal && typeof window.Swal.fire === "function") {
+
+        await window.Swal.fire({
+
+            title: escapeDetailsHtml(product.name),
+
+            html: detailsHtml,
+
+            width: "650px",
+
+            heightAuto: false,
+
+            padding: "19px 22px 20px",
+
+            showConfirmButton: true,
+
+            showCancelButton: false,
+
+            confirmButtonText: "Close",
+
+            allowOutsideClick: true,
+
+            background: "#FFFAF6",
+
+            color: "#4A2929",
+
+            confirmButtonColor: "#7C4141",
+
+            customClass: {
+                popup: "perfume-details-popup",
+                title: "perfume-details-title",
+                htmlContainer: "perfume-details-scroll",
+                confirmButton: "perfume-details-close-btn"
+            }
+        });
+    }
+}
+
+
+/* =====================================================
+   ADD TO CART WITH ALLERGY CHECK
+===================================================== */
+
+async function addToCart(button) {
+
+    const item = itemFromButton(button);
+
+    if (!item) {
+
+        await showPerfumeAlert({
+
+            icon: "error",
+
+            title: "Product Not Found",
+
+            text: "Unable to find this perfume. Please refresh the page.",
+
+            showCancelButton: false,
+
+            confirmButtonText: "OK"
+        });
+
+        return;
+    }
+
+    if (typeof window.confirmPerfumeAllergy === "function") {
+
+        const allowed =
+            await window.confirmPerfumeAllergy(item.name);
+
+        if (!allowed) return;
+    }
+
+    if (!isLoggedIn) {
+
+        localStorage.setItem(
+            PENDING_CART_KEY,
+            JSON.stringify({
+                item: item,
+                savedAt: Date.now()
+            })
+        );
+
+        redirectToLogin(
+            window.location.pathname + window.location.search
+        );
+
+        return;
+    }
+
+    addCartItem(item);
+
+    updateCartCount();
+
+    setProductAddedState(item.id);
+
+    showCartNotice(item.name + " added to your cart.");
+}
+
+
+/* =====================================================
+   RESUME PENDING CART AFTER LOGIN
+===================================================== */
+
+async function resumePendingCartAfterLogin() {
+
+    if (!isLoggedIn) return;
+
+    const raw = localStorage.getItem(PENDING_CART_KEY);
+
+    if (!raw) return;
+
+    let pending;
+
+    try {
+
+        pending = JSON.parse(raw);
+
+    } catch (error) {
+
+        localStorage.removeItem(PENDING_CART_KEY);
+
+        return;
+    }
+
+    if (!pending || !pending.item) {
+
+        localStorage.removeItem(PENDING_CART_KEY);
+
+        return;
+    }
+
+    if (
+        pending.savedAt &&
+        Date.now() - Number(pending.savedAt) > 30 * 60 * 1000
+    ) {
+
+        localStorage.removeItem(PENDING_CART_KEY);
+
+        return;
+    }
+
+    /*
+     * Confirm that the pending product still exists in the database.
+     * This prevents adding a perfume that was deleted before login.
+     */
+
+    const currentProduct = productData.find(function(product) {
+
+        return String(product.id) === String(pending.item.id);
+
+    });
+
+    if (!currentProduct || Number(currentProduct.stock) <= 0) {
+
+        localStorage.removeItem(PENDING_CART_KEY);
+
+        showCartNotice(
+            "This perfume is no longer available."
+        );
+
+        return;
+    }
+
+    if (typeof window.confirmPerfumeAllergy === "function") {
+
+        const allowed =
+            await window.confirmPerfumeAllergy(pending.item.name);
+
+        if (!allowed) {
+
+            localStorage.removeItem(PENDING_CART_KEY);
+
+            return;
+        }
+    }
+
+    addCartItem({
+
+        id: currentProduct.id,
+
+        name: currentProduct.name,
+
+        brand: currentProduct.brand,
+
+        category: currentProduct.displayCategory,
+
+        price: currentProduct.price,
+
+        image: currentProduct.image,
+
+        type: "perfume",
+
+        quantity: 1
+    });
+
+    localStorage.removeItem(PENDING_CART_KEY);
+
+    updateCartCount();
+
+    setProductAddedState(currentProduct.id);
+
+    showCartNotice(
+        currentProduct.name + " added to your cart."
+    );
+}
+
+
+/* =====================================================
+   CATEGORY FILTER
+===================================================== */
+
+function filterProducts() {
+
+    const searchValue =
+        searchInput.value.toLowerCase().trim();
+
+    let visibleCount = 0;
+
+    products.forEach(function(card) {
+
+        const tokens = (card.dataset.category || "")
+            .toLowerCase()
+            .split(/\s+/);
+
+        const name = card.dataset.name || "";
+
+        const brand =
+            card.querySelector(".product-brand")
+                .innerText.toLowerCase();
+
+        const description =
+            card.querySelector(".product-description")
+                .innerText.toLowerCase();
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            tokens.includes(selectedCategory);
+
+        const matchesSearch =
+            name.includes(searchValue) ||
+            brand.includes(searchValue) ||
+            description.includes(searchValue);
+
+        const visible = matchesCategory && matchesSearch;
+
+        card.style.display = visible ? "" : "none";
+
+        if (visible) visibleCount++;
+    });
+
+    noResult.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+    resultsText.textContent =
+        "Showing " + visibleCount +
+        " perfume" + (visibleCount === 1 ? "" : "s");
+}
+
+
+/* =====================================================
+   SORT PRODUCTS
+===================================================== */
+
+function sortProducts() {
+
+    const sortValue = sortSelect.value;
+
+    products.sort(function(a, b) {
+
+        if (sortValue === "low") {
+            return Number(a.dataset.price) -
+                Number(b.dataset.price);
+        }
+
+        if (sortValue === "high") {
+            return Number(b.dataset.price) -
+                Number(a.dataset.price);
+        }
+
+        if (sortValue === "name") {
+            return a.dataset.name.localeCompare(b.dataset.name);
+        }
+
+        if (sortValue === "popular") {
+            return Number(b.dataset.popular) -
+                Number(a.dataset.popular);
+        }
+
+        return Number(a.dataset.index) -
+            Number(b.dataset.index);
+    });
+
+    products.forEach(function(product) {
+
+        productGrid.appendChild(product);
+
+    });
+}
+
+
+/* =====================================================
+   CATEGORY EVENTS
+===================================================== */
+
+categoryButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        categoryButtons.forEach(function(otherButton) {
+
+            otherButton.classList.remove("active");
+
+        });
+
+        button.classList.add("active");
+
+        selectedCategory =
+            button.getAttribute("data-category");
+
+        filterProducts();
+    });
+});
+
+
+/* =====================================================
+   SEARCH AND SORT EVENTS
+===================================================== */
+
+searchInput.addEventListener("input", filterProducts);
+
+sortSelect.addEventListener("change", function() {
+
+    sortProducts();
+
+    filterProducts();
+});
+
+
+/* =====================================================
+   OPEN CATEGORY FROM DASHBOARD URL
+===================================================== */
+
+function openCategoryFromURL() {
+
+    const params =
+        new URLSearchParams(window.location.search);
+
+    const category = params.get("category");
+
+    if (!category) return;
+
+    const matchingButton = categoryButtons.find(function(button) {
+
+        return button.getAttribute("data-category") === category;
+
+    });
+
+    if (matchingButton) {
+        matchingButton.click();
+    }
+}
+
+
+/* =====================================================
+   INITIAL PAGE LOAD
+===================================================== */
+
+async function initializePerfumePage() {
+
+    const loaded = await loadDatabasePerfumes();
+
+    renderProducts();
+
+    openCategoryFromURL();
+
+    sortProducts();
+
+    filterProducts();
+
+    updateCartCount();
+
+    if (loaded) {
+        await resumePendingCartAfterLogin();
+    }
+}
+
+
+initializePerfumePage();
+
+</script>
+
+
+    <script th:src="@{/js/catalogue-sync.js}"></script>
+
+</body>
+</html>
+
