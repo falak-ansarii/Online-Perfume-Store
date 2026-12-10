@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Perfume &amp; Gifting Hub</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --maroon: #32191D;
+            --wine: #7C4141;
+            --rose: #B86F6F;
+            --gold: #C9A45C;
+            --cream: #FFF8F3;
+            --ink: #4A2929;
+            --muted: #806B66;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            color: var(--ink);
+            background:
+                linear-gradient(
+                    rgba(255, 250, 246, .55),
+                    rgba(255, 244, 238, .66)
+                ),
+                url('/images/login-page.png')
+                center / cover fixed no-repeat;
+        }
+
+        /* NAVBAR */
+
+        .navbar-custom {
+            background: rgba(255, 250, 246, .96);
+            border-bottom: 1px solid rgba(184, 111, 111, .20);
+            padding: 13px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 4px 18px rgba(90, 50, 40, .07);
+        }
+
+        .navbar-custom .container {
+            max-width: 1450px;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            color: var(--wine) !important;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-link {
+            color: #654C46 !important;
+            margin-left: 9px;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: var(--rose) !important;
+        }
+
+        .nav-icon {
+            width: 34px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 7px;
+            color: #A66A63;
+            font-size: 19px;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .nav-icon:hover {
+            color: var(--wine);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        .cart-nav-icon {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 0;
+            right: -3px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: #C98278;
+            color: #fff;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .navbar-toggler {
+            border-color: #D9B7A4;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 .15rem #E9D5C4;
+        }
+
+        /* LOGIN LAYOUT */
+
+        .page-wrap {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            background: rgba(255, 250, 245, .95);
+            border-radius: 24px;
+            border: 1px solid rgba(190, 145, 70, .55);
+            box-shadow:
+                0 18px 50px rgba(90, 55, 30, .20),
+                0 4px 15px rgba(190, 145, 70, .10);
+            backdrop-filter: blur(12px);
+        }
+
+        .brand {
+            font-family: 'Cinzel', serif;
+            color: #8A5A20;
+            font-size: 27px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .tagline {
+            color: #8C7568;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        /* FORM */
+
+        .form-label {
+            color: #59463A;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            height: 50px;
+            background: #FFFDFB;
+            border: 1px solid #D8C2AE;
+            color: #4D3A30;
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            border-color: #B88945;
+            box-shadow: 0 0 0 3px rgba(184, 137, 69, .12);
+        }
+
+        .form-control::placeholder {
+            color: #AA9990;
+        }
+
+        .input-group-text {
+            height: 50px;
+            background: #FFFDFB;
+            border: 1px solid #D8C2AE;
+            color: #A2763A;
+            cursor: pointer;
+        }
+
+        #togglePasswordButton {
+            min-width: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* LINKS */
+
+        a {
+            color: #9A6A28;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            color: #684514;
+            text-decoration: underline;
+        }
+
+        .logo:hover,
+        .nav-link:hover,
+        .nav-icon:hover {
+            text-decoration: none;
+        }
+
+        /* LOGIN BUTTON */
+
+        .btn-login {
+            height: 50px;
+            background: linear-gradient(135deg, #B88945, #D4AA63);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(170, 120, 50, .20);
+            transition: .2s;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #9B6B2D, #C99A50);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* EXPLORE WITHOUT LOGIN */
+
+        .btn-guest {
+            height: 48px;
+            border: 1px solid #B86F6F;
+            background: transparent;
+            color: #8A5A20;
+            border-radius: 8px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: .2s;
+        }
+
+        .btn-guest:hover {
+            background: #B86F6F;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* MESSAGES */
+
+        .error-box {
+            background: #FBE8E7;
+            color: #9C3430;
+            border: 1px solid #EDB4B0;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .success-box {
+            background: #E8F5EA;
+            color: #4C7954;
+            border: 1px solid #BCD9C0;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .note {
+            font-size: 11px;
+            color: #8B7770;
+            margin-top: 6px;
+            line-height: 1.7;
+        }
+
+        .register-text {
+            color: #79675C;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1199px) {
+            .navbar-nav {
+                margin-top: 12px;
+                align-items: flex-start !important;
+            }
+
+            .nav-link {
+                margin-left: 0;
+                padding: 8px 0 !important;
+            }
+
+            .nav-icon {
+                justify-content: flex-start;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+
+            .page-wrap {
+                padding: 28px 16px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 17px;
+            }
+
+            .login-card {
+                padding: 30px 22px;
+            }
+
+            .brand {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-xl navbar-custom">
+        <div class="container">
+
+            <a class="navbar-brand logo" th:href="@{/perfumes}">
+                Perfume &amp; Gifting Hub
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <i class="bi bi-list"
+                   style="color:#A66A63;font-size:25px;"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto align-items-xl-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/perfumes}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/perfumes}">
+                            Perfumes
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/mood-finder}">
+                            Mood Finder
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/allergy-preferences}">
+                            <i class="bi bi-shield-check"></i>
+                            Allergy Checker
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/gifting-collection}">
+                            Gifts
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/budget-gifts}">
+                            Budget Gifts
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/offers}">
+                            Offers
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/contact}">
+                            Contact
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-icon"
+                           th:href="@{/wishlist}"
+                           title="Wishlist"
+                           aria-label="Wishlist">
+                            <i class="bi bi-heart-fill"></i>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-icon cart-nav-icon"
+                           th:href="@{/cart}"
+                           title="Cart"
+                           aria-label="Cart">
+
+                            <i class="bi bi-bag-heart-fill"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-icon"
+                           th:href="@{/profile}"
+                           title="Profile"
+                           aria-label="Profile">
+                            <i class="bi bi-person-circle"></i>
+                        </a>
+                    </li>
+
+                
+<li class="nav-item"><a class="nav-link" th:href="@{/dashboard}">Home</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/custom-hamper}">Customize Hamper</a></li>
+</ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LOGIN SECTION -->
+
+    <main class="page-wrap">
+
+        <section class="login-card">
+
+            <h2 class="brand">
+                PERFUME &amp; GIFTING HUB
+            </h2>
+
+            <p class="tagline">
+                Luxury Fragrances &amp; Thoughtful Gifts
+            </p>
+
+            <!-- ERROR MESSAGE -->
+
+            <div
+                th:if="${error != null}"
+                class="error-box"
+                th:text="${error}"
+                role="alert">
+            </div>
+
+            <!-- REGISTRATION SUCCESS -->
+
+            <div
+                th:if="${param.registered != null}"
+                class="success-box"
+                role="status">
+
+                Account created successfully.
+                Please login to continue.
+            </div>
+
+            <!-- LOGIN FORM -->
+
+            <form
+                th:action="@{/login}"
+                method="post"
+                autocomplete="off">
+
+                <input
+                    type="hidden"
+                    name="returnTo"
+                    th:value="${returnTo}">
+
+                <!-- EMAIL -->
+
+                <div class="mb-3">
+
+                    <label for="email" class="form-label">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="example@gmail.com"
+                        autocomplete="off"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        th:value="${email}"
+                        pattern="^[A-Za-z0-9._%+-]+@gmail\.com$"
+                        title="Use a Gmail address ending with @gmail.com"
+                        required>
+
+                    <div class="note">
+                        Only Gmail addresses ending with @gmail.com are allowed.
+                    </div>
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="mb-4">
+
+                    <label for="password" class="form-label">
+                        Password
+                    </label>
+
+                    <div class="input-group">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Enter Password"
+                            autocomplete="new-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="input-group-text"
+                            id="togglePasswordButton"
+                            aria-label="Show password"
+                            aria-pressed="false">
+
+                            <i id="eye" class="bi bi-eye-fill"></i>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- LOGIN BUTTON -->
+
+                <div class="d-grid mb-3">
+
+                    <button type="submit" class="btn btn-login">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Login
+                    </button>
+
+                </div>
+
+                <!-- EXPLORE WITHOUT LOGIN -->
+
+                <div class="d-grid mb-3">
+
+                    <a
+                        th:href="@{/perfumes}"
+                        class="btn btn-guest">
+
+                        <i class="bi bi-compass me-2"></i>
+                        Explore Without Login
+                    </a>
+
+                </div>
+
+                <!-- REGISTER LINK -->
+
+                <div class="text-center mt-4">
+
+                    <span class="register-text">
+                        Don't have an account?
+                    </span>
+
+                    <a th:href="@{/register}">
+                        Register
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* PASSWORD SHOW / HIDE */
+
+            const passwordInput = document.getElementById("password");
+            const toggleButton = document.getElementById("togglePasswordButton");
+            const eyeIcon = document.getElementById("eye");
+
+            toggleButton.addEventListener("click", function () {
+
+                const hidden = passwordInput.type === "password";
+
+                if (hidden) {
+
+                    passwordInput.type = "text";
+                    eyeIcon.className = "bi bi-eye-slash-fill";
+
+                    toggleButton.setAttribute(
+                        "aria-label",
+                        "Hide password"
+                    );
+
+                    toggleButton.setAttribute(
+                        "aria-pressed",
+                        "true"
+                    );
+
+                } else {
+
+                    passwordInput.type = "password";
+                    eyeIcon.className = "bi bi-eye-fill";
+
+                    toggleButton.setAttribute(
+                        "aria-label",
+                        "Show password"
+                    );
+
+                    toggleButton.setAttribute(
+                        "aria-pressed",
+                        "false"
+                    );
+                }
+            });
+
+            /* CART BADGE */
+
+            function updateCartBadge() {
+
+                let cart = [];
+
+                try {
+                    cart = JSON.parse(
+                        localStorage.getItem("giftCart")
+                    ) || [];
+                } catch (error) {
+                    cart = [];
+                }
+
+                const count = cart.reduce(function (total, item) {
+                    return total + Number(item.quantity || 0);
+                }, 0);
+
+                const badge = document.getElementById("cartCount");
+
+                if (badge) {
+                    badge.textContent = count;
+                    badge.style.display = count > 0 ? "flex" : "none";
+                }
+            }
+
+            updateCartBadge();
+
+            /*
+             * Clear the password field when the login page is loaded.
+             * Browser password managers may still ignore autocomplete settings.
+             */
+
+            passwordInput.value = "";
+        });
+    </script>
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>

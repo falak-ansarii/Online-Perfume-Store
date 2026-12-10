@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details | Online Perfume Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #5A2633;
+            color: #3D2027;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background: #3D1923;
+            border-right: 1px solid #81505A;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 28px 18px;
+            z-index: 1000;
+        }
+
+        .brand {
+            color: #E8CFAE;
+            font-size: 19px;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #81505A;
+        }
+
+        .brand small {
+            display: block;
+            color: #D9BDAF;
+            font-size: 11px;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #F0DFD2;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-top: 10px;
+            border-radius: 9px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #75404B;
+            color: #F0D3A7;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #FFF0DF;
+            margin: 0;
+        }
+
+        .page-subtitle {
+            color: #E3C9BC;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .admin-badge {
+            background: #F0E3D0;
+            border: 1px solid #D4B994;
+            padding: 10px 16px;
+            border-radius: 30px;
+            color: #592735;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: #F5EBDD;
+            border: 1px solid #D8C2A8;
+            border-radius: 15px;
+            padding: 23px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 15px rgba(40, 10, 18, 0.12);
+        }
+
+        .panel-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #572532;
+            margin-bottom: 20px;
+        }
+
+        .panel-title i {
+            color: #A87842;
+        }
+
+        /* INFORMATION */
+
+        .info-label {
+            color: #94776D;
+            font-size: 11px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #4B2730;
+            font-size: 13px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .info-box {
+            background: #FFF9F0;
+            border: 1px solid #E2CFB7;
+            padding: 16px;
+            border-radius: 10px;
+            height: 100%;
+        }
+
+        /* BUTTONS */
+
+        .btn-maroon {
+            background: #682F3D;
+            color: #FFF0DF;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 17px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn-maroon:hover {
+            background: #854454;
+            color: #FFFFFF;
+        }
+
+        .btn-outline-custom {
+            border: 1px solid #A77B68;
+            color: #642F3C;
+            background: #FFF9F0;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn-outline-custom:hover {
+            background: #EAD9C4;
+            color: #542431;
+        }
+
+        .btn-danger-custom {
+            background: #8A3943;
+            color: #FFFFFF;
+            border: 1px solid #A64D56;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn-danger-custom:hover {
+            background: #A74751;
+            color: #FFFFFF;
+        }
+
+        /* FORM */
+
+        .form-control,
+        .form-select {
+            background: #FFF9F0;
+            border: 1px solid #D5BDA5;
+            color: #512631;
+            border-radius: 8px;
+            font-size: 12px;
+            padding: 11px 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: #FFF9F0;
+            color: #512631;
+            border-color: #9D674E;
+            box-shadow: 0 0 0 0.15rem rgba(157, 103, 78, 0.15);
+        }
+
+        .form-select option {
+            background: #FFF9F0;
+            color: #512631;
+        }
+
+        .form-label {
+            color: #633440;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* TABLE */
+
+        .table {
+            --bs-table-bg: transparent;
+            --bs-table-color: #512D34;
+            --bs-table-border-color: #E1CCB5;
+            vertical-align: middle;
+            margin-bottom: 0;
+            font-size: 12px;
+        }
+
+        .table thead th {
+            background: #E9D8C2;
+            color: #602C39;
+            padding: 14px 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 14px 12px;
+        }
+
+        .table tbody tr:hover {
+            background: #F0E2D0;
+        }
+
+        .product-image {
+            width: 58px;
+            height: 58px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #D5BDA5;
+            background: #FFF9F0;
+        }
+
+        .product-placeholder {
+            width: 58px;
+            height: 58px;
+            border-radius: 8px;
+            border: 1px solid #D5BDA5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9A694B;
+            background: #F0E2D0;
+            font-size: 22px;
+        }
+
+        /* SUMMARY */
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #E1CCB5;
+            font-size: 12px;
+            color: #633A42;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-total {
+            color: #762F40;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        /* STATUS BADGES */
+
+        .status {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-placed,
+        .status-pending {
+            background: #F5E4BD;
+            color: #80551D;
+        }
+
+        .status-confirmed,
+        .status-processing {
+            background: #DCE6F4;
+            color: #365B83;
+        }
+
+        .status-shipped {
+            background: #E7DDF5;
+            color: #67488A;
+        }
+
+        .status-out_for_delivery {
+            background: #F5DCC7;
+            color: #98562E;
+        }
+
+        .status-delivered,
+        .status-success,
+        .status-paid {
+            background: #DCEEDC;
+            color: #347047;
+        }
+
+        .status-cancelled,
+        .status-failed {
+            background: #F4D9D9;
+            color: #A13E45;
+        }
+
+        .status-refunded {
+            background: #E8DDF0;
+            color: #704B86;
+        }
+
+        /* ALERTS */
+
+        .alert {
+            font-size: 12px;
+            border-radius: 9px;
+        }
+
+        .alert-success {
+            background: #E0EFDF;
+            color: #315D3A;
+            border-color: #BBD7B9;
+        }
+
+        .alert-danger {
+            background: #F5DEDE;
+            color: #913C42;
+            border-color: #E5BDBD;
+        }
+
+        .alert-warning {
+            background: #F8EACB;
+            color: #79551D;
+            border-color: #E9D39F;
+        }
+
+        .footer {
+            text-align: center;
+            color: #E5CABB;
+            font-size: 11px;
+            padding: 20px 0 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 75px;
+                padding: 20px 10px;
+            }
+
+            .brand {
+                font-size: 0;
+                padding-bottom: 18px;
+            }
+
+            .brand i {
+                font-size: 25px;
+            }
+
+            .brand small,
+            .sidebar .nav-text {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .main {
+                margin-left: 75px;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .main {
+                padding: 14px;
+            }
+
+            .page-title {
+                font-size: 21px;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="bi bi-droplet-half"></i>
+            <span class="nav-text">PERFUME HUB</span>
+            <small>Administration Panel</small>
+        </div>
+
+        <a th:href="@{/admin}">
+            <i class="bi bi-grid"></i>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a th:href="@{/admin/users}">
+            <i class="bi bi-people"></i>
+            <span class="nav-text">Customers</span>
+        </a>
+
+        <a th:href="@{/admin/orders}" class="active">
+            <i class="bi bi-bag-check"></i>
+            <span class="nav-text">Orders</span>
+        </a>
+
+        <a th:href="@{/dashboard}">
+            <i class="bi bi-shop"></i>
+            <span class="nav-text">Customer Website</span>
+        </a>
+
+        <a th:href="@{/logout}">
+            <i class="bi bi-box-arrow-right"></i>
+            <span class="nav-text">Logout</span>
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1 class="page-title">
+                    Order Details
+                    <span style="color:#F0D3A7;"
+                          th:text="'#' + ${order.id}">
+                        #1
+                    </span>
+                </h1>
+
+                <p class="page-subtitle">
+                    Review customer information, purchased items and payment details.
+                </p>
+
+            </div>
+
+            <div class="admin-badge">
+                <i class="bi bi-person-circle me-2"></i>
+                <span th:text="${adminName}">Admin</span>
+            </div>
+
+        </header>
+
+
+        <!-- NAVIGATION BUTTONS -->
+
+        <div class="d-flex flex-wrap gap-2 mb-4">
+
+            <a th:href="@{/admin/orders}"
+               class="btn btn-outline-custom">
+
+                <i class="bi bi-arrow-left me-2"></i>
+                Back to Orders
+
+            </a>
+
+            <a th:href="@{/receipt/{id}(id=${order.id})}"
+               class="btn btn-outline-custom">
+
+                <i class="bi bi-receipt me-2"></i>
+                View Receipt
+
+            </a>
+
+        </div>
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        <div class="alert alert-success alert-dismissible fade show"
+             th:if="${successMessage != null}"
+             role="alert">
+
+            <i class="bi bi-check-circle me-2"></i>
+
+            <span th:text="${successMessage}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+
+        <div class="alert alert-danger alert-dismissible fade show"
+             th:if="${errorMessage != null}"
+             role="alert">
+
+            <i class="bi bi-exclamation-circle me-2"></i>
+
+            <span th:text="${errorMessage}"></span>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+
+        <!-- ORDER OVERVIEW -->
+
+        <section class="panel">
+
+            <h5 class="panel-title">
+                <i class="bi bi-info-circle me-2"></i>
+                Order Overview
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="info-box">
+
+                        <div class="info-label">Order ID</div>
+
+                        <div class="info-value"
+                             th:text="'#' + ${order.id}">
+                            #1
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="info-box">
+
+                        <div class="info-label">Order Date</div>
+
+                        <div class="info-value"
+                             th:if="${order.orderDate != null}"
+                             th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy, hh:mm a')}">
+                            27 Oct 2026
+                        </div>
+
+                        <div class="info-value"
+                             th:if="${order.orderDate == null}">
+                            -
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="info-box">
+
+                        <div class="info-label">Order Status</div>
+
+                        <div class="mt-1">
+
+                            <span class="status"
+                                  th:classappend="${order.orderStatus != null ? 'status-' + #strings.toLowerCase(order.orderStatus) : 'status-placed'}"
+                                  th:text="${order.orderStatus}">
+                                PLACED
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="info-box">
+
+                        <div class="info-label">Payment Status</div>
+
+                        <div class="mt-1">
+
+                            <span class="status"
+                                  th:classappend="${order.paymentStatus != null ? 'status-' + #strings.toLowerCase(order.paymentStatus) : 'status-pending'}"
+                                  th:text="${order.paymentStatus}">
+                                PENDING
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER INFORMATION -->
+
+        <section class="panel">
+
+            <h5 class="panel-title">
+                <i class="bi bi-person-lines-fill me-2"></i>
+                Customer and Delivery Information
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-lg-6">
+
+                    <div class="info-box">
+
+                        <div class="info-label">Customer Name</div>
+
+                        <div class="info-value"
+                             th:text="${order.customerName}">
+                            Customer Name
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <div class="info-box">
+
+                        <div class="info-label">Email Address</div>
+
+                        <div class="info-value"
+                             th:text="${order.email}">
+                            customer@gmail.com
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <div class="info-box">
+
+                        <div class="info-label">Phone Number</div>
+
+                        <div class="info-value"
+                             th:text="${order.phone}">
+                            9876543210
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <div class="info-box">
+
+                        <div class="info-label">Payment Method</div>
+
+                        <div class="info-value"
+                             th:if="${order.paymentMethod == 'COD'}">
+                            Cash on Delivery
+                        </div>
+
+                        <div class="info-value"
+                             th:if="${order.paymentMethod != 'COD'}"
+                             th:text="${order.paymentMethod}">
+                            UPI
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <div class="info-box">
+
+                        <div class="info-label">Delivery Address</div>
+
+                        <div class="info-value"
+                             th:text="${order.address}">
+                            Delivery address
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDERED PRODUCTS -->
+
+        <section class="panel">
+
+            <h5 class="panel-title">
+                <i class="bi bi-bag-heart me-2"></i>
+                Ordered Products
+            </h5>
+
+            <div class="table-responsive"
+                 th:if="${order.items != null and !order.items.isEmpty()}">
+
+                <table class="table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="item : ${order.items}">
+
+                            <td>
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <img th:if="${item.image != null and !#strings.isEmpty(item.image)}"
+                                         th:src="${item.image}"
+                                         class="product-image"
+                                         alt="Product">
+
+                                    <div th:if="${item.image == null or #strings.isEmpty(item.image)}"
+                                         class="product-placeholder">
+
+                                        <i class="bi bi-droplet-half"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="fw-semibold"
+                                             th:text="${item.productName}">
+                                            Perfume
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td th:text="${item.category != null ? item.category : '-'}">
+                                Premium
+                            </td>
+
+
+                            <td>
+
+                                ₹<span th:text="${#numbers.formatDecimal(item.price, 1, 2)}">
+                                    0.00
+                                </span>
+
+                            </td>
+
+
+                            <td th:text="${item.quantity}">
+                                1
+                            </td>
+
+
+                            <td class="fw-bold">
+
+                                ₹<span th:text="${#numbers.formatDecimal(item.price * item.quantity, 1, 2)}">
+                                    0.00
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="text-center py-4"
+                 th:if="${order.items == null or order.items.isEmpty()}">
+
+                <i class="bi bi-bag-x fs-1"
+                   style="color:#A87842;">
+                </i>
+
+                <p class="mt-3 mb-0">
+                    No products are associated with this order.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDER SUMMARY -->
+
+        <section class="panel">
+
+            <div class="row justify-content-end">
+
+                <div class="col-lg-5 col-md-7">
+
+                    <h5 class="panel-title">
+                        <i class="bi bi-calculator me-2"></i>
+                        Order Summary
+                    </h5>
+
+
+                    <div class="summary-row">
+
+                        <span>Subtotal</span>
+
+                        <strong>
+                            ₹<span th:text="${#numbers.formatDecimal(order.subtotal, 1, 2)}">
+                                0.00
+                            </span>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Discount</span>
+
+                        <strong style="color:#39804B;">
+                            - ₹<span th:text="${#numbers.formatDecimal(order.discount, 1, 2)}">
+                                0.00
+                            </span>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row"
+                         th:if="${order.couponCode != null and !#strings.isEmpty(order.couponCode)}">
+
+                        <span>Coupon Code</span>
+
+                        <strong th:text="${order.couponCode}">
+                            COUPON
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Total Amount</span>
+
+                        <strong class="summary-total">
+
+                            ₹<span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 2)}">
+                                0.00
+                            </span>
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPDATE ORDER STATUS -->
+
+        <section class="panel">
+
+            <h5 class="panel-title">
+                <i class="bi bi-truck me-2"></i>
+                Update Order Status
+            </h5>
+
+            <form th:action="@{/admin/orders/{id}/status(id=${order.id})}"
+                  method="post">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-8">
+
+                        <label class="form-label">
+                            Select New Status
+                        </label>
+
+                        <select name="orderStatus"
+                                class="form-select"
+                                required>
+
+                            <option value="PLACED"
+                                    th:selected="${order.orderStatus == 'PLACED'}">
+                                Placed
+                            </option>
+
+                            <option value="CONFIRMED"
+                                    th:selected="${order.orderStatus == 'CONFIRMED'}">
+                                Confirmed
+                            </option>
+
+                            <option value="PROCESSING"
+                                    th:selected="${order.orderStatus == 'PROCESSING'}">
+                                Processing
+                            </option>
+
+                            <option value="SHIPPED"
+                                    th:selected="${order.orderStatus == 'SHIPPED'}">
+                                Shipped
+                            </option>
+
+                            <option value="OUT_FOR_DELIVERY"
+                                    th:selected="${order.orderStatus == 'OUT_FOR_DELIVERY'}">
+                                Out for Delivery
+                            </option>
+
+                            <option value="DELIVERED"
+                                    th:selected="${order.orderStatus == 'DELIVERED'}">
+                                Delivered
+                            </option>
+
+                            <option value="CANCELLED"
+                                    th:selected="${order.orderStatus == 'CANCELLED'}">
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <button type="submit"
+                                class="btn btn-maroon w-100">
+
+                            <i class="bi bi-check-circle me-2"></i>
+                            Update Order
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- PAYMENT INFORMATION -->
+
+        <section class="panel">
+
+            <h5 class="panel-title">
+                <i class="bi bi-credit-card me-2"></i>
+                Payment Information
+            </h5>
+
+
+            <div class="alert alert-warning"
+                 th:if="${order.paymentMethod != 'COD'}">
+
+                <i class="bi bi-info-circle me-2"></i>
+
+                Payment status should reflect a verified payment.
+                Do not mark an order as successful unless payment has
+                actually been confirmed.
+
+            </div>
+
+
+            <form th:action="@{/admin/orders/{id}/payment-status(id=${order.id})}"
+                  method="post">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-8">
+
+                        <label class="form-label">
+                            Select Payment Status
+                        </label>
+
+                        <select name="paymentStatus"
+                                class="form-select"
+                                required>
+
+                            <option value="PENDING"
+                                    th:selected="${order.paymentStatus == 'PENDING'}">
+                                Pending
+                            </option>
+
+                            <option value="SUCCESS"
+                                    th:selected="${order.paymentStatus == 'SUCCESS' or order.paymentStatus == 'PAID'}">
+                                Successful
+                            </option>
+
+                            <option value="FAILED"
+                                    th:selected="${order.paymentStatus == 'FAILED'}">
+                                Failed
+                            </option>
+
+                            <option value="REFUNDED"
+                                    th:selected="${order.paymentStatus == 'REFUNDED'}">
+                                Refunded
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <button type="submit"
+                                class="btn btn-maroon w-100">
+
+                            <i class="bi bi-arrow-repeat me-2"></i>
+                            Update Payment
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- DELETE ORDER -->
+
+        <section class="panel">
+
+            <h5 class="panel-title"
+                style="color:#9A3944;">
+
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Danger Zone
+
+            </h5>
+
+            <p class="small"
+               style="color:#94776D;">
+
+                Deleting this order permanently removes its order record
+                and associated items.
+
+            </p>
+
+            <form th:action="@{/admin/orders/{id}/delete(id=${order.id})}"
+                  method="post"
+                  onsubmit="return confirm('Are you sure you want to permanently delete this order?');">
+
+                <button type="submit"
+                        class="btn btn-danger-custom">
+
+                    <i class="bi bi-trash me-2"></i>
+                    Delete Order
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            © 2026 Online Perfume Hub. Admin Panel.
+        </footer>
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script th:src="@{/js/admin-common.js(v=20261104)}"></script>
+</body>
+</html>

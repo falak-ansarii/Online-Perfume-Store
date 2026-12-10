@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${isEdit ? 'Edit Customer | Perfume & Gifting Hub' : 'Add Customer | Perfume & Gifting Hub'}">
+        Customer Management | Perfume & Gifting Hub
+    </title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ========================================
+           GLOBAL DESIGN
+        ======================================== */
+
+        :root {
+            --wine-dark: #210d12;
+            --wine: #35171d;
+            --wine-medium: #50232d;
+            --wine-light: #75414b;
+
+            --cream: #fffaf5;
+            --cream-soft: #fff6ed;
+            --cream-dark: #f2e4d9;
+
+            --gold: #c99a58;
+            --gold-light: #ead0a0;
+            --gold-dark: #95703b;
+
+            --text-dark: #362126;
+            --text-muted: #957f82;
+
+            --border: #eee0d8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 8% 10%,
+                    rgba(201, 154, 88, 0.10),
+                    transparent 27%
+                ),
+                radial-gradient(
+                    circle at 95% 92%,
+                    rgba(117, 65, 75, 0.08),
+                    transparent 25%
+                ),
+                #f7f0eb;
+
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ========================================
+           TOP NAVIGATION
+        ======================================== */
+
+        .top-navbar {
+            min-height: 82px;
+
+            background: linear-gradient(
+                105deg,
+                var(--wine-dark),
+                var(--wine),
+                #45202a
+            );
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 15px 5.5%;
+
+            position: relative;
+            z-index: 10;
+
+            box-shadow: 0 7px 30px rgba(33, 13, 18, 0.14);
+
+            border-bottom: 1px solid rgba(234, 208, 160, 0.28);
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+
+            color: var(--gold-light);
+
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            font-weight: 700;
+
+            background: rgba(234, 208, 160, 0.06);
+
+            box-shadow:
+                inset 0 0 14px rgba(201, 154, 88, 0.10),
+                0 0 18px rgba(201, 154, 88, 0.07);
+        }
+
+        .brand-name {
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 17px;
+            letter-spacing: 0.7px;
+            line-height: 1.5;
+        }
+
+        .brand-subtitle {
+            color: #c9adb0;
+            font-size: 9px;
+            letter-spacing: 2.1px;
+            margin-top: 2px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .admin-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 9px 14px;
+
+            border: 1px solid rgba(234, 208, 160, 0.22);
+            border-radius: 30px;
+
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .admin-status-icon {
+            width: 31px;
+            height: 31px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(234, 208, 160, 0.12);
+
+            border-radius: 50%;
+
+            color: var(--gold-light);
+        }
+
+        .admin-status-title {
+            color: #fff4e8;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .admin-status-subtitle {
+            color: #c6aeb0;
+            font-size: 9px;
+            margin-top: 2px;
+        }
+
+        .nav-dashboard {
+            color: var(--gold-light);
+            border: 1px solid rgba(234, 208, 160, 0.45);
+
+            padding: 10px 15px;
+            border-radius: 8px;
+
+            font-size: 11px;
+            font-weight: 500;
+
+            transition: 0.25s;
+        }
+
+        .nav-dashboard:hover {
+            background: var(--gold);
+            color: var(--wine-dark);
+            border-color: var(--gold);
+        }
+
+        /* ========================================
+           PAGE WRAPPER
+        ======================================== */
+
+        .page-wrapper {
+            max-width: 1410px;
+            width: 100%;
+
+            margin: 0 auto;
+            padding: 30px 35px 25px;
+        }
+
+        /* ========================================
+           BREADCRUMB
+        ======================================== */
+
+        .breadcrumb-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            margin-bottom: 27px;
+
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .breadcrumb-bar a {
+            color: #94777c;
+            transition: 0.2s;
+        }
+
+        .breadcrumb-bar a:hover {
+            color: var(--wine);
+        }
+
+        .breadcrumb-bar .current {
+            color: var(--wine);
+            font-weight: 600;
+        }
+
+        .breadcrumb-bar i {
+            color: #c9aaa8;
+            font-size: 10px;
+        }
+
+        /* ========================================
+           MAIN GRID
+        ======================================== */
+
+        .editor-layout {
+            display: grid;
+
+            grid-template-columns: 0.83fr 1.47fr;
+
+            gap: 27px;
+
+            align-items: stretch;
+        }
+
+        /* ========================================
+           LEFT LUXURY PANEL
+        ======================================== */
+
+        .luxury-panel {
+            position: relative;
+            overflow: hidden;
+
+            min-height: 690px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            padding: 34px 30px;
+
+            border-radius: 22px;
+
+            background:
+                radial-gradient(
+                    circle at 92% 18%,
+                    rgba(201, 154, 88, 0.15),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 0% 80%,
+                    rgba(117, 65, 75, 0.4),
+                    transparent 36%
+                ),
+                linear-gradient(
+                    150deg,
+                    #49212b 0%,
+                    #35171d 45%,
+                    #210d12 100%
+                );
+
+            box-shadow:
+                0 20px 55px rgba(53, 23, 29, 0.14),
+                inset 0 0 0 1px rgba(234, 208, 160, 0.15);
+
+            color: white;
+        }
+
+        .luxury-panel::before {
+            content: "";
+
+            position: absolute;
+
+            width: 390px;
+            height: 390px;
+
+            top: 140px;
+            right: -215px;
+
+            border: 1px solid rgba(234, 208, 160, 0.18);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+        }
+
+        .luxury-panel::after {
+            content: "";
+
+            position: absolute;
+
+            width: 305px;
+            height: 305px;
+
+            top: 183px;
+            right: -172px;
+
+            border: 1px solid rgba(234, 208, 160, 0.10);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+        }
+
+        .decor-ring {
+            position: absolute;
+
+            width: 230px;
+            height: 230px;
+
+            border: 1px solid rgba(201, 154, 88, 0.12);
+
+            border-radius: 50%;
+
+            top: 200px;
+            left: -150px;
+
+            pointer-events: none;
+        }
+
+        .panel-top,
+        .panel-center,
+        .panel-bottom {
+            position: relative;
+            z-index: 2;
+        }
+
+        .panel-tag {
+            width: fit-content;
+
+            display: flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 9px 13px;
+
+            border: 1px solid rgba(234, 208, 160, 0.28);
+            border-radius: 30px;
+
+            background: rgba(255, 255, 255, 0.045);
+
+            color: var(--gold-light);
+
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+        }
+
+        .panel-tag i {
+            font-size: 12px;
+        }
+
+        .panel-heading {
+            margin-top: 35px;
+
+            color: #fff5e9;
+
+            font-family: 'Cinzel', serif;
+
+            font-size: clamp(25px, 2.6vw, 36px);
+            line-height: 1.4;
+            font-weight: 500;
+
+            letter-spacing: 0.3px;
+        }
+
+        .panel-heading span {
+            display: block;
+
+            color: var(--gold-light);
+
+            font-style: italic;
+        }
+
+        .panel-description {
+            color: #d4bdbe;
+
+            font-size: 11px;
+            line-height: 2;
+
+            margin-top: 17px;
+
+            max-width: 320px;
+        }
+
+        /* Decorative customer illustration */
+
+        .profile-art {
+            position: relative;
+
+            width: 205px;
+            height: 205px;
+
+            margin: 35px auto 27px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .art-ring-one,
+        .art-ring-two,
+        .art-ring-three {
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .art-ring-one {
+            width: 195px;
+            height: 195px;
+
+            border: 1px solid rgba(234, 208, 160, 0.28);
+
+            animation: gentleRotate 24s linear infinite;
+        }
+
+        .art-ring-two {
+            width: 157px;
+            height: 157px;
+
+            border: 1px dashed rgba(234, 208, 160, 0.34);
+
+            animation: gentleRotate 32s linear infinite reverse;
+        }
+
+        .art-ring-three {
+            width: 120px;
+            height: 120px;
+
+            border: 1px solid rgba(234, 208, 160, 0.35);
+
+            box-shadow: 0 0 35px rgba(201, 154, 88, 0.08);
+        }
+
+        .art-icon {
+            width: 83px;
+            height: 83px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: linear-gradient(
+                140deg,
+                #e7c99a,
+                #b77b42
+            );
+
+            color: #32151b;
+
+            font-size: 37px;
+
+            box-shadow:
+                0 0 0 11px rgba(234, 208, 160, 0.045),
+                0 15px 35px rgba(0, 0, 0, 0.22);
+
+            z-index: 2;
+        }
+
+        .floating-decoration {
+            position: absolute;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid rgba(234, 208, 160, 0.28);
+
+            background: #43202a;
+
+            color: var(--gold-light);
+
+            border-radius: 12px;
+
+            width: 39px;
+            height: 39px;
+
+            font-size: 15px;
+
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .decoration-one {
+            top: 14px;
+            right: 17px;
+        }
+
+        .decoration-two {
+            left: 4px;
+            bottom: 22px;
+        }
+
+        .decoration-three {
+            right: 8px;
+            bottom: 24px;
+        }
+
+        @keyframes gentleRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Left panel feature list */
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+        }
+
+        .feature-check {
+            width: 29px;
+            height: 29px;
+
+            min-width: 29px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(201, 154, 88, 0.13);
+
+            border: 1px solid rgba(234, 208, 160, 0.22);
+
+            border-radius: 50%;
+
+            color: var(--gold-light);
+
+            font-size: 12px;
+        }
+
+        .feature-title {
+            color: #fff0e8;
+            font-size: 11px;
+            font-weight: 500;
+
+            margin-bottom: 4px;
+        }
+
+        .feature-description {
+            color: #c6aaae;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .panel-bottom {
+            margin-top: 32px;
+            padding-top: 21px;
+
+            border-top: 1px solid rgba(234, 208, 160, 0.19);
+        }
+
+        .panel-quote {
+            color: #e3c79f;
+
+            font-family: 'Cinzel', serif;
+
+            font-size: 12px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .panel-copyright {
+            margin-top: 15px;
+
+            color: #a88b90;
+
+            font-size: 9px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========================================
+           RIGHT FORM CARD
+        ======================================== */
+
+        .editor-card {
+            background: rgba(255, 255, 255, 0.97);
+
+            border: 1px solid #ede0d9;
+
+            border-radius: 22px;
+
+            padding: 36px 36px 30px;
+
+            box-shadow:
+                0 18px 55px rgba(53, 23, 29, 0.055),
+                0 2px 8px rgba(53, 23, 29, 0.025);
+
+            min-width: 0;
+        }
+
+        .form-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+
+            gap: 18px;
+
+            padding-bottom: 25px;
+
+            border-bottom: 1px solid #f0e5df;
+
+            margin-bottom: 26px;
+        }
+
+        .form-header-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+
+            min-width: 0;
+        }
+
+        .form-header-icon {
+            width: 53px;
+            height: 53px;
+
+            min-width: 53px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(
+                145deg,
+                #542630,
+                #2d1218
+            );
+
+            border: 1px solid rgba(201, 154, 88, 0.30);
+
+            border-radius: 15px;
+
+            color: var(--gold-light);
+
+            font-size: 23px;
+
+            box-shadow: 0 7px 18px rgba(53, 23, 29, 0.13);
+        }
+
+        .eyebrow {
+            color: var(--gold-dark);
+
+            font-size: 9px;
+            font-weight: 600;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            margin-bottom: 7px;
+        }
+
+        .form-title {
+            color: var(--wine);
+
+            font-family: 'Cinzel', serif;
+
+            font-size: clamp(21px, 2.2vw, 29px);
+
+            font-weight: 600;
+
+            line-height: 1.35;
+
+            margin: 0;
+        }
+
+        .form-subtitle {
+            color: var(--text-muted);
+
+            font-size: 11px;
+            line-height: 1.8;
+
+            margin-top: 9px;
+
+            max-width: 340px;
+        }
+
+        .mode-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            white-space: nowrap;
+
+            padding: 9px 12px;
+
+            border-radius: 30px;
+
+            font-size: 9px;
+            font-weight: 600;
+
+            letter-spacing: 0.4px;
+        }
+
+        .mode-edit {
+            color: #795a26;
+
+            background: #f7efd9;
+
+            border: 1px solid #eadab0;
+        }
+
+        .mode-create {
+            color: #6b3540;
+
+            background: #f7e9e6;
+
+            border: 1px solid #ead1cd;
+        }
+
+        /* ========================================
+           ALERT
+        ======================================== */
+
+        .custom-alert {
+            display: flex;
+            gap: 11px;
+            align-items: flex-start;
+
+            padding: 15px 16px;
+
+            border-radius: 11px;
+
+            font-size: 11px;
+            line-height: 1.8;
+
+            margin-bottom: 22px;
+        }
+
+        .custom-alert i {
+            font-size: 17px;
+            margin-top: 1px;
+        }
+
+        .error-alert {
+            color: #843a45;
+
+            background: #fff0ef;
+
+            border: 1px solid #f0d2d2;
+        }
+
+        /* ========================================
+           FORM SECTIONS
+        ======================================== */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 21px;
+        }
+
+        .section-heading-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .section-icon {
+            width: 33px;
+            height: 33px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #f8eee7;
+
+            color: var(--wine-medium);
+
+            border-radius: 9px;
+
+            font-size: 15px;
+        }
+
+        .section-title {
+            color: var(--wine);
+
+            font-weight: 600;
+
+            font-size: 12px;
+
+            margin: 0;
+        }
+
+        .section-caption {
+            color: #aa9192;
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .required-note {
+            font-size: 9px;
+            color: #b28282;
+        }
+
+        .required-star {
+            color: #b54c58;
+        }
+
+        /* ========================================
+           CUSTOM INPUTS
+        ======================================== */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 21px 18px;
+        }
+
+        .field-group {
+            min-width: 0;
+        }
+
+        .field-full {
+            grid-column: 1 / -1;
+        }
+
+        .field-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+
+            color: #62444b;
+
+            font-size: 10px;
+            font-weight: 600;
+
+            margin-bottom: 9px;
+        }
+
+        .label-icon {
+            color: #aa8588;
+            font-size: 13px;
+            margin-right: 2px;
+        }
+
+        .input-shell {
+            display: flex;
+            align-items: center;
+
+            background: #fffdfa;
+
+            border: 1px solid #e9dcd5;
+
+            border-radius: 10px;
+
+            min-height: 49px;
+
+            overflow: hidden;
+
+            transition:
+                border-color 0.25s,
+                box-shadow 0.25s,
+                background 0.25s;
+        }
+
+        .input-shell:focus-within {
+            background: white;
+
+            border-color: var(--gold);
+
+            box-shadow: 0 0 0 4px rgba(201, 154, 88, 0.12);
+        }
+
+        .input-prefix {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 43px;
+            min-width: 43px;
+
+            color: #aa8588;
+
+            font-size: 16px;
+
+            align-self: stretch;
+
+            border-right: 1px solid #f0e5df;
+
+            background: rgba(248, 238, 231, 0.45);
+        }
+
+        .input-shell input,
+        .input-shell textarea {
+            background: transparent;
+
+            border: none;
+            outline: none;
+            box-shadow: none;
+
+            width: 100%;
+            min-width: 0;
+
+            padding: 13px 13px;
+
+            color: var(--text-dark);
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 11px;
+        }
+
+        .input-shell input::placeholder,
+        .input-shell textarea::placeholder {
+            color: #b4a0a0;
+            font-size: 10px;
+        }
+
+        .input-shell input:focus,
+        .input-shell textarea:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+        .input-shell input:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0 1000px #fffdfa inset;
+            -webkit-text-fill-color: var(--text-dark);
+        }
+
+        .textarea-shell {
+            align-items: stretch;
+        }
+
+        .textarea-shell .input-prefix {
+            align-items: flex-start;
+            padding-top: 15px;
+        }
+
+        .textarea-shell textarea {
+            resize: vertical;
+            min-height: 98px;
+            line-height: 1.8;
+        }
+
+        .input-suffix {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            height: 100%;
+
+            padding: 0 13px;
+
+            color: #9c7e81;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            border: none;
+
+            background: transparent;
+
+            transition: 0.2s;
+        }
+
+        .input-suffix:hover {
+            color: var(--wine);
+        }
+
+        .field-help {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+
+            margin-top: 8px;
+
+            color: #a08b8b;
+
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .field-help i {
+            color: var(--gold-dark);
+
+            font-size: 12px;
+            margin-top: 1px;
+        }
+
+        /* ========================================
+           ACCOUNT ROLE DISPLAY
+        ======================================== */
+
+        .role-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 12px;
+
+            min-height: 61px;
+
+            padding: 12px 15px;
+
+            background: linear-gradient(
+                105deg,
+                #fff8ea,
+                #fffdfa
+            );
+
+            border: 1px solid #ecdfc5;
+
+            border-radius: 10px;
+        }
+
+        .role-card-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .role-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 36px;
+            height: 36px;
+
+            min-width: 36px;
+
+            border-radius: 10px;
+
+            background: #ead6b1;
+
+            color: #6c4c21;
+
+            font-size: 17px;
+        }
+
+        .role-name {
+            color: var(--wine);
+
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: 0.6px;
+        }
+
+        .role-description {
+            margin-top: 3px;
+
+            color: #9e8883;
+
+            font-size: 9px;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+
+            border: 1px solid #dfcca6;
+
+            background: #f2e5ca;
+
+            color: #775322;
+
+            padding: 7px 10px;
+
+            border-radius: 30px;
+
+            white-space: nowrap;
+
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           PASSWORD SECTION
+        ======================================== */
+
+        .password-section {
+            margin-top: 28px;
+
+            padding: 19px;
+
+            background: #fbf7f1;
+
+            border: 1px solid #eee3d8;
+
+            border-radius: 13px;
+        }
+
+        .password-section .section-heading {
+            margin-bottom: 17px;
+        }
+
+        .password-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+
+            margin-top: 13px;
+
+            padding: 11px 12px;
+
+            background: rgba(201, 154, 88, 0.085);
+
+            border-radius: 8px;
+
+            color: #8e7559;
+
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .password-info i {
+            font-size: 14px;
+            margin-top: 1px;
+        }
+
+        .password-info strong {
+            color: #73542d;
+        }
+
+        /* ========================================
+           FORM FOOTER
+        ======================================== */
+
+        .form-divider {
+            border: none;
+
+            height: 1px;
+
+            background: #efe3dd;
+
+            margin: 27px 0 22px;
+        }
+
+        .form-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-security {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #9b8584;
+
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .form-security i {
+            color: #9e7948;
+            font-size: 17px;
+        }
+
+        .button-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-cancel {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 12px 18px;
+
+            border-radius: 9px;
+
+            border: 1px solid #e5d6d0;
+
+            background: white;
+
+            color: #765a60;
+
+            font-size: 10px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .btn-cancel:hover {
+            border-color: #b99a9a;
+            color: var(--wine);
+            background: #fbf5f1;
+
+            transform: translateY(-1px);
+        }
+
+        .btn-save {
+            position: relative;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            padding: 13px 20px;
+
+            border-radius: 9px;
+
+            border: 1px solid var(--wine);
+
+            background: linear-gradient(
+                115deg,
+                var(--wine-medium),
+                var(--wine-dark)
+            );
+
+            color: var(--gold-light);
+
+            font-size: 10px;
+            font-weight: 600;
+
+            letter-spacing: 0.2px;
+
+            box-shadow: 0 6px 15px rgba(53, 23, 29, 0.15);
+
+            transition: 0.25s;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+
+            background: linear-gradient(
+                115deg,
+                #693440,
+                #35171d
+            );
+
+            color: #fff0cb;
+
+            box-shadow: 0 10px 22px rgba(53, 23, 29, 0.19);
+        }
+
+        .btn-save:active {
+            transform: translateY(0);
+        }
+
+        .page-footer {
+            text-align: center;
+
+            padding-top: 29px;
+
+            color: #a28c8c;
+
+            font-size: 9px;
+
+            letter-spacing: 0.5px;
+        }
+
+        .page-footer span {
+            color: #8e626a;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* ========================================
+           ACCESSIBILITY / REDUCED MOTION
+        ======================================== */
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ========================================
+           TABLET
+        ======================================== */
+
+        @media (max-width: 1100px) {
+            .page-wrapper {
+                padding-left: 23px;
+                padding-right: 23px;
+            }
+
+            .editor-layout {
+                grid-template-columns: 0.78fr 1.35fr;
+                gap: 20px;
+            }
+
+            .luxury-panel {
+                padding: 28px 23px;
+            }
+
+            .editor-card {
+                padding: 29px 25px;
+            }
+
+            .form-header {
+                flex-wrap: wrap;
+            }
+
+            .mode-badge {
+                margin-left: 67px;
+            }
+        }
+
+        /* ========================================
+           MOBILE / SMALL TABLET
+        ======================================== */
+
+        @media (max-width: 800px) {
+            .top-navbar {
+                padding: 14px 20px;
+                min-height: 74px;
+            }
+
+            .brand-logo {
+                height: 40px;
+                width: 40px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+            }
+
+            .brand-subtitle {
+                font-size: 8px;
+                letter-spacing: 1.4px;
+            }
+
+            .admin-status {
+                display: none;
+            }
+
+            .page-wrapper {
+                padding: 25px 18px;
+            }
+
+            .editor-layout {
+                grid-template-columns: 1fr;
+                gap: 19px;
+            }
+
+            .luxury-panel {
+                min-height: auto;
+                padding: 27px;
+                border-radius: 18px;
+            }
+
+            .panel-heading {
+                font-size: 27px;
+                margin-top: 25px;
+            }
+
+            .panel-description {
+                max-width: 500px;
+            }
+
+            .profile-art {
+                width: 170px;
+                height: 170px;
+                margin: 25px auto;
+            }
+
+            .art-ring-one {
+                width: 165px;
+                height: 165px;
+            }
+
+            .art-ring-two {
+                width: 133px;
+                height: 133px;
+            }
+
+            .art-ring-three {
+                width: 102px;
+                height: 102px;
+            }
+
+            .art-icon {
+                height: 70px;
+                width: 70px;
+                font-size: 31px;
+            }
+
+            .feature-list {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .panel-bottom {
+                margin-top: 23px;
+            }
+
+            .editor-card {
+                border-radius: 18px;
+                padding: 28px;
+            }
+        }
+
+        /* ========================================
+           MOBILE
+        ======================================== */
+
+        @media (max-width: 520px) {
+            .top-navbar {
+                padding: 13px 15px;
+                gap: 10px;
+            }
+
+            .brand-area {
+                gap: 9px;
+            }
+
+            .brand-logo {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .brand-name {
+                font-size: 11px;
+                letter-spacing: 0.1px;
+            }
+
+            .brand-subtitle {
+                letter-spacing: 0.7px;
+                font-size: 7px;
+            }
+
+            .nav-dashboard {
+                padding: 9px 10px;
+                font-size: 9px;
+            }
+
+            .page-wrapper {
+                padding: 22px 12px;
+            }
+
+            .breadcrumb-bar {
+                margin-bottom: 20px;
+                font-size: 10px;
+                gap: 7px;
+            }
+
+            .luxury-panel {
+                padding: 23px 20px;
+            }
+
+            .panel-tag {
+                font-size: 8px;
+                letter-spacing: 0.8px;
+            }
+
+            .panel-heading {
+                font-size: 24px;
+            }
+
+            .panel-description {
+                font-size: 10px;
+            }
+
+            .feature-list {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .editor-card {
+                padding: 23px 17px;
+                border-radius: 16px;
+            }
+
+            .form-header {
+                gap: 13px;
+                padding-bottom: 21px;
+                margin-bottom: 22px;
+            }
+
+            .form-header-left {
+                gap: 11px;
+            }
+
+            .form-header-icon {
+                width: 43px;
+                height: 43px;
+                min-width: 43px;
+                font-size: 19px;
+                border-radius: 12px;
+            }
+
+            .form-title {
+                font-size: 21px;
+            }
+
+            .form-subtitle {
+                font-size: 10px;
+            }
+
+            .mode-badge {
+                margin-left: 54px;
+                font-size: 8px;
+                padding: 8px 10px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 19px;
+            }
+
+            .field-full {
+                grid-column: auto;
+            }
+
+            .input-shell {
+                min-height: 47px;
+            }
+
+            .password-section {
+                padding: 15px 12px;
+                margin-top: 23px;
+            }
+
+            .role-card {
+                padding: 10px;
+            }
+
+            .role-description {
+                font-size: 8px;
+            }
+
+            .form-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .form-security {
+                margin-bottom: 2px;
+            }
+
+            .button-group {
+                width: 100%;
+            }
+
+            .button-group a,
+            .button-group button {
+                flex: 1;
+                padding: 12px 8px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================================
+         TOP NAVIGATION
+    =========================================== -->
+
+    <header class="top-navbar">
+
+        <a th:href="@{/admin}" class="brand-area">
+
+            <div class="brand-logo">
+                PH
+            </div>
+
+            <div>
+                <div class="brand-name">
+                    Perfume & Gifting Hub
+                </div>
+
+                <div class="brand-subtitle">
+                    ADMINISTRATION PANEL
+                </div>
+            </div>
+
+        </a>
+
+        <div class="nav-right">
+
+            <div class="admin-status">
+
+                <div class="admin-status-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <div>
+                    <div class="admin-status-title">
+                        Administrator
+                    </div>
+
+                    <div class="admin-status-subtitle">
+                        Management Console
+                    </div>
+                </div>
+
+            </div>
+
+            <a th:href="@{/admin/users}" class="nav-dashboard">
+                <i class="bi bi-arrow-left me-1"></i>
+                Customers
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         MAIN PAGE
+    =========================================== -->
+
+    <main class="page-wrapper">
+
+        <!-- Breadcrumb -->
+
+        <nav class="breadcrumb-bar">
+
+            <a th:href="@{/admin}">
+                <i class="bi bi-grid-1x2 me-1"></i>
+                Dashboard
+            </a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            <a th:href="@{/admin/users}">
+                User Management
+            </a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            <span class="current"
+                  th:text="${isEdit ? 'Edit Customer' : 'Add Customer'}">
+                Edit Customer
+            </span>
+
+        </nav>
+
+
+        <!-- ======================================
+             EDITOR GRID
+        ======================================= -->
+
+        <div class="editor-layout">
+
+            <!-- LEFT LUXURY PANEL -->
+
+            <aside class="luxury-panel">
+
+                <div class="decor-ring"></div>
+
+                <div class="panel-top">
+
+                    <div class="panel-tag">
+
+                        <i class="bi bi-stars"></i>
+
+                        <span>
+                            CUSTOMER EXPERIENCE
+                        </span>
+
+                    </div>
+
+                    <h1 class="panel-heading">
+
+                        Every Detail.
+
+                        <span>
+                            Carefully Managed.
+                        </span>
+
+                    </h1>
+
+                    <p class="panel-description">
+
+                        Manage customer information with care.
+                        Maintain accurate account details and
+                        keep your store's customer records organised.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Decorative illustration -->
+
+                <div class="panel-center">
+
+                    <div class="profile-art">
+
+                        <div class="art-ring-one"></div>
+
+                        <div class="art-ring-two"></div>
+
+                        <div class="art-ring-three"></div>
+
+                        <div class="art-icon">
+                            <i class="bi bi-person-vcard"></i>
+                        </div>
+
+                        <div class="floating-decoration decoration-one">
+                            <i class="bi bi-gem"></i>
+                        </div>
+
+                        <div class="floating-decoration decoration-two">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+
+                        <div class="floating-decoration decoration-three">
+                            <i class="bi bi-stars"></i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="feature-list">
+
+                        <div class="feature-item">
+
+                            <div class="feature-check">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="feature-title">
+                                    Accurate Details
+                                </div>
+
+                                <div class="feature-description">
+                                    Keep customer records updated.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="feature-item">
+
+                            <div class="feature-check">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="feature-title">
+                                    Controlled Access
+                                </div>
+
+                                <div class="feature-description">
+                                    Customer role stays protected.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel-bottom">
+
+                    <div class="panel-quote">
+                        "Elegance lives in every little detail."
+                    </div>
+
+                    <div class="panel-copyright">
+                        ONLINE PERFUME & GIFTING HUB · 2026
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+
+            <!-- RIGHT FORM CARD -->
+
+            <section class="editor-card">
+
+
+                <!-- FORM HEADER -->
+
+                <div class="form-header">
+
+                    <div class="form-header-left">
+
+                        <div class="form-header-icon">
+
+                            <i th:class="${isEdit ? 'bi bi-pencil-square' : 'bi bi-person-plus'}"></i>
+
+                        </div>
+
+                        <div>
+
+                            <div class="eyebrow">
+                                CUSTOMER MANAGEMENT
+                            </div>
+
+                            <h2 class="form-title"
+                                th:text="${isEdit ? 'Edit Customer' : 'Add Customer'}">
+                                Edit Customer
+                            </h2>
+
+                            <p class="form-subtitle"
+                               th:text="${isEdit ? 'Update the information below to keep the customer profile accurate.' : 'Enter the customer information below to create a new account.'}">
+
+                                Update customer information.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mode-badge mode-edit"
+                         th:if="${isEdit}">
+
+                        <i class="bi bi-pencil-fill"></i>
+
+                        EDIT MODE
+
+                    </div>
+
+                    <div class="mode-badge mode-create"
+                         th:unless="${isEdit}">
+
+                        <i class="bi bi-plus-circle-fill"></i>
+
+                        NEW CUSTOMER
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ERROR MESSAGE -->
+
+                <div th:if="${error}"
+                     class="custom-alert error-alert">
+
+                    <i class="bi bi-exclamation-circle-fill"></i>
+
+                    <div th:text="${error}">
+                        Please check the entered information.
+                    </div>
+
+                </div>
+
+
+
+                <!-- CUSTOMER FORM -->
+
+                <form th:action="@{/admin/users/save}"
+                      th:object="${user}"
+                      method="post"
+                      id="customerForm">
+
+
+                    <!-- Hidden ID: required for update operation -->
+
+                    <input type="hidden" th:field="*{id}">
+
+
+                    <!-- =================================
+                         CUSTOMER DETAILS
+                    ================================== -->
+
+                    <div class="section-heading">
+
+                        <div class="section-heading-left">
+
+                            <div class="section-icon">
+                                <i class="bi bi-person-lines-fill"></i>
+                            </div>
+
+                            <div>
+
+                                <h3 class="section-title">
+                                    Personal Information
+                                </h3>
+
+                                <div class="section-caption">
+                                    Customer's basic account details
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="required-note">
+                            <span class="required-star">*</span>
+                            Required
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="form-grid">
+
+
+                        <!-- FULL NAME -->
+
+                        <div class="field-group field-full">
+
+                            <label for="fullName" class="field-label">
+
+                                <i class="bi bi-person label-icon"></i>
+
+                                Full Name
+
+                                <span class="required-star">*</span>
+
+                            </label>
+
+                            <div class="input-shell">
+
+                                <span class="input-prefix">
+                                    <i class="bi bi-person"></i>
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    th:field="*{fullName}"
+                                    placeholder="Enter customer's full name"
+                                    autocomplete="name"
+                                    maxlength="100"
+                                    required>
+
+                            </div>
+
+                            <div class="field-help">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                <span>
+                                    Enter the customer's complete name.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- EMAIL -->
+
+                        <div class="field-group field-full">
+
+                            <label for="email" class="field-label">
+
+                                <i class="bi bi-envelope label-icon"></i>
+
+                                Email Address
+
+                                <span class="required-star">*</span>
+
+                            </label>
+
+                            <div class="input-shell">
+
+                                <span class="input-prefix">
+                                    <i class="bi bi-envelope-at"></i>
+                                </span>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    th:field="*{email}"
+                                    placeholder="customer@gmail.com"
+                                    autocomplete="email"
+                                    pattern="^[A-Za-z0-9._%+-]+@gmail\.com$"
+                                    title="Please enter a valid Gmail address."
+                                    maxlength="150"
+                                    required>
+
+                            </div>
+
+                            <div class="field-help">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                <span>
+                                    Use a valid Gmail address that is not
+                                    already registered to another account.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- PHONE -->
+
+                        <div class="field-group">
+
+                            <label for="phone" class="field-label">
+
+                                <i class="bi bi-telephone label-icon"></i>
+
+                                Phone Number
+
+                            </label>
+
+                            <div class="input-shell">
+
+                                <span class="input-prefix">
+                                    <i class="bi bi-phone"></i>
+                                </span>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    th:field="*{phone}"
+                                    placeholder="Enter phone number"
+                                    autocomplete="tel"
+                                    maxlength="20">
+
+                            </div>
+
+                            <div class="field-help">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                <span>
+                                    Customer contact number.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ACCOUNT ROLE -->
+
+                        <div class="field-group">
+
+                            <label class="field-label">
+
+                                <i class="bi bi-shield-check label-icon"></i>
+
+                                Account Role
+
+                            </label>
+
+                            <div class="role-card">
+
+                                <div class="role-card-left">
+
+                                    <div class="role-icon">
+                                        <i class="bi bi-person-check-fill"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <div class="role-name">
+                                            CUSTOMER
+                                        </div>
+
+                                        <div class="role-description">
+                                            Standard customer account
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="role-badge">
+
+                                    <i class="bi bi-lock-fill"></i>
+
+                                    Protected
+
+                                </div>
+
+                            </div>
+
+                            <div class="field-help">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                <span>
+                                    The customer form cannot change
+                                    administrator access.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ADDRESS -->
+
+                        <div class="field-group field-full">
+
+                            <label for="address" class="field-label">
+
+                                <i class="bi bi-geo-alt label-icon"></i>
+
+                                Address
+
+                            </label>
+
+                            <div class="input-shell textarea-shell">
+
+                                <span class="input-prefix">
+                                    <i class="bi bi-house-door"></i>
+                                </span>
+
+                                <textarea
+                                    id="address"
+                                    th:field="*{address}"
+                                    placeholder="Enter the customer's address..."
+                                    autocomplete="street-address"
+                                    maxlength="500"></textarea>
+
+                            </div>
+
+                            <div class="field-help">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                <span>
+                                    Address is optional. Keep the information
+                                    accurate for customer records.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         PASSWORD SECTION
+                    ================================== -->
+
+                    <div class="password-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-heading-left">
+
+                                <div class="section-icon">
+                                    <i class="bi bi-shield-lock"></i>
+                                </div>
+
+                                <div>
+
+                                    <h3 class="section-title">
+                                        Account Password
+                                    </h3>
+
+                                    <div class="section-caption">
+                                        Manage customer login credentials
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <label for="newPassword" class="field-label">
+
+                            <i class="bi bi-key label-icon"></i>
+
+                            <span th:text="${isEdit ? 'New Password' : 'Password'}">
+                                Password
+                            </span>
+
+                            <span class="required-star"
+                                  th:if="${!isEdit}">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <div class="input-shell">
+
+                            <span class="input-prefix">
+                                <i class="bi bi-lock"></i>
+                            </span>
+
+                            <input
+                                type="password"
+                                id="newPassword"
+                                name="newPassword"
+                                autocomplete="new-password"
+                                placeholder="Enter password"
+                                minlength="6"
+                                th:required="${!isEdit}">
+
+                            <button
+                                type="button"
+                                class="input-suffix"
+                                id="togglePassword"
+                                aria-label="Show password"
+                                title="Show or hide password">
+
+                                <i class="bi bi-eye" id="passwordIcon"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- EDIT PASSWORD HELP -->
+
+                        <div class="password-info"
+                             th:if="${isEdit}">
+
+                            <i class="bi bi-info-circle-fill"></i>
+
+                            <div>
+
+                                <strong>Password unchanged?</strong>
+
+                                Leave this field blank to keep the
+                                customer's current password.
+
+                                Enter a new password only when you
+                                need to change it.
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CREATE PASSWORD HELP -->
+
+                        <div class="password-info"
+                             th:unless="${isEdit}">
+
+                            <i class="bi bi-info-circle-fill"></i>
+
+                            <div>
+
+                                <strong>Password required.</strong>
+
+                                Set a password for the new customer.
+                                It must contain at least 6 characters.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         SAVE / CANCEL
+                    ================================== -->
+
+                    <hr class="form-divider">
+
+
+                    <div class="form-bottom">
+
+                        <div class="form-security">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            <span>
+                                Review all details before saving.
+                            </span>
+
+                        </div>
+
+
+                        <div class="button-group">
+
+                            <a th:href="@{/admin/users}"
+                               class="btn-cancel">
+
+                                <i class="bi bi-arrow-left"></i>
+
+                                Cancel
+
+                            </a>
+
+
+                            <button type="submit" class="btn-save">
+
+                                <i th:class="${isEdit ? 'bi bi-check2-circle' : 'bi bi-person-plus-fill'}"></i>
+
+                                <span th:text="${isEdit ? 'Save Changes' : 'Create Customer'}">
+                                    Save Changes
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                </form>
+
+            </section>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            Crafted for
+
+            <span>Online Perfume & Gifting Hub</span>
+
+            <div class="mt-2">
+                Elegant Experiences. Thoughtful Gifting.
+            </div>
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <script>
+
+        // Show / hide password without changing the form submission.
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const passwordInput =
+            document.getElementById("newPassword");
+
+        const passwordIcon =
+            document.getElementById("passwordIcon");
+
+
+        if (togglePassword && passwordInput && passwordIcon) {
+
+            togglePassword.addEventListener("click", function () {
+
+                const isPasswordHidden =
+                    passwordInput.type === "password";
+
+                passwordInput.type =
+                    isPasswordHidden ? "text" : "password";
+
+                passwordIcon.className =
+                    isPasswordHidden ? "bi bi-eye-slash" : "bi bi-eye";
+
+                togglePassword.setAttribute(
+                    "aria-label",
+                    isPasswordHidden ? "Hide password" : "Show password"
+                );
+
+            });
+
+        }
+
+
+        // Prevent accidental double submission.
+
+        const customerForm =
+            document.getElementById("customerForm");
+
+        if (customerForm) {
+
+            customerForm.addEventListener("submit", function () {
+
+                const submitButton =
+                    customerForm.querySelector('button[type="submit"]');
+
+                if (submitButton) {
+
+                    submitButton.disabled = true;
+
+                    submitButton.style.opacity = "0.8";
+
+                    const buttonText =
+                        submitButton.querySelector("span");
+
+                    if (buttonText) {
+
+                        buttonText.textContent =
+                            "Processing...";
+
+                    }
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+    <script th:src="@{/js/admin-common.js(v=20261104)}"></script>
+</body>
+
+</html>

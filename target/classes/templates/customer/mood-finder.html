@@ -1,0 +1,3240 @@
+
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Mood Finder | Perfume & Gifting Hub</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+
+      rel="stylesheet">
+
+<link rel="stylesheet"
+
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+
+      rel="stylesheet">
+
+<style>
+
+/* ================================
+
+   GLOBAL
+
+================================ */
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+
+        linear-gradient(
+
+            rgba(255,250,246,0.78),
+
+            rgba(255,244,238,0.86)
+
+        ),
+
+        url('/images/login-page.png')
+
+        center center / cover fixed no-repeat;
+
+    color:#4A2929;
+
+    min-height:100vh;
+
+}
+
+/* ================================
+
+   NAVBAR
+
+================================ */
+
+.navbar-custom{
+    background: rgba(255,250,246,0.96);
+    border-bottom: 1px solid rgba(184,111,111,0.20);
+    padding: 13px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 4px 18px rgba(90,50,40,0.07);
+}
+
+.navbar-custom .container{
+    max-width: 1380px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.logo{
+    font-family: 'Cinzel', serif;
+    color: #7C4141 !important;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo:hover{ color: #B86F6F !important; }
+
+.navbar-nav{
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: nowrap;
+}
+
+.nav-item{ white-space: nowrap; }
+
+.nav-link{
+    color: #654C46 !important;
+    margin: 0 !important;
+    padding: 7px 9px !important;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    transition: .3s;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active{ color: #B86F6F !important; }
+
+.nav-link.active{ font-weight: 600; }
+
+.nav-icon{
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #A66A63 !important;
+    font-size: 20px;
+    margin-left: 3px;
+    text-decoration: none;
+    transition: .3s;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.nav-icon:hover{
+    color: #7C4141 !important;
+    background: rgba(184,111,111,.10);
+    border-radius: 50%;
+    transform: translateY(-2px);
+}
+
+.logo{
+
+    font-family:'Cinzel',serif;
+
+    color:#7C4141 !important;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    letter-spacing:0.8px;
+
+    text-decoration:none;
+
+    white-space:nowrap;
+
+}
+
+.nav-link{
+
+    color:#654C46 !important;
+
+    margin-left:15px;
+
+    font-size:13px;
+
+    font-weight:500;
+
+    text-decoration:none;
+
+    transition:0.3s;
+
+}
+
+.nav-link:hover{
+
+    color:#B86F6F !important;
+
+}
+
+.nav-link.active{
+
+    color:#B86F6F !important;
+
+    font-weight:600;
+
+}
+
+.nav-icon{
+
+    color:#A66A63;
+
+    font-size:19px;
+
+    margin-left:17px;
+
+    text-decoration:none;
+
+    transition:0.3s;
+
+}
+
+.nav-icon:hover{
+
+    color:#7C4141;
+
+    transform:translateY(-1px);
+
+}
+
+/* ================================
+
+   PAGE HEADER
+
+================================ */
+
+.page-header{
+
+    text-align:center;
+
+    padding:72px 20px 26px;
+
+    position:relative;
+
+}
+
+.page-header::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:90px;
+
+    height:1px;
+
+    background:#C9A45C;
+
+    top:51px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+}
+
+.small-heading{
+
+    color:#B86F6F;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    margin-bottom:11px;
+
+}
+
+.page-header h1{
+
+    font-family:'Cinzel',serif;
+
+    color:#5A3535;
+
+    font-size:40px;
+
+    font-weight:700;
+
+    margin-bottom:12px;
+
+}
+
+.page-header p{
+
+    color:#806B66;
+
+    max-width:700px;
+
+    margin:0 auto;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+}
+
+/* ================================
+
+   MOOD SELECTION
+
+================================ */
+
+.mood-selection-box{
+
+    max-width:1100px;
+
+    margin:15px auto 42px;
+
+    padding:0 15px;
+
+}
+
+.selection-title{
+
+    text-align:center;
+
+    color:#5A3535;
+
+    font-family:'Cinzel',serif;
+
+    font-size:20px;
+
+    margin-bottom:7px;
+
+}
+
+.selection-subtitle{
+
+    text-align:center;
+
+    color:#8B7770;
+
+    font-size:12px;
+
+    margin-bottom:22px;
+
+}
+
+/* ================================
+
+   MOOD BUTTONS
+
+================================ */
+
+.mood-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:14px;
+
+}
+
+.mood-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    min-width:170px;
+
+    justify-content:center;
+
+    border:1px solid rgba(201,130,120,0.50);
+
+    background:rgba(255,255,255,0.86);
+
+    color:#704343;
+
+    border-radius:14px;
+
+    padding:12px 18px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    transition:all 0.3s ease;
+
+    box-shadow:0 6px 18px rgba(90,50,40,0.05);
+
+    cursor:pointer;
+
+}
+
+.mood-btn:hover{
+
+    transform:translateY(-3px);
+
+    border-color:#C98278;
+
+    color:#9E5959;
+
+    box-shadow:0 10px 24px rgba(90,50,40,0.10);
+
+}
+
+.mood-btn.active{
+
+    background:linear-gradient(
+
+        135deg,
+
+        #C98278,
+
+        #B86F6F
+
+    );
+
+    border-color:#B86F6F;
+
+    color:white;
+
+    box-shadow:
+
+        0 10px 25px rgba(184,111,111,0.25);
+
+    transform:translateY(-2px);
+
+}
+
+/* ================================
+
+   MOOD ICON
+
+================================ */
+
+.mood-icon{
+
+    width:32px;
+
+    height:32px;
+
+    min-width:32px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(184,111,111,0.10);
+
+    color:#A66A63;
+
+    font-size:15px;
+
+    flex-shrink:0;
+
+    line-height:1;
+
+    transition:0.3s;
+
+}
+
+.mood-icon i{
+
+    display:block;
+
+    line-height:1;
+
+}
+
+.mood-btn.active .mood-icon{
+
+    background:rgba(255,255,255,0.20);
+
+    color:white;
+
+}
+
+/* ================================
+
+   RESULTS HEADER
+
+================================ */
+
+.results-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    max-width:1120px;
+
+    margin:0 auto 22px;
+
+    padding:0 15px;
+
+}
+
+.results-heading{
+
+    color:#5A3535;
+
+    font-family:'Cinzel',serif;
+
+    font-size:22px;
+
+    margin:0;
+
+}
+
+.results-note{
+
+    color:#9A8179;
+
+    font-size:12px;
+
+}
+
+/* ================================
+
+   PRODUCT CARD
+
+================================ */
+
+.product-card{
+
+    background:rgba(255,255,255,0.95);
+
+    border:1px solid rgba(201,164,92,0.23);
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    height:100%;
+
+    transition:all 0.35s ease;
+
+    box-shadow:
+
+        0 8px 25px rgba(90,50,40,0.08);
+
+    position:relative;
+
+}
+
+.product-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:rgba(184,111,111,0.48);
+
+    box-shadow:
+
+        0 18px 38px rgba(90,50,40,0.14);
+
+}
+
+.product-img{
+
+    width:100%;
+
+    height:245px;
+
+    overflow:hidden;
+
+    background:#F7EDE7;
+
+    position:relative;
+
+}
+
+.product-img::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    right:0;
+
+    bottom:0;
+
+    height:80px;
+
+    background:linear-gradient(
+
+        transparent,
+
+        rgba(50,25,25,0.08)
+
+    );
+
+}
+
+.product-img img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:0.5s ease;
+
+}
+
+.product-card:hover .product-img img{
+
+    transform:scale(1.06);
+
+}
+
+.product-body{
+
+    padding:21px 20px 20px;
+
+}
+
+.mood-tag{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    background:rgba(184,111,111,0.10);
+
+    color:#A66A63;
+
+    border-radius:20px;
+
+    padding:6px 11px;
+
+    font-size:10px;
+
+    font-weight:600;
+
+    letter-spacing:0.2px;
+
+    margin-bottom:11px;
+
+}
+
+.product-body h5{
+
+    color:#5A3535;
+
+    font-weight:600;
+
+    font-size:18px;
+
+    margin-bottom:8px;
+
+}
+
+.brand-text{
+
+    color:#A18478;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+    font-size:10px;
+
+    margin-bottom:7px;
+
+}
+
+.product-body p{
+
+    color:#806B66;
+
+    font-size:12px;
+
+    line-height:1.75;
+
+    min-height:43px;
+
+    margin-bottom:17px;
+
+}
+
+.price{
+
+    color:#A66A63;
+
+    font-size:19px;
+
+    font-weight:700;
+
+}
+
+.shop-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    background:#B86F6F;
+
+    color:white;
+
+    padding:10px 15px;
+
+    border-radius:8px;
+
+    border:none;
+
+    text-decoration:none;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    transition:0.3s;
+
+    cursor:pointer;
+
+}
+
+.shop-btn:hover{
+
+    background:#9E5959;
+
+    color:white;
+
+    transform:translateY(-1px);
+
+}
+
+/* ================================
+
+   EMPTY
+
+================================ */
+
+.empty-message{
+
+    display:none;
+
+    text-align:center;
+
+    color:#806B66;
+
+    padding:50px 20px;
+
+    background:rgba(255,255,255,0.75);
+
+    border-radius:16px;
+
+    margin:15px auto 40px;
+
+    max-width:750px;
+
+}
+
+.empty-message i{
+
+    font-size:38px;
+
+    color:#C98278;
+
+    display:block;
+
+    margin-bottom:10px;
+
+}
+
+.empty-message h5{
+
+    color:#5A3535;
+
+    margin-bottom:6px;
+
+}
+
+/* ================================
+
+   CART TOAST
+
+================================ */
+
+.cart-toast{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    background:#5A3535;
+
+    color:white;
+
+    padding:13px 20px;
+
+    border-radius:10px;
+
+    font-size:12px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(15px);
+
+    transition:0.3s;
+
+    z-index:2000;
+
+}
+
+.cart-toast.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+/* ================================
+
+   FOOTER
+
+================================ */
+
+.footer{
+
+    background:rgba(250,239,233,0.97);
+
+    border-top:1px solid rgba(201,164,92,0.22);
+
+    padding:32px 20px;
+
+    margin-top:65px;
+
+    text-align:center;
+
+    color:#8B7770;
+
+    font-size:12px;
+
+}
+
+.footer-title{
+
+    font-family:'Cinzel',serif;
+
+    color:#7C4141;
+
+    font-size:18px;
+
+    margin-bottom:8px;
+
+}
+
+.footer-line{
+
+    width:55px;
+
+    height:1px;
+
+    background:#C9A45C;
+
+    margin:12px auto 14px;
+
+}
+
+/* ================================
+
+   RESPONSIVE
+
+================================ */
+
+@media(max-width:1200px){
+
+    .nav-link{
+
+        margin-left:8px;
+
+        font-size:12px;
+
+    }
+
+    .logo{
+
+        font-size:19px;
+
+    }
+
+}
+
+@media(max-width:991px){
+
+    .navbar-custom{
+
+        padding:12px 0;
+
+    }
+
+    .nav-link{
+
+        margin-left:0;
+
+        padding:10px 0 !important;
+
+    }
+
+    .nav-icon{
+
+        margin-left:0;
+
+        margin-right:15px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .page-header{
+
+        padding-top:55px;
+
+    }
+
+    .page-header h1{
+
+        font-size:31px;
+
+    }
+
+    .mood-btn{
+
+        min-width:145px;
+
+    }
+
+    .results-header{
+
+        display:block;
+
+        text-align:center;
+
+    }
+
+    .results-note{
+
+        display:block;
+
+        margin-top:6px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .page-header h1{
+
+        font-size:27px;
+
+    }
+
+    .page-header p{
+
+        font-size:12px;
+
+    }
+
+    .mood-btn{
+
+        width:100%;
+
+        max-width:300px;
+
+    }
+
+}
+
+/* ================================
+
+   ANIMATION
+
+================================ */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+_.page-header_,
+
+_.mood-selection-box_,
+
+_.results-header_,
+
+.mood-product{
+
+    animation:fadeUp 0.6s ease both;
+
+}
+
+</style>
+
+</head>
+
+<body th:attr="data-logged-in=${loggedIn}">
+
+<!-- =====================================
+
+     NAVBAR
+
+===================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+
+<div class="container">
+
+<a class="navbar-brand logo"
+
+   th:href="@{/dashboard}">
+
+    Perfume &amp; Gifting Hub
+
+</a>
+
+<button class="navbar-toggler"
+
+        type="button"
+
+        data-bs-toggle="collapse"
+
+        data-bs-target="#navbarMenu">
+
+    <i class="bi bi-list"
+
+       style="color:#A66A63;font-size:25px;">
+
+    </i>
+
+</button>
+
+<div class="collapse navbar-collapse"
+
+     id="navbarMenu">
+
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<li class="nav-item">
+
+<a class="nav-link"
+
+   th:href="@{/dashboard}">
+
+   Home
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link"
+
+   th:href="@{/perfumes}">
+
+   Perfumes
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link active"
+
+   th:href="@{/mood-finder}">
+
+   Mood Finder
+
+</a>
+
+</li>
+<li class="nav-item">
+<a class="nav-link" th:href="@{/allergy-preferences}">
+Allergy Checker
+</a>
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link"
+
+   th:href="@{/gifting-collection}">
+
+   Gifts
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link"
+
+   th:href="@{/budget-gifts}">
+
+   Budget Gifts
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link"
+
+   th:href="@{/offers}">
+
+   Offers
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link"
+
+   th:href="@{/contact}">
+
+   Contact
+
+</a>
+
+
+
+<li class="nav-item"><a class="nav-link" th:href="@{/custom-hamper}">Customize Hamper</a></li>
+</li>
+
+<li class="nav-item">
+
+<a class="nav-icon"
+
+   th:href="@{/wishlist}"
+
+   title="Wishlist">
+
+   <i class="bi bi-heart-fill"></i>
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-icon"
+
+   th:href="@{/cart}"
+
+   title="Cart">
+
+   <i class="bi bi-bag-heart-fill"></i>
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-icon"
+
+   th:href="@{/profile}"
+
+   title="Profile">
+
+   <i class="bi bi-person-circle"></i>
+
+</a>
+
+</li>
+
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- =====================================
+
+     HERO
+
+===================================== -->
+
+<section class="page-header">
+
+<div class="small-heading">
+
+    Discover Your Signature Mood
+
+</div>
+
+<h1>
+
+    Find A Fragrance That Feels Like You
+
+</h1>
+
+<p>
+
+    Every mood deserves its own fragrance.
+
+    Choose how you feel today and explore perfumes
+
+    matched to your personality, energy and mood.
+
+</p>
+
+</section>
+
+<!-- =====================================
+
+     MOOD SELECTION
+
+===================================== -->
+
+<div class="mood-selection-box">
+
+<h2 class="selection-title">
+
+    What Are You Feeling Today?
+
+</h2>
+
+<p class="selection-subtitle">
+
+    Select a mood to discover your perfect fragrance
+
+</p>
+
+<div class="mood-buttons">
+
+<button class="mood-btn active"
+
+        onclick="filterMood('all',this)">
+
+    <span class="mood-icon">
+
+        <i class="bi bi-grid-fill"></i>
+
+    </span>
+
+    <span>
+
+        All Fragrances
+
+    </span>
+
+</button>
+
+<button class="mood-btn"
+
+        onclick="filterMood('romantic',this)">
+
+    <span class="mood-icon">
+
+        <i class="bi bi-heart-fill"></i>
+
+    </span>
+
+    <span>
+
+        Romantic &amp; Loving
+
+    </span>
+
+</button>
+
+<button class="mood-btn"
+
+        onclick="filterMood('happy',this)">
+
+    <span class="mood-icon">
+
+        <i class="bi bi-emoji-smile-fill"></i>
+
+    </span>
+
+    <span>
+
+        Happy &amp; Playful
+
+    </span>
+
+</button>
+
+<button class="mood-btn"
+
+        onclick="filterMood('elegant',this)">
+
+    <span class="mood-icon">
+
+        <i class="bi bi-stars"></i>
+
+    </span>
+
+    <span>
+
+        Elegant &amp; Refined
+
+    </span>
+
+</button>
+
+<button class="mood-btn"
+
+        onclick="filterMood('energetic',this)">
+
+    <span class="mood-icon">
+
+        <i class="bi bi-lightning-charge-fill"></i>
+
+    </span>
+
+    <span>
+
+        Energetic &amp; Bold
+
+    </span>
+
+</button>
+
+<button class="mood-btn"
+
+        onclick="filterMood('fresh',this)">
+
+    <span class="mood-icon">
+
+        <i class="bi bi-flower1"></i>
+
+    </span>
+
+    <span>
+
+        Fresh &amp; Breezy
+
+    </span>
+
+</button>
+
+<button class="mood-btn"
+
+        onclick="filterMood('comfort',this)">
+
+    <span class="mood-icon">
+
+        <i class="bi bi-cup-hot-fill"></i>
+
+    </span>
+
+    <span>
+
+        Comfort &amp; Cozy
+
+    </span>
+
+</button>
+
+</div>
+
+</div>
+
+<!-- =====================================
+
+     RESULTS HEADER
+
+===================================== -->
+
+<div class="results-header">
+
+<h2 class="results-heading">
+
+    Curated Fragrances For You
+
+</h2>
+
+<span class="results-note"
+
+      id="resultsNote">
+
+    Showing 82 fragrances
+
+</span>
+
+</div>
+
+<!-- =====================================
+
+     PRODUCTS
+
+===================================== -->
+
+<div class="container">
+
+<div class="row g-4"
+
+     id="productContainer">
+
+</div>
+
+<div id="emptyMessage"
+
+     class="empty-message">
+
+<i class="bi bi-flower2"></i>
+
+<h5>
+
+    No fragrance found for this mood
+
+</h5>
+
+<p>
+
+    Try exploring another mood to discover
+
+    your perfect scent.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- =====================================
+
+     FOOTER
+
+===================================== -->
+
+<footer class="footer">
+
+<div class="footer-title">
+
+    Perfume &amp; Gifting Hub
+
+</div>
+
+<div class="footer-line"></div>
+
+<p>
+
+    Discover fragrances that match your mood
+
+    and gifts that make every moment special.
+
+</p>
+
+<p class="mb-0">
+
+    © 2026 Perfume &amp; Gifting Hub
+
+    \| Luxury Fragrances &amp; Beautiful Gifts
+
+</p>
+
+</footer>
+
+<!-- =====================================
+
+     CART TOAST
+
+===================================== -->
+
+<div id="cartToast"
+
+     class="cart-toast">
+
+    <i class="bi bi-check-circle-fill me-2"></i>
+
+    Added to your cart successfully!
+
+</div>
+
+<!-- =====================================
+
+     JAVASCRIPT
+
+===================================== -->
+
+<script>
+
+/* =====================================================
+
+   PRODUCT DATA
+
+   TOTAL = 82 PRODUCTS
+
+===================================================== */
+
+const productData = [
+
+/* =====================================================
+
+   WOMEN'S COLLECTION - 20
+
+===================================================== */
+
+{
+
+    image:"/images/rose-velvet.jpg",
+
+    name:"Rose Velvet",
+
+    brand:"Signature",
+
+    price:2499,
+
+    moods:["romantic","elegant"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/blush-bloom.jpg",
+
+    name:"Blush Bloom",
+
+    brand:"Floral",
+
+    price:2799,
+
+    moods:["romantic","happy","fresh"],
+
+    tag:"Romantic • Happy"
+
+},
+
+{
+
+    image:"/images/rose-amber.jpg",
+
+    name:"Rose Amber",
+
+    brand:"Elegant",
+
+    price:2699,
+
+    moods:["romantic","elegant","comfort"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/woman1.jpg",
+
+    name:"Velvet Rose",
+
+    brand:"Women's Collection",
+
+    price:1999,
+
+    moods:["romantic","elegant"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/woman2.jpg",
+
+    name:"Pink Petals",
+
+    brand:"Women's Collection",
+
+    price:2099,
+
+    moods:["romantic","happy"],
+
+    tag:"Romantic • Happy"
+
+},
+
+{
+
+    image:"/images/woman3.jpg",
+
+    name:"Blooming Peony",
+
+    brand:"Women's Collection",
+
+    price:2199,
+
+    moods:["romantic","fresh","happy"],
+
+    tag:"Romantic • Fresh"
+
+},
+
+{
+
+    image:"/images/woman4.jpg",
+
+    name:"Jasmine Grace",
+
+    brand:"Women's Collection",
+
+    price:2299,
+
+    moods:["elegant","romantic"],
+
+    tag:"Elegant • Romantic"
+
+},
+
+{
+
+    image:"/images/woman5.jpg",
+
+    name:"Rose Elixir",
+
+    brand:"Women's Collection",
+
+    price:2399,
+
+    moods:["romantic","elegant"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/woman6.jpg",
+
+    name:"Floral Muse",
+
+    brand:"Women's Collection",
+
+    price:2499,
+
+    moods:["fresh","happy","romantic"],
+
+    tag:"Fresh • Happy"
+
+},
+
+{
+
+    image:"/images/woman7.jpg",
+
+    name:"Lavender Kiss",
+
+    brand:"Women's Collection",
+
+    price:2599,
+
+    moods:["comfort","romantic"],
+
+    tag:"Comfort • Romantic"
+
+},
+
+{
+
+    image:"/images/woman8.jpg",
+
+    name:"Blossom Charm",
+
+    brand:"Women's Collection",
+
+    price:2699,
+
+    moods:["happy","romantic","fresh"],
+
+    tag:"Happy • Romantic"
+
+},
+
+{
+
+    image:"/images/woman9.jpg",
+
+    name:"Ruby Rose",
+
+    brand:"Women's Collection",
+
+    price:2799,
+
+    moods:["romantic","elegant"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/woman10.jpg",
+
+    name:"Sakura Mist",
+
+    brand:"Women's Collection",
+
+    price:2899,
+
+    moods:["fresh","happy"],
+
+    tag:"Fresh • Happy"
+
+},
+
+{
+
+    image:"/images/woman11.jpg",
+
+    name:"Gardenia Glow",
+
+    brand:"Women's Collection",
+
+    price:2999,
+
+    moods:["elegant","fresh"],
+
+    tag:"Elegant • Fresh"
+
+},
+
+{
+
+    image:"/images/woman12.jpg",
+
+    name:"Lily Desire",
+
+    brand:"Women's Collection",
+
+    price:3099,
+
+    moods:["romantic","elegant"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/woman13.jpg",
+
+    name:"Sweet Orchid",
+
+    brand:"Women's Collection",
+
+    price:3199,
+
+    moods:["elegant","romantic"],
+
+    tag:"Elegant • Premium"
+
+},
+
+{
+
+    image:"/images/woman14.jpg",
+
+    name:"Midnight Bloom",
+
+    brand:"Women's Collection",
+
+    price:3299,
+
+    moods:["elegant","romantic"],
+
+    tag:"Elegant • Romantic"
+
+},
+
+{
+
+    image:"/images/woman15.jpg",
+
+    name:"Pearl Bloom",
+
+    brand:"Women's Collection",
+
+    price:3399,
+
+    moods:["elegant","fresh"],
+
+    tag:"Elegant • Fresh"
+
+},
+
+{
+
+    image:"/images/woman16.jpg",
+
+    name:"Petal Noir",
+
+    brand:"Women's Collection",
+
+    price:3499,
+
+    moods:["elegant","energetic"],
+
+    tag:"Elegant • Bold"
+
+},
+
+{
+
+    image:"/images/woman17.jpg",
+
+    name:"Moonlight Jasmine",
+
+    brand:"Women's Collection",
+
+    price:3599,
+
+    moods:["elegant","romantic","comfort"],
+
+    tag:"Elegant • Romantic"
+
+},
+
+/* =====================================================
+
+   MEN'S COLLECTION - 20
+
+===================================================== */
+
+{
+
+    image:"/images/men1.jpg",
+
+    name:"Wild Stone Chief",
+
+    brand:"Wild Stone",
+
+    price:1799,
+
+    moods:["energetic","fresh"],
+
+    tag:"Energetic • Fresh"
+
+},
+
+{
+
+    image:"/images/men2.jpg",
+
+    name:"Forest Wood",
+
+    brand:"Denver",
+
+    price:1899,
+
+    moods:["comfort","elegant"],
+
+    tag:"Comfort • Elegant"
+
+},
+
+{
+
+    image:"/images/men3.jpg",
+
+    name:"Rare",
+
+    brand:"Orbitohm",
+
+    price:1999,
+
+    moods:["elegant","comfort"],
+
+    tag:"Elegant • Refined"
+
+},
+
+{
+
+    image:"/images/men4.jpg",
+
+    name:"Luxury Collection",
+
+    brand:"BellaVita",
+
+    price:2299,
+
+    moods:["elegant","energetic"],
+
+    tag:"Elegant • Bold"
+
+},
+
+{
+
+    image:"/images/men5.jpg",
+
+    name:"Sauvage",
+
+    brand:"Dior",
+
+    price:3199,
+
+    moods:["energetic","elegant"],
+
+    tag:"Bold • Premium"
+
+},
+
+{
+
+    image:"/images/men6.jpg",
+
+    name:"Strong With You",
+
+    brand:"Sezora",
+
+    price:2499,
+
+    moods:["romantic","comfort","elegant"],
+
+    tag:"Romantic • Warm"
+
+},
+
+{
+
+    image:"/images/men7.jpg",
+
+    name:"Z2",
+
+    brand:"Zenot",
+
+    price:2599,
+
+    moods:["energetic","elegant"],
+
+    tag:"Bold • Elegant"
+
+},
+
+{
+
+    image:"/images/men8.jpg",
+
+    name:"Datebreaker",
+
+    brand:"New York Men",
+
+    price:2699,
+
+    moods:["romantic","energetic"],
+
+    tag:"Romantic • Bold"
+
+},
+
+{
+
+    image:"/images/men9.jpg",
+
+    name:"Wild Fire",
+
+    brand:"Wild Fire",
+
+    price:2299,
+
+    moods:["energetic","bold"],
+
+    tag:"Energetic • Bold"
+
+},
+
+{
+
+    image:"/images/men10.jpg",
+
+    name:"Feel Oud",
+
+    brand:"Feel Things",
+
+    price:2399,
+
+    moods:["comfort","elegant","energetic"],
+
+    tag:"Oud • Elegant"
+
+},
+
+{
+
+    image:"/images/men11.jpg",
+
+    name:"My Life",
+
+    brand:"Embark",
+
+    price:2499,
+
+    moods:["comfort","elegant"],
+
+    tag:"Comfort • Elegant"
+
+},
+
+{
+
+    image:"/images/men12.jpg",
+
+    name:"Alpha Edge",
+
+    brand:"Ayouth Veda",
+
+    price:2899,
+
+    moods:["energetic","elegant"],
+
+    tag:"Bold • Premium"
+
+},
+
+{
+
+    image:"/images/men13.jpg",
+
+    name:"Sauvage Collection",
+
+    brand:"Dior",
+
+    price:3299,
+
+    moods:["energetic","elegant"],
+
+    tag:"Bold • Elegant"
+
+},
+
+{
+
+    image:"/images/men14.jpg",
+
+    name:"Fortuna",
+
+    brand:"Kenaz",
+
+    price:2999,
+
+    moods:["elegant","comfort"],
+
+    tag:"Elegant • Refined"
+
+},
+
+{
+
+    image:"/images/men15.jpg",
+
+    name:"CEO Man & White Oud",
+
+    brand:"BellaVita",
+
+    price:2799,
+
+    moods:["elegant","energetic","comfort"],
+
+    tag:"Bold • Elegant"
+
+},
+
+{
+
+    image:"/images/men16.jpg",
+
+    name:"Signature",
+
+    brand:"Ozone",
+
+    price:2899,
+
+    moods:["fresh","elegant"],
+
+    tag:"Fresh • Elegant"
+
+},
+
+{
+
+    image:"/images/men17.jpg",
+
+    name:"Raw",
+
+    brand:"Skin",
+
+    price:2399,
+
+    moods:["fresh","energetic"],
+
+    tag:"Fresh • Bold"
+
+},
+
+{
+
+    image:"/images/men18.jpg",
+
+    name:"Sea Breeze",
+
+    brand:"Skin",
+
+    price:2499,
+
+    moods:["fresh","happy","energetic"],
+
+    tag:"Fresh • Energetic"
+
+},
+
+{
+
+    image:"/images/men19.jpg",
+
+    name:"Silver Shade",
+
+    brand:"Ajmal",
+
+    price:2699,
+
+    moods:["fresh","elegant"],
+
+    tag:"Fresh • Elegant"
+
+},
+
+{
+
+    image:"/images/men20.jpg",
+
+    name:"Gentleman Classic",
+
+    brand:"Yardley",
+
+    price:2799,
+
+    moods:["elegant","comfort"],
+
+    tag:"Elegant • Classic"
+
+},
+
+/* =====================================================
+
+   UNISEX COLLECTION - 15
+
+===================================================== */
+
+{
+
+    image:"/images/uni1.jpg",
+
+    name:"Velvet Aura",
+
+    brand:"Unisex Collection",
+
+    price:1899,
+
+    moods:["romantic","elegant"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/uni2.jpg",
+
+    name:"Urban Muse",
+
+    brand:"Unisex Collection",
+
+    price:1999,
+
+    moods:["energetic","elegant"],
+
+    tag:"Bold • Elegant"
+
+},
+
+{
+
+    image:"/images/uni3.jpg",
+
+    name:"Pure Harmony",
+
+    brand:"Unisex Collection",
+
+    price:2099,
+
+    moods:["comfort","fresh"],
+
+    tag:"Comfort • Fresh"
+
+},
+
+{
+
+    image:"/images/uni4.jpg",
+
+    name:"Midnight Air",
+
+    brand:"Unisex Collection",
+
+    price:2199,
+
+    moods:["elegant","energetic"],
+
+    tag:"Elegant • Bold"
+
+},
+
+{
+
+    image:"/images/uni5.jpg",
+
+    name:"Modern Musk",
+
+    brand:"Unisex Collection",
+
+    price:2299,
+
+    moods:["elegant","comfort"],
+
+    tag:"Elegant • Premium"
+
+},
+
+{
+
+    image:"/images/uni6.jpg",
+
+    name:"Soft Amber",
+
+    brand:"Unisex Collection",
+
+    price:2399,
+
+    moods:["comfort","romantic"],
+
+    tag:"Comfort • Warm"
+
+},
+
+{
+
+    image:"/images/uni7.jpg",
+
+    name:"Ivory Mist",
+
+    brand:"Unisex Collection",
+
+    price:2499,
+
+    moods:["fresh","happy"],
+
+    tag:"Fresh • Happy"
+
+},
+
+{
+
+    image:"/images/uni8.jpg",
+
+    name:"Royal Whisper",
+
+    brand:"Unisex Collection",
+
+    price:2599,
+
+    moods:["elegant","comfort"],
+
+    tag:"Elegant • Refined"
+
+},
+
+{
+
+    image:"/images/uni9.jpg",
+
+    name:"Crystal Mist",
+
+    brand:"Unisex Collection",
+
+    price:2699,
+
+    moods:["fresh","happy"],
+
+    tag:"Fresh • Breezy"
+
+},
+
+{
+
+    image:"/images/uni10.jpg",
+
+    name:"Golden Drift",
+
+    brand:"Unisex Collection",
+
+    price:2799,
+
+    moods:["elegant","comfort"],
+
+    tag:"Elegant • Warm"
+
+},
+
+{
+
+    image:"/images/uni11.jpg",
+
+    name:"Mystic Veil",
+
+    brand:"Unisex Collection",
+
+    price:2899,
+
+    moods:["romantic","elegant"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/uni12.jpg",
+
+    name:"Amber Cloud",
+
+    brand:"Unisex Collection",
+
+    price:2999,
+
+    moods:["comfort","elegant"],
+
+    tag:"Comfort • Elegant"
+
+},
+
+{
+
+    image:"/images/uni13.jpg",
+
+    name:"Silver Aura",
+
+    brand:"Unisex Collection",
+
+    price:3099,
+
+    moods:["fresh","elegant"],
+
+    tag:"Fresh • Elegant"
+
+},
+
+{
+
+    image:"/images/uni14.jpg",
+
+    name:"Luxe Essence",
+
+    brand:"Unisex Collection",
+
+    price:3199,
+
+    moods:["elegant","energetic"],
+
+    tag:"Elegant • Premium"
+
+},
+
+{
+
+    image:"/images/uni15.jpg",
+
+    name:"Eternal Mist",
+
+    brand:"Unisex Collection",
+
+    price:3299,
+
+    moods:["romantic","elegant","comfort"],
+
+    tag:"Elegant • Timeless"
+
+},
+
+/* =====================================================
+
+   FLORAL COLLECTION - 12
+
+===================================================== */
+
+{
+
+    image:"/images/floral1.jpg",
+
+    name:"Rose Garden",
+
+    brand:"Floral Collection",
+
+    price:1999,
+
+    moods:["romantic","fresh"],
+
+    tag:"Romantic • Floral"
+
+},
+
+{
+
+    image:"/images/floral2.jpg",
+
+    name:"Petal Grace",
+
+    brand:"Floral Collection",
+
+    price:2099,
+
+    moods:["romantic","elegant"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/floral3.jpg",
+
+    name:"Jasmine Veil",
+
+    brand:"Floral Collection",
+
+    price:2199,
+
+    moods:["romantic","elegant"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/floral4.jpg",
+
+    name:"Blossom Dreams",
+
+    brand:"Floral Collection",
+
+    price:2299,
+
+    moods:["romantic","happy"],
+
+    tag:"Romantic • Happy"
+
+},
+
+{
+
+    image:"/images/floral5.jpg",
+
+    name:"Lavender Bloom",
+
+    brand:"Floral Collection",
+
+    price:2399,
+
+    moods:["comfort","fresh"],
+
+    tag:"Comfort • Fresh"
+
+},
+
+{
+
+    image:"/images/floral6.jpg",
+
+    name:"Peony Silk",
+
+    brand:"Floral Collection",
+
+    price:2499,
+
+    moods:["romantic","elegant"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/floral7.jpg",
+
+    name:"Gardenia Mist",
+
+    brand:"Floral Collection",
+
+    price:2599,
+
+    moods:["fresh","elegant"],
+
+    tag:"Fresh • Elegant"
+
+},
+
+{
+
+    image:"/images/floral8.jpg",
+
+    name:"Floral Charm",
+
+    brand:"Floral Collection",
+
+    price:2699,
+
+    moods:["happy","romantic","fresh"],
+
+    tag:"Happy • Fresh"
+
+},
+
+{
+
+    image:"/images/floral9.jpg",
+
+    name:"Orchid Glow",
+
+    brand:"Floral Collection",
+
+    price:2799,
+
+    moods:["elegant","romantic"],
+
+    tag:"Elegant • Romantic"
+
+},
+
+{
+
+    image:"/images/floral10.jpg",
+
+    name:"Lily Whisper",
+
+    brand:"Floral Collection",
+
+    price:2899,
+
+    moods:["fresh","romantic"],
+
+    tag:"Fresh • Romantic"
+
+},
+
+{
+
+    image:"/images/floral11.jpg",
+
+    name:"Ruby Petals",
+
+    brand:"Floral Collection",
+
+    price:2999,
+
+    moods:["romantic","elegant"],
+
+    tag:"Romantic • Elegant"
+
+},
+
+{
+
+    image:"/images/floral12.jpg",
+
+    name:"Spring Muse",
+
+    brand:"Floral Collection",
+
+    price:3099,
+
+    moods:["fresh","happy","romantic"],
+
+    tag:"Fresh • Happy"
+
+},
+
+/* =====================================================
+
+   OUD COLLECTION - 15
+
+===================================================== */
+
+{
+
+    image:"/images/oud1.jpg",
+
+    name:"Royal Oud",
+
+    brand:"Oud Collection",
+
+    price:2299,
+
+    moods:["elegant","comfort"],
+
+    tag:"Oud • Elegant"
+
+},
+
+{
+
+    image:"/images/oud2.jpg",
+
+    name:"Black Oud",
+
+    brand:"Oud Collection",
+
+    price:2399,
+
+    moods:["energetic","elegant"],
+
+    tag:"Oud • Bold"
+
+},
+
+{
+
+    image:"/images/oud3.jpg",
+
+    name:"Amber Oud",
+
+    brand:"Oud Collection",
+
+    price:2499,
+
+    moods:["comfort","elegant"],
+
+    tag:"Oud • Warm"
+
+},
+
+{
+
+    image:"/images/oud4.jpg",
+
+    name:"Oud Noir",
+
+    brand:"Oud Collection",
+
+    price:2599,
+
+    moods:["elegant","energetic"],
+
+    tag:"Oud • Bold"
+
+},
+
+{
+
+    image:"/images/oud5.jpg",
+
+    name:"Oud Royale",
+
+    brand:"Oud Collection",
+
+    price:2699,
+
+    moods:["elegant","comfort"],
+
+    tag:"Oud • Premium"
+
+},
+
+{
+
+    image:"/images/oud6.jpg",
+
+    name:"Desert Oud",
+
+    brand:"Oud Collection",
+
+    price:2799,
+
+    moods:["comfort","elegant"],
+
+    tag:"Oud • Warm"
+
+},
+
+{
+
+    image:"/images/oud7.jpg",
+
+    name:"Velvet Oud",
+
+    brand:"Oud Collection",
+
+    price:2899,
+
+    moods:["romantic","comfort","elegant"],
+
+    tag:"Oud • Soft"
+
+},
+
+{
+
+    image:"/images/oud8.jpg",
+
+    name:"Imperial Oud",
+
+    brand:"Oud Collection",
+
+    price:2999,
+
+    moods:["elegant","energetic"],
+
+    tag:"Oud • Bold"
+
+},
+
+{
+
+    image:"/images/oud9.jpg",
+
+    name:"Oud Majesty",
+
+    brand:"Oud Collection",
+
+    price:3099,
+
+    moods:["elegant","comfort"],
+
+    tag:"Oud • Refined"
+
+},
+
+{
+
+    image:"/images/oud10.jpg",
+
+    name:"Oud Elixir",
+
+    brand:"Oud Collection",
+
+    price:3199,
+
+    moods:["elegant","comfort"],
+
+    tag:"Oud • Rich"
+
+},
+
+{
+
+    image:"/images/oud11.jpg",
+
+    name:"Oud Reserve",
+
+    brand:"Oud Collection",
+
+    price:3299,
+
+    moods:["elegant","comfort"],
+
+    tag:"Oud • Refined"
+
+},
+
+{
+
+    image:"/images/oud12.jpg",
+
+    name:"Mystic Oud",
+
+    brand:"Oud Collection",
+
+    price:3399,
+
+    moods:["elegant","romantic"],
+
+    tag:"Oud • Mystic"
+
+},
+
+{
+
+    image:"/images/oud13.jpg",
+
+    name:"Oud Heritage",
+
+    brand:"Oud Collection",
+
+    price:3499,
+
+    moods:["comfort","elegant"],
+
+    tag:"Oud • Classic"
+
+},
+
+{
+
+    image:"/images/oud14.jpg",
+
+    name:"Golden Oud",
+
+    brand:"Oud Collection",
+
+    price:3599,
+
+    moods:["elegant","comfort"],
+
+    tag:"Oud • Luxurious"
+
+},
+
+{
+
+    image:"/images/oud15.jpg",
+
+    name:"Oud Prestige",
+
+    brand:"Oud Collection",
+
+    price:3699,
+
+    moods:["elegant","energetic"],
+
+    tag:"Oud • Exclusive"
+
+}
+
+];
+
+/* =====================================================
+
+   RENDER PRODUCTS
+
+===================================================== */
+
+const productContainer =
+
+    document.getElementById("productContainer");
+
+function renderProducts(list){
+
+    productContainer.innerHTML = "";
+
+    list.forEach(function(product,index){
+
+        const column =
+
+            document.createElement("div");
+
+        column.className =
+
+            "col-xl-3 col-lg-4 col-md-6 col-sm-6 mood-product";
+
+        column.innerHTML = `
+
+            <div class="product-card">
+
+                <div class="product-img">
+
+                    <img
+
+                        src="${product.image}"
+
+                        alt="${product.name}"
+
+                        onerror="this.src='/images/login-page.png';">
+
+                </div>
+
+                <div class="product-body">
+
+                    <span class="mood-tag">
+
+                        <i class="bi bi-stars"></i>
+
+                        ${product.tag}
+
+                    </span>
+
+                    <div class="brand-text">
+
+                        ${product.brand}
+
+                    </div>
+
+                    <h5>
+
+                        ${product.name}
+
+                    </h5>
+
+                    <p>
+
+                        A carefully selected fragrance
+
+                        matched with your mood for
+
+                        a beautiful and memorable experience.
+
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <span class="price">
+
+                            ₹${product.price.toLocaleString("en-IN")}
+
+                        </span>
+
+                        <button
+
+                            class="shop-btn"
+
+                            onclick="addToCart(
+
+                                '${escapeText(product.name)}',
+
+                                '${escapeText(product.tag)}',
+
+                                ${product.price},
+
+                                '${product.image}'
+
+                            )">
+
+                            <i class="bi bi-bag-plus"></i>
+
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+        productContainer.appendChild(column);
+
+    });
+
+    document.getElementById("resultsNote")
+
+        .textContent =
+
+        "Showing " +
+
+        list.length +
+
+        " fragrance" +
+
+        (list.length === 1 ? "" : "s");
+
+}
+
+/* =====================================================
+
+   ESCAPE TEXT
+
+===================================================== */
+
+function escapeText(text){
+
+    return text
+
+        .replace(/'/g,"\\\\'")
+
+        .replace(/"/g,'\\\\"');
+
+}
+
+/* =====================================================
+
+   MOOD FILTER
+
+===================================================== */
+
+function filterMood(mood,button){
+
+    document
+
+        .querySelectorAll(".mood-btn")
+
+        .forEach(function(btn){
+
+            btn.classList.remove("active");
+
+        });
+
+    button.classList.add("active");
+
+    let filteredProducts;
+
+    if(mood === "all"){
+
+        filteredProducts =
+
+            productData;
+
+    }
+
+    else{
+
+        filteredProducts =
+
+            productData.filter(function(product){
+
+                return product.moods.includes(mood);
+
+            });
+
+    }
+
+    renderProducts(filteredProducts);
+
+    document.getElementById("emptyMessage")
+
+        .style.display =
+
+        filteredProducts.length === 0
+
+        ? "block"
+
+        : "none";
+
+    window.scrollTo({
+
+        top:
+
+            document.querySelector(".results-header")
+
+                .offsetTop - 70,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+/* =====================================================
+
+   ADD TO CART
+
+===================================================== */
+
+function requireLogin(){
+
+    const loggedIn =
+
+        document.body.getAttribute(
+
+            "data-logged-in"
+
+        );
+
+    if(loggedIn !== "true"){
+
+        alert(
+
+            "Please login to add products to your cart."
+
+        );
+
+        window.location.href = "/login";
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+function addToCart(name,category,price,image){
+
+    if(!requireLogin()){
+
+        return;
+
+    }
+
+    let cart =
+
+        JSON.parse(
+
+            localStorage.getItem("perfumeCart")
+
+        ) || [];
+
+    const existingProduct =
+
+        cart.find(function(item){
+
+            return item.name === name;
+
+        });
+
+    if(existingProduct){
+
+        existingProduct.quantity += 1;
+
+    }
+
+    else{
+
+        cart.push({
+
+            id:
+
+                "mood-" +
+
+                name
+
+                    .toLowerCase()
+
+                    .replace(/[^a-z0-9]+/g,"-"),
+
+            name:name,
+
+            category:category,
+
+            price:price,
+
+            image:image,
+
+            quantity:1
+
+        });
+
+    }
+
+    localStorage.setItem(
+
+        "perfumeCart",
+
+        JSON.stringify(cart)
+
+    );
+
+    showCartToast();
+
+}
+
+/* =====================================================
+
+   CART TOAST
+
+===================================================== */
+
+function showCartToast(){
+
+    const toast =
+
+        document.getElementById(
+
+            "cartToast"
+
+        );
+
+    toast.classList.add("show");
+
+    setTimeout(function(){
+
+        toast.classList.remove("show");
+
+    },2200);
+
+}
+
+/* =====================================================
+
+   INITIAL LOAD
+
+===================================================== */
+
+renderProducts(productData);
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+
+</script>
+
+</body>
+
+</html>

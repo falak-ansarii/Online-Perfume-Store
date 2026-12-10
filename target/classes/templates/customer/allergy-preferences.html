@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Allergy Preferences | Perfume & Gifting Hub</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        /* =====================================================
+           GENERAL - SAME AS DASHBOARD
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #4A2929;
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(255,250,246,0.55),
+                    rgba(255,244,238,0.62)
+                ),
+                url('/images/login-page.png')
+                center center / cover fixed no-repeat;
+        }
+
+
+        /* =====================================================
+           NAVBAR - SAME AS DASHBOARD
+        ===================================================== */
+
+        .navbar-custom {
+            background: rgba(255,250,246,0.96);
+
+            border-bottom: 1px solid rgba(184,111,111,0.20);
+
+            padding: 13px 0;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            backdrop-filter: blur(14px);
+
+            box-shadow: 0 4px 18px rgba(90,50,40,0.07);
+        }
+
+        .navbar-custom .container {
+            max-width: 1380px;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .navbar-custom .logo {
+            font-family: 'Cinzel', serif;
+            color: #7C4141 !important;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .navbar-custom .logo:hover {
+            color: #B86F6F !important;
+        }
+
+        .navbar-custom .navbar-nav {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            flex-wrap: nowrap;
+        }
+
+        .navbar-custom .nav-item {
+            white-space: nowrap;
+        }
+
+        .navbar-custom .nav-link {
+            color: #654C46 !important;
+            margin: 0 !important;
+            padding: 7px 9px !important;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.2;
+            transition: .3s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #B86F6F !important;
+        }
+
+        .navbar-custom .nav-link.active {
+            color: #B86F6F !important;
+        }
+
+        .navbar-custom .nav-icon {
+            width: 36px;
+            height: 36px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #A66A63 !important;
+            font-size: 20px;
+            margin-left: 3px;
+
+            transition: .3s;
+            text-decoration: none;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .navbar-custom .nav-icon:hover {
+            color: #7C4141 !important;
+            background: rgba(184,111,111,.10);
+            border-radius: 50%;
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -1px;
+            right: -2px;
+
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+
+            display: none;
+            align-items: center;
+            justify-content: center;
+
+            background: #B86F6F;
+            color: #fff;
+
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+
+            border: 2px solid #fffaf6;
+        }
+
+        .navbar-custom .navbar-toggler {
+            border: 1px solid rgba(166,106,99,.25) !important;
+            padding: 6px 9px;
+            border-radius: 8px;
+            box-shadow: none !important;
+        }
+
+        .navbar-custom .navbar-toggler:focus {
+            box-shadow: 0 0 0 2px rgba(201,130,120,.16) !important;
+        }
+
+
+        /* =====================================================
+           MAIN PAGE
+        ===================================================== */
+
+        .page-container {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 48px 24px 65px;
+        }
+
+
+        /* =====================================================
+           PAGE HEADING
+        ===================================================== */
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .heading-icon {
+            width: 72px;
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 18px;
+
+            border-radius: 50%;
+
+            background: linear-gradient(
+                135deg,
+                #4A2929,
+                #7C4141
+            );
+
+            color: #E8B4A8;
+            font-size: 30px;
+
+            box-shadow: 0 9px 25px rgba(74,41,41,.17);
+        }
+
+        .page-heading h1 {
+            font-family: 'Cinzel', serif;
+            color: #4A2929;
+            font-size: clamp(27px, 4vw, 39px);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 13px;
+        }
+
+        .page-heading p {
+            max-width: 760px;
+            margin: 0 auto;
+
+            color: #725E57;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .heading-line {
+            width: 75px;
+            height: 3px;
+
+            margin: 19px auto 0;
+
+            background: #B88945;
+            border-radius: 20px;
+        }
+
+
+        /* =====================================================
+           SAFETY NOTICE
+        ===================================================== */
+
+        .notice-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+
+            padding: 19px 21px;
+            margin-bottom: 25px;
+
+            background: rgba(255,248,232,.96);
+            border: 1px solid #E6D1A8;
+            border-radius: 13px;
+
+            box-shadow: 0 5px 18px rgba(74,41,41,.04);
+        }
+
+        .notice-icon {
+            color: #A77928;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .notice-box h6 {
+            color: #76551E;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .notice-box p {
+            color: #735F3B;
+            font-size: 12px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+
+        /* =====================================================
+           MAIN CARD
+        ===================================================== */
+
+        .preferences-card {
+            background: rgba(255,253,250,.96);
+
+            border: 1px solid rgba(184,111,111,.22);
+            border-radius: 19px;
+            overflow: hidden;
+
+            box-shadow: 0 12px 35px rgba(74,41,41,.09);
+        }
+
+        .card-header-custom {
+            background: linear-gradient(
+                120deg,
+                #4A2929,
+                #7C4141
+            );
+
+            color: #FFF8F1;
+            padding: 25px 29px;
+        }
+
+        .card-header-custom h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .card-header-custom h3 i {
+            color: #E8B4A8;
+        }
+
+        .card-header-custom p {
+            color: #F1DAD3;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .card-body-custom {
+            padding: 29px;
+        }
+
+
+        /* =====================================================
+           SECTION HEADINGS
+        ===================================================== */
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: #4A2929;
+            font-size: 16px;
+            font-weight: 700;
+
+            margin-bottom: 9px;
+        }
+
+        .section-title i {
+            color: #B86F6F;
+            font-size: 20px;
+        }
+
+        .section-description {
+            color: #806B66;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+        }
+
+
+        /* =====================================================
+           INGREDIENT OPTIONS
+        ===================================================== */
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .ingredient-option {
+            position: relative;
+
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+
+            min-height: 91px;
+            padding: 17px;
+
+            background: #FFFAF6;
+            border: 1px solid #EAD8D0;
+            border-radius: 12px;
+
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .ingredient-option:hover {
+            background: #FFF1EB;
+            border-color: #C98278;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(74,41,41,.05);
+        }
+
+        .ingredient-option:has(input:checked) {
+            background: #F8E9E4;
+            border-color: #B86F6F;
+            box-shadow: inset 0 0 0 1px rgba(184,111,111,.12);
+        }
+
+        .ingredient-option input {
+            width: 17px;
+            height: 17px;
+
+            margin-top: 3px;
+
+            flex-shrink: 0;
+            accent-color: #7C4141;
+            cursor: pointer;
+        }
+
+        .ingredient-name {
+            display: block;
+            color: #4A2929;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 4px;
+        }
+
+        .ingredient-description {
+            display: block;
+            color: #806B66;
+            font-size: 11px;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           CUSTOM INGREDIENT SECTION
+        ===================================================== */
+
+        .custom-section {
+            margin-top: 32px;
+            padding-top: 27px;
+            border-top: 1px solid #EAD8D0;
+        }
+
+        .custom-input-row {
+            display: flex;
+            align-items: stretch;
+            gap: 11px;
+        }
+
+        .custom-input {
+            flex: 1;
+            min-width: 0;
+
+            height: 48px;
+            padding: 10px 14px;
+
+            background: #FFFAF6;
+            border: 1px solid #E2CBC3;
+            border-radius: 9px;
+
+            color: #4A2929;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+
+            transition: .2s;
+        }
+
+        .custom-input::placeholder {
+            color: #A28A82;
+        }
+
+        .custom-input:focus {
+            outline: none;
+            border-color: #B86F6F;
+            box-shadow: 0 0 0 3px rgba(184,111,111,.12);
+        }
+
+        .btn-add {
+            border: 1px solid #7C4141;
+            border-radius: 9px;
+
+            background: #7C4141;
+            color: #FFF8F1;
+
+            padding: 10px 19px;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+
+            white-space: nowrap;
+            transition: .25s;
+        }
+
+        .btn-add:hover {
+            background: #4A2929;
+            border-color: #4A2929;
+            color: #E8B4A8;
+        }
+
+
+        /* =====================================================
+           CUSTOM INGREDIENT TAGS
+        ===================================================== */
+
+        .custom-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 9px;
+            margin-top: 16px;
+        }
+
+        .custom-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+            background: #F6E4DE;
+            border: 1px solid #E7C6BC;
+            border-radius: 30px;
+
+            padding: 7px 10px 7px 13px;
+
+            color: #582832;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .remove-custom {
+            width: 21px;
+            height: 21px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #7C4141;
+            border: none;
+            border-radius: 50%;
+
+            color: #fff;
+            font-size: 15px;
+            line-height: 1;
+
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .remove-custom:hover {
+            background: #4A2929;
+        }
+
+
+        /* =====================================================
+           PREFERENCES SUMMARY
+        ===================================================== */
+
+        .saved-box {
+            margin-top: 29px;
+            padding: 19px 20px;
+
+            background: rgba(250,246,236,.96);
+            border: 1px solid #E5D7C0;
+            border-radius: 12px;
+        }
+
+        .saved-box h6 {
+            color: #4A2929;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .saved-box h6 i {
+            color: #B88945;
+        }
+
+        .saved-box p {
+            color: #806B66;
+            font-size: 12px;
+            line-height: 1.9;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .saved-count {
+            color: #7C4141;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        #savedSummary {
+            margin-top: 5px;
+        }
+
+
+        /* =====================================================
+           ACTION BUTTONS
+        ===================================================== */
+
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 13px;
+            flex-wrap: wrap;
+
+            margin-top: 28px;
+            padding-top: 25px;
+
+            border-top: 1px solid #EAD8D0;
+        }
+
+        .button-group {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            flex-wrap: wrap;
+        }
+
+        .btn-save {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+
+            border: 1px solid #7C4141;
+            border-radius: 9px;
+
+            background: #7C4141;
+            color: #FFF8F1;
+
+            padding: 12px 21px;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: .25s;
+        }
+
+        .btn-save:hover {
+            background: #4A2929;
+            border-color: #4A2929;
+            color: #E8B4A8;
+        }
+
+        .btn-clear {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+
+            border: 1px solid #D7BDB5;
+            border-radius: 9px;
+
+            background: transparent;
+            color: #7C4141;
+
+            padding: 12px 18px;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .btn-clear:hover {
+            background: #F6E8E2;
+            border-color: #B86F6F;
+            color: #4A2929;
+        }
+
+
+        /* =====================================================
+           STATUS MESSAGES
+        ===================================================== */
+
+        #statusMessage {
+            display: none;
+            margin-top: 19px;
+
+            padding: 13px 15px;
+            border-radius: 9px;
+
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        #statusMessage.success {
+            display: block;
+            background: #EAF5E9;
+            border: 1px solid #BFDCBB;
+            color: #285A2D;
+        }
+
+        #statusMessage.error {
+            display: block;
+            background: #FFF0ED;
+            border: 1px solid #E8BCB5;
+            color: #8B2F29;
+        }
+
+
+        /* =====================================================
+           SAFETY NOTE
+        ===================================================== */
+
+        .safety-note {
+            margin-top: 24px;
+            padding: 0 5px;
+
+            text-align: center;
+            color: #806B66;
+
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .safety-note i {
+            color: #B88945;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer-custom {
+            background: #4A2929;
+            color: #F7E9E2;
+
+            text-align: center;
+            padding: 27px 16px;
+
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .footer-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #F1C9BD;
+        }
+
+        .footer-custom a {
+            color: #E8B4A8;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .footer-custom a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE DESIGN - DASHBOARD NAVBAR
+        ===================================================== */
+
+        @media (max-width: 1199px) {
+
+            .navbar-custom .logo {
+                font-size: 19px;
+            }
+
+            .navbar-custom .nav-link {
+                font-size: 12px;
+                padding-left: 6px !important;
+                padding-right: 6px !important;
+            }
+
+            .navbar-custom .nav-icon {
+                width: 30px;
+                font-size: 18px;
+            }
+
+        }
+
+
+        @media (max-width: 991px) {
+
+            .navbar-custom {
+                padding: 12px 0;
+            }
+
+            .navbar-custom .navbar-collapse {
+                margin-top: 12px;
+                padding-top: 8px;
+
+                border-top: 1px solid rgba(184,111,111,.12);
+            }
+
+            .navbar-custom .navbar-nav {
+                align-items: flex-start !important;
+                flex-wrap: wrap;
+                gap: 3px;
+            }
+
+            .navbar-custom .nav-link {
+                font-size: 13px;
+                padding: 7px 0 !important;
+                margin-right: 16px !important;
+            }
+
+            .navbar-custom .nav-icon {
+                justify-content: flex-start;
+                margin-left: 0;
+                margin-right: 14px;
+            }
+
+        }
+
+
+        @media (max-width: 768px) {
+
+            body {
+                background-attachment: scroll;
+            }
+
+            .page-container {
+                padding: 35px 15px 45px;
+            }
+
+            .page-heading {
+                margin-bottom: 25px;
+            }
+
+            .heading-icon {
+                width: 62px;
+                height: 62px;
+                font-size: 26px;
+            }
+
+            .page-heading p {
+                font-size: 12px;
+            }
+
+            .notice-box {
+                padding: 16px;
+                gap: 10px;
+            }
+
+            .card-header-custom {
+                padding: 22px 19px;
+            }
+
+            .card-header-custom h3 {
+                font-size: 18px;
+            }
+
+            .card-body-custom {
+                padding: 21px 16px;
+            }
+
+            .ingredients-grid {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+
+            .ingredient-option {
+                min-height: 0;
+                padding: 15px;
+            }
+
+            .custom-input-row {
+                flex-direction: column;
+            }
+
+            .custom-input {
+                width: 100%;
+                flex: auto;
+            }
+
+            .btn-add {
+                width: 100%;
+                min-height: 45px;
+            }
+
+            .action-buttons {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .button-group {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .btn-save,
+            .btn-clear {
+                width: 100%;
+                min-height: 45px;
+            }
+
+        }
+
+
+        @media (max-width: 380px) {
+
+            .navbar-custom .logo {
+                font-size: 16px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .card-body-custom {
+                padding: 17px 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body
+    th:attr="data-user-email=${user != null ? user.email : ''}">
+
+
+    <!-- =====================================================
+         NAVBAR - SAME AS DASHBOARD
+    ===================================================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+
+        <div class="container">
+
+            <!-- WEBSITE LOGO -->
+
+            <a
+                class="navbar-brand logo"
+                th:href="@{/dashboard}">
+
+                Perfume &amp; Gifting Hub
+
+            </a>
+
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <i
+                    class="bi bi-list"
+                    style="color:#A66A63;font-size:24px;">
+                </i>
+
+            </button>
+
+
+            <!-- NAVIGATION LINKS -->
+
+            <div
+                class="collapse navbar-collapse"
+                id="navbarMenu">
+
+                <ul
+                    class="navbar-nav ms-auto align-items-lg-center">
+
+
+                    <!-- HOME -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/dashboard}">
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- PERFUMES -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/perfumes}">
+
+                            Perfumes
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- MOOD FINDER -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/mood-finder}">
+
+                            Mood Finder
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- ALLERGY CHECKER -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link active"
+                            th:href="@{/allergy-preferences}">
+
+                            Allergy Checker
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- GIFTS -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/gifting-collection}">
+
+                            Gifts
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- BUDGET GIFTS -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/budget-gifts}">
+
+                            Budget Gifts
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- OFFERS -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/offers}">
+
+                            Offers
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- CONTACT -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            th:href="@{/contact}">
+
+                            Contact
+
+                        </a>
+
+                    </li>
+                   <li class="nav-item">
+                   <a class="nav-link" th:href="@{/custom-hamper}">
+                   Customize Hamper</a>
+                   </li>
+
+                    <!-- WISHLIST -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-icon"
+                            th:href="@{/wishlist}"
+                            title="Wishlist"
+                            aria-label="Wishlist">
+
+                            <i class="bi bi-heart-fill"></i>
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- CART -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-icon"
+                            th:href="@{/cart}"
+                            title="Shopping Cart"
+                            aria-label="Shopping Cart">
+
+                            <i class="bi bi-bag-heart-fill"></i>
+
+                            <span
+                                class="cart-badge"
+                                id="cartCount">
+                                0
+                            </span>
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- PROFILE -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-icon"
+                            th:href="@{/profile}"
+                            title="Profile"
+                            aria-label="Profile">
+
+                            <i class="bi bi-person-circle"></i>
+
+                        </a>
+
+                    </li>
+
+
+                
+
+</ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ===================================================== -->
+
+    <main class="page-container">
+
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <div class="heading-icon">
+
+                <i class="bi bi-shield-check"></i>
+
+            </div>
+
+            <h1>Allergy &amp; Skin Sensitivity</h1>
+
+            <p>
+                Personalise your perfume shopping experience.
+                Select the ingredients you want to avoid, save your preferences,
+                and review available perfume ingredient information before shopping.
+            </p>
+
+            <div class="heading-line"></div>
+
+        </section>
+
+
+        <!-- SAFETY NOTICE -->
+
+        <section class="notice-box">
+
+            <div class="notice-icon">
+
+                <i class="bi bi-exclamation-triangle-fill"></i>
+
+            </div>
+
+            <div>
+
+                <h6>Important: Your safety comes first</h6>
+
+                <p>
+                    Select ingredients that you know you are sensitive or allergic to.
+                    The Allergy Checker can warn you when an ingredient matches
+                    verified product information. If the ingredient list is unavailable,
+                    the product must not be assumed safe. This feature does not diagnose
+                    allergies or guarantee that a perfume is allergy-free.
+                    Always verify the latest product label and manufacturer information.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PREFERENCES CARD -->
+
+        <section class="preferences-card">
+
+
+            <!-- CARD HEADER -->
+
+            <div class="card-header-custom">
+
+                <h3>
+
+                    <i class="bi bi-sliders2-vertical me-2"></i>
+
+                    My Ingredient Preferences
+
+                </h3>
+
+                <p>
+                    Choose the ingredients you want to avoid.
+                    You can also add other ingredient names manually.
+                </p>
+
+            </div>
+
+
+            <!-- CARD BODY -->
+
+            <div class="card-body-custom">
+
+
+                <!-- STANDARD INGREDIENTS -->
+
+                <h5 class="section-title">
+
+                    <i class="bi bi-check2-circle"></i>
+
+                    Common Fragrance Ingredients
+
+                </h5>
+
+                <p class="section-description">
+
+                    Tick the ingredients you want the checker to look for in
+                    available perfume ingredient lists.
+
+                </p>
+
+
+                <div
+                    class="ingredients-grid"
+                    id="standardIngredients">
+
+
+                    <!-- LINALOOL -->
+
+                    <label class="ingredient-option">
+
+                        <input
+                            type="checkbox"
+                            class="ingredient-checkbox"
+                            value="Linalool">
+
+                        <span>
+
+                            <span class="ingredient-name">
+                                Linalool
+                            </span>
+
+                            <span class="ingredient-description">
+                                A fragrance ingredient used in a variety of scented products.
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- LIMONENE -->
+
+                    <label class="ingredient-option">
+
+                        <input
+                            type="checkbox"
+                            class="ingredient-checkbox"
+                            value="Limonene">
+
+                        <span>
+
+                            <span class="ingredient-name">
+                                Limonene
+                            </span>
+
+                            <span class="ingredient-description">
+                                A fragrance ingredient often associated with citrus scents.
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- CITRONELLOL -->
+
+                    <label class="ingredient-option">
+
+                        <input
+                            type="checkbox"
+                            class="ingredient-checkbox"
+                            value="Citronellol">
+
+                        <span>
+
+                            <span class="ingredient-name">
+                                Citronellol
+                            </span>
+
+                            <span class="ingredient-description">
+                                A fragrance ingredient commonly used in floral compositions.
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- GERANIOL -->
+
+                    <label class="ingredient-option">
+
+                        <input
+                            type="checkbox"
+                            class="ingredient-checkbox"
+                            value="Geraniol">
+
+                        <span>
+
+                            <span class="ingredient-name">
+                                Geraniol
+                            </span>
+
+                            <span class="ingredient-description">
+                                A fragrance ingredient associated with floral aromas.
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- EUGENOL -->
+
+                    <label class="ingredient-option">
+
+                        <input
+                            type="checkbox"
+                            class="ingredient-checkbox"
+                            value="Eugenol">
+
+                        <span>
+
+                            <span class="ingredient-name">
+                                Eugenol
+                            </span>
+
+                            <span class="ingredient-description">
+                                A fragrance ingredient with a clove-like aroma.
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- CINNAMAL -->
+
+                    <label class="ingredient-option">
+
+                        <input
+                            type="checkbox"
+                            class="ingredient-checkbox"
+                            value="Cinnamal">
+
+                        <span>
+
+                            <span class="ingredient-name">
+                                Cinnamal
+                            </span>
+
+                            <span class="ingredient-description">
+                                A fragrance ingredient with a cinnamon-like scent.
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- COUMARIN -->
+
+                    <label class="ingredient-option">
+
+                        <input
+                            type="checkbox"
+                            class="ingredient-checkbox"
+                            value="Coumarin">
+
+                        <span>
+
+                            <span class="ingredient-name">
+                                Coumarin
+                            </span>
+
+                            <span class="ingredient-description">
+                                A fragrance ingredient with a sweet, warm scent.
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- FRAGRANCE / PARFUM -->
+
+                    <label class="ingredient-option">
+
+                        <input
+                            type="checkbox"
+                            class="ingredient-checkbox"
+                            value="Fragrance/Parfum">
+
+                        <span>
+
+                            <span class="ingredient-name">
+                                Fragrance / Parfum
+                            </span>
+
+                            <span class="ingredient-description">
+                                A general fragrance declaration that may not list each
+                                individual fragrance component.
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                </div>
+
+
+                <!-- =====================================================
+                     ADD CUSTOM INGREDIENT
+                ===================================================== -->
+
+                <div class="custom-section">
+
+
+                    <h5 class="section-title">
+
+                        <i class="bi bi-plus-circle"></i>
+
+                        Add Your Own Ingredient
+
+                    </h5>
+
+
+                    <p class="section-description">
+
+                        Enter another ingredient that you personally want to avoid.
+                        For accuracy, use the ingredient name as written on the product label.
+
+                    </p>
+
+
+                    <div class="custom-input-row">
+
+
+                        <input
+                            type="text"
+                            id="customIngredientInput"
+                            class="custom-input"
+                            placeholder="Example: Benzyl Alcohol"
+                            maxlength="100"
+                            autocomplete="off">
+
+
+                        <button
+                            type="button"
+                            class="btn-add"
+                            id="addIngredientButton">
+
+                            <i class="bi bi-plus-lg me-1"></i>
+
+                            Add Ingredient
+
+                        </button>
+
+
+                    </div>
+
+
+                    <!-- ADDED INGREDIENTS APPEAR HERE -->
+
+                    <div
+                        class="custom-list"
+                        id="customIngredientList">
+                    </div>
+
+
+                </div>
+
+
+                <!-- =====================================================
+                     PREFERENCES SUMMARY
+                ===================================================== -->
+
+                <div class="saved-box">
+
+
+                    <h6>
+
+                        <i class="bi bi-bookmark-check me-1"></i>
+
+                        Your Ingredient Preferences
+
+                    </h6>
+
+
+                    <p>
+
+                        Selected ingredients:
+
+                        <span
+                            class="saved-count"
+                            id="selectedCount">
+                            0
+                        </span>
+
+                    </p>
+
+
+                    <p id="savedSummary">
+
+                        No preferences selected yet.
+
+                    </p>
+
+
+                </div>
+
+
+                <!-- =====================================================
+                     ACTION BUTTONS
+                ===================================================== -->
+
+                <div class="action-buttons">
+
+
+                    <div class="button-group">
+
+
+                        <!-- SAVE -->
+
+                        <button
+                            type="button"
+                            class="btn-save"
+                            id="savePreferencesButton">
+
+                            <i class="bi bi-check-circle"></i>
+
+                            Save Preferences
+
+                        </button>
+
+
+                        <!-- CLEAR -->
+
+                        <button
+                            type="button"
+                            class="btn-clear"
+                            id="clearPreferencesButton">
+
+                            <i class="bi bi-trash3"></i>
+
+                            Clear Preferences
+
+                        </button>
+
+
+                    </div>
+
+
+                    <!-- BACK TO PERFUMES -->
+
+                    <a
+                        th:href="@{/perfumes}"
+                        class="btn-clear">
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Back to Perfumes
+
+                    </a>
+
+
+                </div>
+
+
+                <!-- STATUS MESSAGE -->
+
+                <div
+                    id="statusMessage"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+
+                <!-- SAFETY NOTE -->
+
+                <div class="safety-note">
+
+                    <i class="bi bi-info-circle me-1"></i>
+
+                    Preferences are saved in this browser's local storage.
+                    They are not saved to MySQL by this page.
+                    Always check the current product label and manufacturer information.
+                    Ingredient matching is not a medical assessment.
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer class="footer-custom">
+
+
+        <div class="footer-brand mb-2">
+
+            PERFUME &amp; GIFTING HUB
+
+        </div>
+
+
+        <div>
+
+            Discover fragrances and gifts that match your preferences.
+
+        </div>
+
+
+        <div class="mt-2">
+
+            <a th:href="@{/dashboard}">
+                Home
+            </a>
+
+            &nbsp; | &nbsp;
+
+            <a th:href="@{/perfumes}">
+                Perfumes
+            </a>
+
+            &nbsp; | &nbsp;
+
+            <a th:href="@{/allergy-preferences}">
+                Allergy Checker
+            </a>
+
+            &nbsp; | &nbsp;
+
+            <a th:href="@{/contact}">
+                Contact
+            </a>
+
+        </div>
+
+
+    </footer>
+
+
+    <!-- =====================================================
+         BOOTSTRAP JAVASCRIPT
+    ===================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- =====================================================
+         SHARED ALLERGY CHECKER JAVASCRIPT
+    ===================================================== -->
+
+    <script th:src="@{/js/allergy-checker.js}"></script>
+
+
+    <!-- =====================================================
+         ALLERGY PREFERENCES FUNCTIONALITY
+    ===================================================== -->
+
+    <script>
+
+        (function () {
+
+            "use strict";
+
+
+            /* -----------------------------------------------
+               ELEMENTS
+            ----------------------------------------------- */
+
+            const standardCheckboxes = Array.from(
+                document.querySelectorAll(".ingredient-checkbox")
+            );
+
+            const customInput = document.getElementById(
+                "customIngredientInput"
+            );
+
+            const addButton = document.getElementById(
+                "addIngredientButton"
+            );
+
+            const customList = document.getElementById(
+                "customIngredientList"
+            );
+
+            const saveButton = document.getElementById(
+                "savePreferencesButton"
+            );
+
+            const clearButton = document.getElementById(
+                "clearPreferencesButton"
+            );
+
+            const selectedCount = document.getElementById(
+                "selectedCount"
+            );
+
+            const savedSummary = document.getElementById(
+                "savedSummary"
+            );
+
+            const statusMessage = document.getElementById(
+                "statusMessage"
+            );
+
+
+            /* -----------------------------------------------
+               USER-SPECIFIC STORAGE KEY
+            ----------------------------------------------- */
+
+            const userEmail = (
+                document.body.getAttribute("data-user-email") || ""
+            ).trim().toLowerCase();
+
+            const storageKey = "allergyPreferences_" + userEmail;
+
+
+            /* -----------------------------------------------
+               INGREDIENT DATA
+            ----------------------------------------------- */
+
+            const knownIngredients = standardCheckboxes.map(
+                function (checkbox) {
+                    return checkbox.value.toLowerCase();
+                }
+            );
+
+            let customIngredients = [];
+
+
+            /* -----------------------------------------------
+               NORMALIZE INGREDIENT NAME
+            ----------------------------------------------- */
+
+            function normalizeIngredient(value) {
+
+                return String(value || "")
+                    .trim()
+                    .replace(/\s+/g, " ");
+
+            }
+
+
+            /* -----------------------------------------------
+               DISPLAY STATUS MESSAGE
+            ----------------------------------------------- */
+
+            function showMessage(message, type) {
+
+                statusMessage.textContent = message;
+
+                statusMessage.className = type;
+
+            }
+
+
+            /* -----------------------------------------------
+               GET SELECTED INGREDIENTS
+            ----------------------------------------------- */
+
+            function getSelectedIngredients() {
+
+                const selected = standardCheckboxes
+                    .filter(function (checkbox) {
+                        return checkbox.checked;
+                    })
+                    .map(function (checkbox) {
+                        return checkbox.value;
+                    });
+
+
+                customIngredients.forEach(function (ingredient) {
+
+                    const alreadyExists = selected.some(
+                        function (item) {
+
+                            return item.toLowerCase() ===
+                                ingredient.toLowerCase();
+
+                        }
+                    );
+
+                    if (!alreadyExists) {
+
+                        selected.push(ingredient);
+
+                    }
+
+                });
+
+
+                return selected;
+
+            }
+
+
+            /* -----------------------------------------------
+               UPDATE SUMMARY
+            ----------------------------------------------- */
+
+            function updateSummary() {
+
+                const selected = getSelectedIngredients();
+
+                selectedCount.textContent = selected.length;
+
+
+                if (selected.length === 0) {
+
+                    savedSummary.textContent =
+                        "No preferences selected yet.";
+
+                    return;
+
+                }
+
+
+                savedSummary.textContent = selected.join(", ");
+
+            }
+
+
+            /* -----------------------------------------------
+               RENDER CUSTOM INGREDIENTS
+            ----------------------------------------------- */
+
+            function renderCustomIngredients() {
+
+                customList.innerHTML = "";
+
+
+                customIngredients.forEach(function (ingredient, index) {
+
+                    const chip = document.createElement("span");
+
+                    chip.className = "custom-chip";
+
+
+                    const name = document.createElement("span");
+
+                    name.textContent = ingredient;
+
+
+                    const removeButton = document.createElement("button");
+
+                    removeButton.type = "button";
+
+                    removeButton.className = "remove-custom";
+
+                    removeButton.textContent = "×";
+
+                    removeButton.setAttribute(
+                        "aria-label",
+                        "Remove " + ingredient
+                    );
+
+                    removeButton.title = "Remove " + ingredient;
+
+
+                    removeButton.addEventListener(
+                        "click",
+                        function () {
+
+                            customIngredients.splice(index, 1);
+
+                            renderCustomIngredients();
+
+                            updateSummary();
+
+                            showMessage(
+                                "Ingredient removed. Click Save Preferences to save your changes.",
+                                "success"
+                            );
+
+                        }
+                    );
+
+
+                    chip.appendChild(name);
+
+                    chip.appendChild(removeButton);
+
+                    customList.appendChild(chip);
+
+                });
+
+            }
+
+
+            /* -----------------------------------------------
+               ADD CUSTOM INGREDIENT
+            ----------------------------------------------- */
+
+            function addCustomIngredient() {
+
+                const ingredient = normalizeIngredient(
+                    customInput.value
+                );
+
+
+                if (!ingredient) {
+
+                    showMessage(
+                        "Please enter an ingredient name first.",
+                        "error"
+                    );
+
+                    customInput.focus();
+
+                    return;
+
+                }
+
+
+                const alreadyExists = getSelectedIngredients().some(
+                    function (savedIngredient) {
+
+                        return savedIngredient.toLowerCase() ===
+                            ingredient.toLowerCase();
+
+                    }
+                );
+
+
+                if (alreadyExists) {
+
+                    showMessage(
+                        "This ingredient is already in your preferences.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                /* Select the existing checkbox if it matches. */
+
+                const matchingCheckbox = standardCheckboxes.find(
+                    function (checkbox) {
+
+                        return checkbox.value.toLowerCase() ===
+                            ingredient.toLowerCase();
+
+                    }
+                );
+
+
+                if (matchingCheckbox) {
+
+                    matchingCheckbox.checked = true;
+
+                } else {
+
+                    customIngredients.push(ingredient);
+
+                }
+
+
+                customInput.value = "";
+
+
+                renderCustomIngredients();
+
+                updateSummary();
+
+
+                showMessage(
+                    "Ingredient added. Click Save Preferences to save your changes.",
+                    "success"
+                );
+
+            }
+
+
+            /* -----------------------------------------------
+               SAVE PREFERENCES
+            ----------------------------------------------- */
+
+            function savePreferences() {
+
+                try {
+
+                    const preferences = getSelectedIngredients();
+
+
+                    localStorage.setItem(
+                        storageKey,
+                        JSON.stringify(preferences)
+                    );
+
+
+                    updateSummary();
+
+
+                    showMessage(
+                        "Your ingredient preferences have been saved in this browser.",
+                        "success"
+                    );
+
+                } catch (error) {
+
+                    showMessage(
+                        "Preferences could not be saved. Please check your browser storage settings.",
+                        "error"
+                    );
+
+                }
+
+            }
+
+
+            /* -----------------------------------------------
+               LOAD SAVED PREFERENCES
+            ----------------------------------------------- */
+
+            function loadPreferences() {
+
+                let preferences = [];
+
+
+                try {
+
+                    const savedData = localStorage.getItem(storageKey);
+
+
+                    if (savedData) {
+
+                        const parsed = JSON.parse(savedData);
+
+
+                        if (Array.isArray(parsed)) {
+
+                            preferences = parsed;
+
+                        } else if (
+                            parsed &&
+                            Array.isArray(parsed.ingredients)
+                        ) {
+
+                            preferences = parsed.ingredients;
+
+                        }
+
+                    }
+
+                } catch (error) {
+
+                    preferences = [];
+
+                }
+
+
+                preferences = preferences
+                    .map(normalizeIngredient)
+                    .filter(Boolean);
+
+
+                /* Restore standard checkboxes. */
+
+                standardCheckboxes.forEach(function (checkbox) {
+
+                    checkbox.checked = preferences.some(
+                        function (ingredient) {
+
+                            return ingredient.toLowerCase() ===
+                                checkbox.value.toLowerCase();
+
+                        }
+                    );
+
+                });
+
+
+                /* Restore custom ingredients. */
+
+                customIngredients = preferences.filter(
+                    function (ingredient) {
+
+                        return !knownIngredients.includes(
+                            ingredient.toLowerCase()
+                        );
+
+                    }
+                );
+
+
+                renderCustomIngredients();
+
+                updateSummary();
+
+            }
+
+
+            /* -----------------------------------------------
+               CLEAR PREFERENCES
+            ----------------------------------------------- */
+
+            function clearPreferences() {
+
+                const confirmed = window.confirm(
+                    "Do you want to clear all your saved ingredient preferences?"
+                );
+
+
+                if (!confirmed) {
+
+                    return;
+
+                }
+
+
+                standardCheckboxes.forEach(function (checkbox) {
+
+                    checkbox.checked = false;
+
+                });
+
+
+                customIngredients = [];
+
+
+                try {
+
+                    localStorage.removeItem(storageKey);
+
+
+                    renderCustomIngredients();
+
+                    updateSummary();
+
+
+                    showMessage(
+                        "Your saved ingredient preferences have been cleared.",
+                        "success"
+                    );
+
+                } catch (error) {
+
+                    showMessage(
+                        "Preferences could not be cleared. Please check your browser storage settings.",
+                        "error"
+                    );
+
+                }
+
+            }
+
+
+            /* -----------------------------------------------
+               EVENT LISTENERS
+            ----------------------------------------------- */
+
+            addButton.addEventListener(
+                "click",
+                addCustomIngredient
+            );
+
+
+            customInput.addEventListener(
+                "keydown",
+                function (event) {
+
+                    if (event.key === "Enter") {
+
+                        event.preventDefault();
+
+                        addCustomIngredient();
+
+                    }
+
+                }
+            );
+
+
+            standardCheckboxes.forEach(function (checkbox) {
+
+                checkbox.addEventListener(
+                    "change",
+                    updateSummary
+                );
+
+            });
+
+
+            saveButton.addEventListener(
+                "click",
+                savePreferences
+            );
+
+
+            clearButton.addEventListener(
+                "click",
+                clearPreferences
+            );
+
+
+            /* -----------------------------------------------
+               INITIAL LOAD
+            ----------------------------------------------- */
+
+            loadPreferences();
+
+
+        })();
+
+    </script>
+
+
+</body>
+
+</html>

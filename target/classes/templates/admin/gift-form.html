@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gift Form | Admin Panel</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f2ee;
+            color: #35171d;
+        }
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(180deg, #35171d, #241014);
+            padding: 28px 18px;
+            color: white;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-family: 'Cinzel', serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: #e7c99a;
+            text-align: center;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .brand small {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #d6b9a7;
+            margin-top: 7px;
+        }
+
+        .sidebar-menu {
+            margin-top: 35px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            color: #eadbd5;
+            padding: 13px 15px;
+            margin-bottom: 9px;
+            border-radius: 9px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a i {
+            font-size: 17px;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: linear-gradient(90deg, #9d6b42, #c99a58);
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 255px;
+            padding: 30px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-heading h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #35171d;
+        }
+
+        .page-heading p {
+            color: #927c73;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .admin-profile {
+            background: white;
+            padding: 10px 17px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(53,23,29,0.06);
+            font-size: 13px;
+        }
+
+        .admin-profile i {
+            color: #b68a50;
+            margin-right: 7px;
+            font-size: 17px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 13px;
+            padding: 30px;
+            box-shadow: 0 4px 18px rgba(53,23,29,0.06);
+            max-width: 950px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: #35171d;
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: #927c73;
+            font-size: 12px;
+            margin-bottom: 27px;
+        }
+
+        .form-label {
+            color: #49332e;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #e6d9d1;
+            border-radius: 7px;
+            padding: 11px 13px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            color: #49332e;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #c99a58;
+            box-shadow: 0 0 0 3px rgba(201,154,88,0.12);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .image-preview {
+            width: 120px;
+            height: 120px;
+            border: 1px dashed #c99a58;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #faf6f2;
+            margin-top: 12px;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-preview i {
+            font-size: 35px;
+            color: #c99a58;
+        }
+
+        .btn-gold {
+            background: linear-gradient(90deg, #a87840, #c99a58);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 22px;
+            font-size: 12px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-gold:hover {
+            background: #8e6036;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #f3ece7;
+            color: #634943;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 22px;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .btn-cancel:hover {
+            background: #e9ddd5;
+            color: #35171d;
+        }
+
+        .form-divider {
+            border: none;
+            border-top: 1px solid #f0e8e3;
+            margin: 25px 0;
+        }
+
+        .required {
+            color: #b23b3b;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 75px;
+                padding: 25px 10px;
+            }
+
+            .brand {
+                font-size: 0;
+            }
+
+            .brand small {
+                display: none;
+            }
+
+            .sidebar-menu a {
+                justify-content: center;
+                padding: 13px 5px;
+                font-size: 0;
+            }
+
+            .sidebar-menu a i {
+                font-size: 19px;
+            }
+
+            .main-content {
+                margin-left: 75px;
+                padding: 22px 15px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .form-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="brand">
+        PERFUME HUB
+        <small>ADMIN PANEL</small>
+    </div>
+
+    <nav class="sidebar-menu">
+
+        <a href="/admin">
+            <i class="bi bi-grid-1x2-fill"></i>
+            Dashboard
+        </a>
+
+        <a href="/admin/users">
+            <i class="bi bi-people-fill"></i>
+            User Management
+        </a>
+
+        <a href="/admin/perfumes">
+            <i class="bi bi-droplet-fill"></i>
+            Perfume Management
+        </a>
+
+        <a href="/admin/gifts" class="active">
+            <i class="bi bi-gift-fill"></i>
+            Gift Management
+        </a>
+
+        <a href="/admin/orders">
+            <i class="bi bi-bag-check-fill"></i>
+            Order Management
+        </a>
+
+        <a href="/logout">
+            <i class="bi bi-box-arrow-left"></i>
+            Logout
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+    <div class="topbar">
+
+        <div class="page-heading">
+
+            <h2 th:text="${gift != null and gift.id != null ? 'Edit Gift' : 'Add New Gift'}">
+                Add New Gift
+            </h2>
+
+            <p>Manage your gifting collection and product details.</p>
+
+        </div>
+
+        <div class="admin-profile">
+
+            <i class="bi bi-person-circle"></i>
+
+            <span th:text="${adminName != null ? adminName : 'Administrator'}">
+                Administrator
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+
+        <h4 class="section-title">
+            <i class="bi bi-gift-fill me-2" style="color:#c99a58;"></i>
+            Gift Information
+        </h4>
+
+        <p class="section-description">
+            Enter the gift product information below.
+        </p>
+
+
+        <form th:action="@{/admin/gifts/save}"
+              method="post"
+              enctype="multipart/form-data"
+              th:object="${gift}">
+
+            <input type="hidden" th:field="*{id}">
+
+
+            <!-- BASIC DETAILS -->
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Gift Name <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{name}"
+                           placeholder="Enter gift name"
+                           required
+                           maxlength="150">
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Category <span class="required">*</span>
+                    </label>
+
+                    <select class="form-select"
+                            th:field="*{category}"
+                            required>
+
+                        <option value="">Select Category</option>
+
+                        <option value="jewellery">Jewellery</option>
+                        <option value="chocolates">Chocolates</option>
+                        <option value="wallets">Wallets</option>
+                        <option value="watches">Watches</option>
+                        <option value="bouquets">Bouquets</option>
+                        <option value="teddies">Teddies</option>
+                        <option value="giftsets">Gift Sets</option>
+                        <option value="keepsakes">Keepsakes</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Price (₹) <span class="required">*</span>
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           th:field="*{price}"
+                           placeholder="Enter price"
+                           min="1"
+                           step="0.01"
+                           required>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Available Stock <span class="required">*</span>
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           th:field="*{stock}"
+                           placeholder="Enter stock quantity"
+                           min="0"
+                           required>
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Description
+                    </label>
+
+                    <textarea class="form-control"
+                              th:field="*{description}"
+                              placeholder="Enter gift description..."
+                              maxlength="10000"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <hr class="form-divider">
+
+
+            <!-- IMAGE UPLOAD -->
+            <div class="row">
+
+                <div class="col-md-8">
+
+                    <label class="form-label">
+                        Gift Image
+                    </label>
+
+                    <input type="file"
+                           class="form-control"
+                           name="image"
+                           id="giftImage"
+                           accept="image/*">
+
+                    <small class="text-muted d-block mt-2"
+                           style="font-size:11px;">
+                        Select an image for your gift product.
+                    </small>
+
+                    <div class="image-preview" id="imagePreview">
+
+                        <img th:if="${gift != null and gift.imagePath != null and !#strings.isEmpty(gift.imagePath)}"
+                             th:src="${gift.imagePath}"
+                             id="previewImage"
+                             alt="Gift Preview">
+
+                        <i th:unless="${gift != null and gift.imagePath != null and !#strings.isEmpty(gift.imagePath)}"
+                           class="bi bi-image"
+                           id="previewIcon"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <hr class="form-divider">
+
+
+            <!-- BUTTONS -->
+            <div class="d-flex gap-3 flex-wrap">
+
+                <button type="submit" class="btn-gold">
+
+                    <i class="bi bi-check-circle me-1"></i>
+
+                    <span th:text="${gift != null and gift.id != null ? 'Update Gift' : 'Save Gift'}">
+                        Save Gift
+                    </span>
+
+                </button>
+
+                <a href="/admin/gifts" class="btn-cancel">
+
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Back to Gifts
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+<script>
+
+    const imageInput = document.getElementById("giftImage");
+
+    imageInput.addEventListener("change", function(event) {
+
+        const file = event.target.files[0];
+
+        if (!file) {
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image file.");
+            imageInput.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            let preview = document.getElementById("previewImage");
+
+            const icon = document.getElementById("previewIcon");
+
+            if (!preview) {
+
+                preview = document.createElement("img");
+
+                preview.id = "previewImage";
+                preview.alt = "Gift Preview";
+
+                document.getElementById("imagePreview").appendChild(preview);
+
+            }
+
+            if (icon) {
+                icon.style.display = "none";
+            }
+
+            preview.src = e.target.result;
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+</script>
+
+    <script th:src="@{/js/admin-common.js(v=20261104)}"></script>
+</body>
+</html>

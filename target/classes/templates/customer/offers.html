@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Special Offers | Perfume & Gifting Hub</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* =====================================================
+           GENERAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #4A2929;
+            min-height: 100vh;
+            background:
+                linear-gradient(
+                    rgba(255,250,246,0.84),
+                    rgba(255,244,238,0.91)
+                ),
+                url('/images/login-page.png')
+                center center / cover fixed no-repeat;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* =====================================================
+           DASHBOARD STYLE NAVBAR
+        ===================================================== */
+
+        .navbar-custom {
+            background: rgba(255,250,246,0.96);
+            border-bottom: 1px solid rgba(184,111,111,0.20);
+            padding: 13px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 4px 18px rgba(90,50,40,0.07);
+        }
+
+        .navbar-custom .container {
+            max-width: 1380px;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            color: #7C4141 !important;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .logo:hover {
+            color: #B86F6F !important;
+        }
+
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            white-space: nowrap;
+        }
+
+        .navbar-custom .nav-link {
+            color: #654C46 !important;
+            margin: 0 !important;
+            padding: 7px 9px !important;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.2;
+            text-decoration: none;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: #B86F6F !important;
+        }
+
+        .navbar-custom .nav-link.active {
+            font-weight: 600;
+        }
+
+        .navbar-custom .nav-icon {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #A66A63;
+            font-size: 20px;
+            margin-left: 3px;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .navbar-custom .nav-icon:hover {
+            color: #7C4141;
+            background: rgba(184,111,111,0.10);
+            transform: translateY(-2px);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            min-width: 17px;
+            height: 17px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            color: white;
+            background: #C94F5A;
+            border-radius: 50%;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .notification-badge.show {
+            display: flex;
+        }
+
+        .notification-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .navbar-toggler {
+            border: 1px solid rgba(184,111,111,0.30);
+            padding: 5px 9px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(184,111,111,0.12);
+        }
+
+        /* =====================================================
+           NOTIFICATION DROPDOWN
+        ===================================================== */
+
+        .notification-panel {
+            position: absolute;
+            top: 42px;
+            right: -95px;
+            width: 330px;
+            max-width: calc(100vw - 25px);
+            display: none;
+            padding: 17px;
+            background: rgba(255,250,246,0.99);
+            border: 1px solid rgba(184,111,111,0.25);
+            border-radius: 15px;
+            box-shadow: 0 12px 35px rgba(90,50,40,0.16);
+            z-index: 1500;
+        }
+
+        .notification-panel.open {
+            display: block;
+        }
+
+        .notification-panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(184,111,111,0.16);
+        }
+
+        .notification-panel-heading h5 {
+            margin: 0;
+            font-family: 'Cinzel', serif;
+            color: #5A3535;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .notification-summary {
+            color: #A66A63;
+            font-size: 10px;
+        }
+
+        .notification-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 13px 4px;
+            border-bottom: 1px solid rgba(184,111,111,0.10);
+        }
+
+        .notification-item.unread {
+            background: rgba(248,225,219,0.40);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 8px;
+        }
+
+        .notification-icon {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A66A63;
+            background: rgba(184,111,111,0.12);
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content strong {
+            display: block;
+            color: #5A3535;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .notification-content p {
+            color: #806B66;
+            font-size: 10px;
+            line-height: 1.7;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .mark-read-btn {
+            margin-top: 7px;
+            padding: 5px 9px;
+            color: #7C4141;
+            background: white;
+            border: 1px solid rgba(184,111,111,0.25);
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .notification-empty {
+            padding: 23px 8px;
+            color: #806B66;
+            font-size: 11px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .notification-empty i {
+            display: block;
+            margin-bottom: 8px;
+            color: #B86F6F;
+            font-size: 25px;
+        }
+
+        /* =====================================================
+           HERO INTRODUCTION
+        ===================================================== */
+
+        .offer-hero {
+            padding: 45px 15px 26px;
+            text-align: center;
+        }
+
+        .offer-mini {
+            color: #B88945;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .offer-mini i {
+            margin-right: 6px;
+        }
+
+        .offer-hero h1 {
+            font-family: 'Cinzel', serif;
+            color: #5A3535;
+            font-size: 37px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .offer-hero h1 span {
+            color: #B86F6F;
+        }
+
+        .offer-hero p {
+            color: #806B66;
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* =====================================================
+           MAIN OFFER BANNER
+        ===================================================== */
+
+        .offer-banner-section {
+            padding: 10px 0 30px;
+        }
+
+        .offer-banner {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 330px;
+            display: flex;
+            align-items: center;
+            border-radius: 20px;
+            border: 1px solid rgba(201,164,92,0.28);
+            box-shadow: 0 14px 35px rgba(90,50,40,0.10);
+            background: linear-gradient(135deg,#FFF7F1,#F7E3DB);
+        }
+
+        .offer-banner-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+        }
+
+        .offer-banner-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                90deg,
+                rgba(255,250,246,0.97) 0%,
+                rgba(255,247,242,0.93) 30%,
+                rgba(255,247,242,0.76) 45%,
+                rgba(255,247,242,0.14) 75%,
+                rgba(255,247,242,0.02) 100%
+            );
+        }
+
+        .offer-banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 570px;
+            padding: 42px 45px;
+        }
+
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 17px;
+            padding: 7px 13px;
+            color: #986E38;
+            background: rgba(255,255,255,0.77);
+            border: 1px solid rgba(184,137,69,0.30);
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .offer-banner-content h2 {
+            font-family: 'Cinzel', serif;
+            color: #5A3535;
+            font-size: 33px;
+            line-height: 1.4;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .offer-banner-content h2 span {
+            color: #B86F6F;
+        }
+
+        .offer-banner-content p {
+            color: #806B66;
+            font-size: 12px;
+            line-height: 1.9;
+            max-width: 420px;
+            margin-bottom: 22px;
+        }
+
+        .offer-banner-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .offer-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 21px;
+            color: white;
+            background: linear-gradient(135deg,#B86F6F,#D49A91);
+            border: 1px solid #B86F6F;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 7px 20px rgba(184,111,111,0.18);
+            transition: 0.3s;
+        }
+
+        .offer-btn-primary:hover {
+            color: white;
+            background: #9E5959;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 23px rgba(184,111,111,0.24);
+        }
+
+        .offer-btn-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 19px;
+            color: #7C4141;
+            background: rgba(255,255,255,0.84);
+            border: 1px solid rgba(184,111,111,0.27);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .offer-btn-light:hover {
+            color: #7C4141;
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* =====================================================
+           BENEFITS
+        ===================================================== */
+
+        .offer-benefits {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 15px;
+            margin-top: 24px;
+            margin-bottom: 42px;
+        }
+
+        .benefit-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 18px;
+            background: rgba(255,255,255,0.87);
+            border: 1px solid rgba(201,164,92,0.20);
+            border-radius: 15px;
+            box-shadow: 0 6px 19px rgba(90,50,40,0.045);
+            transition: 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(184,111,111,0.30);
+            box-shadow: 0 10px 25px rgba(90,50,40,0.07);
+        }
+
+        .benefit-icon {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A66A63;
+            background: linear-gradient(
+                135deg,
+                rgba(184,111,111,0.14),
+                rgba(201,164,92,0.12)
+            );
+            border-radius: 13px;
+            font-size: 20px;
+        }
+
+        .benefit-card h6 {
+            color: #5A3535;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .benefit-card p {
+            color: #8B7770;
+            font-size: 10px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* =====================================================
+           OFFERS SECTION
+        ===================================================== */
+
+        .offers-section {
+            padding: 0 0 25px;
+            scroll-margin-top: 100px;
+        }
+
+        .offers-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .offers-heading .mini-title {
+            display: block;
+            margin-bottom: 8px;
+            color: #B88945;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+        }
+
+        .offers-heading h2 {
+            font-family: 'Cinzel', serif;
+            color: #5A3535;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .offers-heading h2 span {
+            color: #B86F6F;
+        }
+
+        .offers-heading p {
+            color: #806B66;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* =====================================================
+           OFFER CARDS GRID
+        ===================================================== */
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 22px;
+        }
+
+        .offer-card {
+            overflow: hidden;
+            background: rgba(255,255,255,0.94);
+            border: 1px solid rgba(184,111,111,0.17);
+            border-radius: 19px;
+            box-shadow: 0 9px 28px rgba(90,50,40,0.06);
+            transition: 0.35s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(184,111,111,0.35);
+            box-shadow: 0 15px 33px rgba(90,50,40,0.11);
+        }
+
+        .offer-image-wrap {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+            background: linear-gradient(135deg,#F9EDE8,#F4DCD4);
+        }
+
+        .offer-product-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .offer-card:hover .offer-product-image {
+            transform: scale(1.05);
+        }
+
+        .offer-image-fallback {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg,#F9EDE8,#EED4CD);
+        }
+
+        .offer-image-fallback::before {
+            content: "";
+            position: absolute;
+            width: 165px;
+            height: 165px;
+            border: 1px solid rgba(184,111,111,0.27);
+            border-radius: 50%;
+        }
+
+        .offer-image-fallback::after {
+            content: "";
+            position: absolute;
+            width: 125px;
+            height: 125px;
+            border: 1px solid rgba(201,164,92,0.38);
+            border-radius: 50%;
+        }
+
+        .offer-image-fallback i {
+            position: relative;
+            z-index: 1;
+            width: 76px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A66A63;
+            background: rgba(255,255,255,0.76);
+            border: 1px solid rgba(184,111,111,0.18);
+            border-radius: 23px;
+            box-shadow: 0 9px 25px rgba(90,50,40,0.08);
+            font-size: 36px;
+        }
+
+        .offer-label {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 7px 11px;
+            color: #7C4141;
+            background: rgba(255,250,246,0.94);
+            border: 1px solid rgba(201,164,92,0.24);
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .discount-badge {
+            position: absolute;
+            right: 13px;
+            bottom: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 13px;
+            color: #7C4141;
+            background: rgba(255,250,246,0.97);
+            border: 1px solid rgba(184,111,111,0.24);
+            border-radius: 9px;
+            box-shadow: 0 4px 13px rgba(90,50,40,0.10);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .offer-card-body {
+            padding: 21px;
+        }
+
+        .offer-category {
+            color: #B88945;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .offer-card-body h3 {
+            color: #5A3535;
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .offer-description {
+            min-height: 54px;
+            color: #806B66;
+            font-size: 11px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        /* =====================================================
+           COUPON
+        ===================================================== */
+
+        .coupon-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px;
+            margin-bottom: 17px;
+            background: rgba(248,229,223,0.47);
+            border: 1px dashed rgba(184,111,111,0.44);
+            border-radius: 10px;
+        }
+
+        .coupon-info {
+            min-width: 0;
+        }
+
+        .coupon-info small {
+            display: block;
+            color: #8B7770;
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .coupon-code {
+            display: block;
+            color: #7C4141;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            overflow-wrap: anywhere;
+        }
+
+        .copy-code-btn {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 10px;
+            color: #7C4141;
+            background: white;
+            border: 1px solid rgba(184,111,111,0.26);
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .copy-code-btn:hover {
+            color: white;
+            background: #B86F6F;
+            border-color: #B86F6F;
+        }
+
+        /* =====================================================
+           CARD BUTTONS
+        ===================================================== */
+
+        .offer-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .shop-offer-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 10px 12px;
+            color: white;
+            background: linear-gradient(135deg,#B86F6F,#D49A91);
+            border: 1px solid #B86F6F;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .shop-offer-btn:hover {
+            color: white;
+            background: #9E5959;
+            transform: translateY(-2px);
+        }
+
+        .save-offer-btn {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #A66A63;
+            background: white;
+            border: 1px solid rgba(184,111,111,0.26);
+            border-radius: 8px;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .save-offer-btn:hover,
+        .save-offer-btn.saved {
+            color: #B85A70;
+            background: #FFF0F2;
+            border-color: #D8A0AB;
+        }
+
+        /* =====================================================
+           NO OFFERS
+        ===================================================== */
+
+        .no-offers {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: rgba(255,255,255,0.88);
+            border: 1px solid rgba(184,111,111,0.18);
+            border-radius: 18px;
+            padding: 40px 20px;
+            color: #806B66;
+        }
+
+        .no-offers i {
+            display: block;
+            font-size: 37px;
+            color: #B86F6F;
+            margin-bottom: 12px;
+        }
+
+        .no-offers h4 {
+            font-family: 'Cinzel', serif;
+            color: #5A3535;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .no-offers p {
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* =====================================================
+           BOTTOM PROMOTIONAL SECTION
+        ===================================================== */
+
+        .closing-section {
+            padding: 28px 0 50px;
+        }
+
+        .closing-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            padding: 30px 35px;
+            color: #fff9f4;
+            background: linear-gradient(135deg,#7C4141,#B86F6F);
+            border: 1px solid rgba(201,164,92,0.33);
+            border-radius: 19px;
+            box-shadow: 0 12px 30px rgba(90,50,40,0.13);
+        }
+
+        .closing-content {
+            max-width: 650px;
+        }
+
+        .closing-mini {
+            color: #F1D9B4;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .closing-box h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 7px;
+        }
+
+        .closing-box p {
+            color: rgba(255,249,244,0.87);
+            font-size: 11px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .closing-btn {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 20px;
+            color: #7C4141;
+            background: #FFF6EE;
+            border: 1px solid rgba(255,255,255,0.65);
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .closing-btn:hover {
+            color: #7C4141;
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* =====================================================
+           TOAST MESSAGE
+        ===================================================== */
+
+        .offer-toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: calc(100vw - 30px);
+            padding: 13px 17px;
+            color: white;
+            background: #7C4141;
+            border: 1px solid rgba(201,164,92,0.35);
+            border-radius: 10px;
+            box-shadow: 0 10px 28px rgba(90,50,40,0.20);
+            font-size: 11px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: 0.3s;
+        }
+
+        .offer-toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .offer-toast i {
+            color: #F1D9B4;
+            font-size: 18px;
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+            background: rgba(250,239,233,0.96);
+            border-top: 1px solid rgba(201,164,92,0.22);
+            padding: 30px 0;
+            text-align: center;
+            color: #8B7770;
+            font-size: 12px;
+            box-shadow: 0 -5px 20px rgba(90,50,40,0.04);
+        }
+
+        .footer i {
+            color: #B86F6F;
+            margin: 0 5px;
+        }
+
+        /* =====================================================
+           RESPONSIVE DESIGN
+        ===================================================== */
+
+        @media(max-width: 1000px) {
+
+            .offers-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .offer-banner-content {
+                max-width: 500px;
+                padding: 35px;
+            }
+
+            .offer-banner-content h2 {
+                font-size: 29px;
+            }
+
+            .offer-benefits {
+                gap: 10px;
+            }
+
+            .benefit-card {
+                padding: 13px;
+            }
+
+            .benefit-icon {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media(max-width: 991px) {
+
+            .navbar-nav {
+                align-items: flex-start;
+                padding-top: 12px;
+                gap: 4px;
+            }
+
+            .navbar-custom .nav-link {
+                padding: 9px 5px !important;
+            }
+
+            .navbar-custom .nav-icon {
+                margin: 5px 0;
+            }
+
+            .notification-panel {
+                left: 0;
+                right: auto;
+            }
+        }
+
+        @media(max-width: 768px) {
+
+            body {
+                background-attachment: scroll;
+            }
+
+            .offer-hero {
+                padding: 40px 18px 23px;
+            }
+
+            .offer-hero h1 {
+                font-size: 30px;
+            }
+
+            .offer-hero p {
+                font-size: 12px;
+            }
+
+            .offer-banner {
+                min-height: 330px;
+            }
+
+            .offer-banner-image {
+                object-position: 62% center;
+            }
+
+            .offer-banner-overlay {
+                background: linear-gradient(
+                    90deg,
+                    rgba(255,250,246,0.96) 0%,
+                    rgba(255,247,242,0.91) 55%,
+                    rgba(255,247,242,0.49) 100%
+                );
+            }
+
+            .offer-banner-content {
+                padding: 28px 23px;
+            }
+
+            .offer-banner-content h2 {
+                font-size: 27px;
+            }
+
+            .offer-banner-content p {
+                font-size: 11px;
+            }
+
+            .offer-benefits {
+                grid-template-columns: 1fr;
+                gap: 11px;
+                margin-bottom: 32px;
+            }
+
+            .benefit-card {
+                padding: 15px;
+            }
+
+            .offers-heading h2 {
+                font-size: 25px;
+            }
+
+            .offers-heading p {
+                font-size: 11px;
+            }
+
+            .closing-box {
+                padding: 24px 21px;
+            }
+
+            .closing-box h3 {
+                font-size: 20px;
+            }
+        }
+
+        @media(max-width: 500px) {
+
+            .logo {
+                font-size: 17px;
+                letter-spacing: 0.4px;
+            }
+
+            .navbar-custom {
+                padding: 11px 0;
+            }
+
+            .notification-panel {
+                right: -80px;
+            }
+
+            .offer-hero {
+                padding-top: 35px;
+            }
+
+            .offer-hero h1 {
+                font-size: 25px;
+            }
+
+            .offer-mini {
+                font-size: 10px;
+                letter-spacing: 1.8px;
+            }
+
+            .offer-banner {
+                min-height: 355px;
+                align-items: flex-start;
+            }
+
+            .offer-banner-content {
+                padding: 26px 19px;
+            }
+
+            .offer-banner-content h2 {
+                font-size: 24px;
+            }
+
+            .offer-banner-content p {
+                font-size: 10px;
+            }
+
+            .offer-banner-buttons {
+                gap: 8px;
+            }
+
+            .offer-btn-primary,
+            .offer-btn-light {
+                padding: 10px 12px;
+                font-size: 10px;
+            }
+
+            .offers-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .offer-image-wrap {
+                height: 215px;
+            }
+
+            .offer-card-body {
+                padding: 18px;
+            }
+
+            .offer-card-body h3 {
+                font-size: 17px;
+            }
+
+            .closing-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .closing-btn {
+                width: 100%;
+            }
+
+            .footer {
+                font-size: 10px;
+                line-height: 1.9;
+            }
+
+            .offer-toast {
+                right: 12px;
+                bottom: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================================
+         DASHBOARD STYLE NAVBAR
+    ===================================================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+
+        <div class="container">
+
+            <a class="navbar-brand logo" th:href="@{/dashboard}">
+                Perfume & Gifting Hub
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <i class="bi bi-list" style="color:#A66A63;font-size:25px;"></i>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/dashboard}">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/perfumes}">Perfumes</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/mood-finder}">Mood Finder</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" th:href="@{/allergy-preferences}">Allergy Checker</a>
+                    </li>
+ 					<li class="nav-item">
+                        <a class="nav-link" th:href="@{/gifting-collection}">Gift </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/budget-gifts}">Budget Gifts</a>
+                    </li>
+                   
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/offers}">Offers</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/contact}">Contact</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/custom-hamper}">Custom Hamper</a>
+                    </li>
+					  <li class="nav-item">
+                    <a class="nav-icon"
+                       th:href="@{/wishlist}"
+                       title="Wishlist">
+
+                        <i class="bi bi-heart-fill"></i>
+
+                    </a>
+                </li>
+                    <!-- CART -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-icon"
+                            th:href="@{/cart}"
+                            aria-label="Shopping cart"
+                            title="Shopping Cart">
+
+                            <i class="bi bi-bag-heart-fill"></i>
+
+                        </a>
+
+                    </li>
+                     <li class="nav-item">
+                    <a class="nav-icon"
+                       th:href="@{/profile}"
+                       title="Profile">
+
+                        <i class="bi bi-person-circle"></i>
+
+                    </a>
+                </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- =====================================================
+         HERO INTRODUCTION
+    ===================================================== -->
+
+    <section class="offer-hero">
+
+        <div class="offer-mini">
+            <i class="bi bi-stars"></i>
+            Special Offers Just for You
+        </div>
+
+        <h1>
+            Make Every Moment
+            <span>Extra Special</span>
+        </h1>
+
+        <p>
+            Discover beautiful deals on your favourite perfumes and thoughtful
+            gifts. Find something lovely for every occasion without missing
+            out on special savings.
+        </p>
+
+    </section>
+
+    <!-- =====================================================
+         OFFER BANNER
+    ===================================================== -->
+
+    <section class="offer-banner-section">
+
+        <div class="container">
+
+            <div class="offer-banner">
+
+                <img
+                    src="/images/offer.png"
+                    alt="Special perfume and gifting offers"
+                    class="offer-banner-image"
+                    onerror="this.style.display='none';">
+
+                <div class="offer-banner-overlay"></div>
+
+                <div class="offer-banner-content">
+
+                    <div class="banner-tag">
+                        <i class="bi bi-stars"></i>
+                        EXCLUSIVE COLLECTION
+                    </div>
+
+                    <h2>
+                        Beautiful Gifts.
+                        <br>
+                        <span>Lovely Savings.</span>
+                    </h2>
+
+                    <p>
+                        From signature fragrances to thoughtful gifting,
+                        discover special offers made to make every celebration
+                        a little more beautiful.
+                    </p>
+
+                    <div class="offer-banner-buttons">
+
+                        <a href="#allOffers" class="offer-btn-primary">
+                            Explore Offers
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                        <a th:href="@{/budget-gifts}" class="offer-btn-light">
+                            <i class="bi bi-gift"></i>
+                            Shop Gifts
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+         BENEFITS
+    ===================================================== -->
+
+    <section class="container">
+
+        <div class="offer-benefits">
+
+            <div class="benefit-card">
+
+                <div class="benefit-icon">
+                    <i class="bi bi-droplet-half"></i>
+                </div>
+
+                <div>
+                    <h6>Fragrance Favourites</h6>
+                    <p>Discover scents for your special moments.</p>
+                </div>
+
+            </div>
+
+            <div class="benefit-card">
+
+                <div class="benefit-icon">
+                    <i class="bi bi-gift"></i>
+                </div>
+
+                <div>
+                    <h6>Thoughtful Gifting</h6>
+                    <p>Find beautiful gifts for your loved ones.</p>
+                </div>
+
+            </div>
+
+            <div class="benefit-card">
+
+                <div class="benefit-icon">
+                    <i class="bi bi-heart"></i>
+                </div>
+
+                <div>
+                    <h6>Special Moments</h6>
+                    <p>Make birthdays and celebrations memorable.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+         OFFERS CARDS
+    ===================================================== -->
+
+    <section class="offers-section" id="allOffers">
+
+        <div class="container">
+
+            <div class="offers-heading">
+
+                <span class="mini-title">
+                    A LITTLE SOMETHING EXTRA
+                </span>
+
+                <h2>
+                    Explore Our
+                    <span>Special Offers</span>
+                </h2>
+
+                <p>
+                    Find your favourite fragrance, choose a thoughtful gift
+                    and make every occasion more special.
+                </p>
+
+            </div>
+
+            <div class="offers-grid" id="offersGrid">
+
+                <article class="offer-card">
+
+                    <div class="offer-image-wrap">
+
+                        <div class="offer-image-fallback">
+                            <i class="bi bi-droplet-half"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="offer-card-body">
+
+                        <h3>Loading Special Offers...</h3>
+
+                        <p class="offer-description">
+                            Please wait while we load offers for you.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+         CLOSING BANNER
+    ===================================================== -->
+
+    <section class="closing-section">
+
+        <div class="container">
+
+            <div class="closing-box">
+
+                <div class="closing-content">
+
+                    <div class="closing-mini">
+                        A GIFT FOR EVERY OCCASION
+                    </div>
+
+                    <h3>
+                        Make Someone Feel Special Today
+                    </h3>
+
+                    <p>
+                        Explore thoughtful gifts, beautiful fragrances
+                        and personalized hampers created for special moments.
+                    </p>
+
+                </div>
+
+                <a th:href="@{/custom-hamper}" class="closing-btn">
+                    Customize Your Gift
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            © 2026 Perfume & Gifting Hub
+
+            <i class="bi bi-heart-fill"></i>
+
+            Luxury Fragrances & Beautiful Gifts
+
+        </div>
+
+    </footer>
+
+    <!-- =====================================================
+         TOAST
+    ===================================================== -->
+
+    <div class="offer-toast" id="offerToast">
+
+        <i class="bi bi-check-circle-fill"></i>
+
+        <span id="offerToastText">
+            Done!
+        </span>
+
+    </div>
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* =====================================================
+           DEFAULT OFFERS
+        ===================================================== */
+
+        const defaultOffers = [
+
+            {
+                id: "static-perfume",
+                title: "Perfume Special",
+                description:
+                    "Discover beautiful fragrances and treat yourself to a scent you will love.",
+                displayText: "10% OFF",
+                offerCode: "PERFUME10",
+                imagePath: "",
+                targetUrl: "/perfumes",
+                icon: "bi-droplet-half",
+                label: "FRAGRANCE SPECIAL"
+            },
+
+            {
+                id: "static-gift",
+                title: "Gift Bundle",
+                description:
+                    "Explore thoughtful gifting options and make your loved ones feel truly special.",
+                displayText: "From ₹999",
+                offerCode: "",
+                imagePath: "",
+                targetUrl: "/budget-gifts",
+                icon: "bi-gift",
+                label: "THOUGHTFUL GIFTING"
+            },
+
+            {
+                id: "static-custom",
+                title: "Custom Gifting",
+                description:
+                    "Create a memorable gift for birthdays, celebrations and your special occasions.",
+                displayText: "Make It Yours",
+                offerCode: "",
+                imagePath: "",
+                targetUrl: "/custom-hamper",
+                icon: "bi-heart",
+                label: "MADE WITH LOVE"
+            }
+
+        ];
+
+        /* =====================================================
+           HELPER FUNCTIONS
+        ===================================================== */
+
+        function escapeHtml(value) {
+
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+        function safeTargetUrl(value) {
+
+            const allowedPaths = [
+                "/dashboard",
+                "/perfumes",
+                "/mood-finder",
+                "/budget-gifts",
+                "/gifting-collection",
+                "/custom-hamper",
+                "/offers",
+                "/cart"
+            ];
+
+            if (
+                typeof value === "string" &&
+                allowedPaths.includes(value)
+            ) {
+                return value;
+            }
+
+            return "/perfumes";
+
+        }
+
+        let toastTimer = null;
+
+        function showOfferToast(message) {
+
+            const toast = document.getElementById("offerToast");
+            const text = document.getElementById("offerToastText");
+
+            text.textContent = message;
+
+            toast.classList.add("show");
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(function () {
+                toast.classList.remove("show");
+            }, 2600);
+
+        }
+
+        /* =====================================================
+           COPY COUPON CODE
+        ===================================================== */
+
+        async function copyOfferCode(button) {
+
+            const code = button.dataset.code;
+
+            if (!code) {
+                showOfferToast("No coupon code is available for this offer.");
+                return;
+            }
+
+            try {
+
+                await navigator.clipboard.writeText(code);
+
+                showOfferToast("Coupon code " + code + " copied!");
+
+            } catch (error) {
+
+                const textArea = document.createElement("textarea");
+
+                textArea.value = code;
+                textArea.style.position = "fixed";
+                textArea.style.opacity = "0";
+
+                document.body.appendChild(textArea);
+
+                textArea.select();
+
+                try {
+
+                    document.execCommand("copy");
+
+                    showOfferToast("Coupon code " + code + " copied!");
+
+                } catch (copyError) {
+
+                    showOfferToast("Your coupon code is " + code);
+
+                }
+
+                textArea.remove();
+
+            }
+
+        }
+
+        /* =====================================================
+           SAVE OFFER
+        ===================================================== */
+
+        function toggleSavedOffer(button, offerId) {
+
+            let savedOffers = [];
+
+            try {
+
+                savedOffers = JSON.parse(
+                    localStorage.getItem("savedOffers") || "[]"
+                );
+
+                if (!Array.isArray(savedOffers)) {
+                    savedOffers = [];
+                }
+
+            } catch (error) {
+                savedOffers = [];
+            }
+
+            const index = savedOffers.indexOf(String(offerId));
+
+            if (index >= 0) {
+
+                savedOffers.splice(index, 1);
+
+                button.classList.remove("saved");
+
+                button.innerHTML = '<i class="bi bi-heart"></i>';
+
+                showOfferToast("Offer removed from saved offers.");
+
+            } else {
+
+                savedOffers.push(String(offerId));
+
+                button.classList.add("saved");
+
+                button.innerHTML = '<i class="bi bi-heart-fill"></i>';
+
+                showOfferToast("Offer saved successfully!");
+
+            }
+
+            localStorage.setItem(
+                "savedOffers",
+                JSON.stringify(savedOffers)
+            );
+
+        }
+
+        function restoreSavedOffers() {
+
+            let savedOffers = [];
+
+            try {
+
+                savedOffers = JSON.parse(
+                    localStorage.getItem("savedOffers") || "[]"
+                );
+
+                if (!Array.isArray(savedOffers)) {
+                    savedOffers = [];
+                }
+
+            } catch (error) {
+                savedOffers = [];
+            }
+
+            document.querySelectorAll(".save-offer-btn")
+                .forEach(function (button) {
+
+                    const offerId = button.dataset.offerId;
+
+                    if (
+                        offerId &&
+                        savedOffers.includes(String(offerId))
+                    ) {
+
+                        button.classList.add("saved");
+
+                        button.innerHTML =
+                            '<i class="bi bi-heart-fill"></i>';
+
+                    }
+
+                });
+
+        }
+
+        /* =====================================================
+           RENDER OFFER CARD
+        ===================================================== */
+
+        function renderOfferCard(offer) {
+
+            const id = String(offer.id ?? "offer");
+
+            const title = escapeHtml(
+                offer.title || "Special Offer"
+            );
+
+            const description = escapeHtml(
+                offer.description ||
+                "Discover a special deal selected for you."
+            );
+
+            const displayText = escapeHtml(
+                offer.displayText || "Special Offer"
+            );
+
+            const offerCode = escapeHtml(
+                offer.offerCode || ""
+            );
+
+            const label = escapeHtml(
+                offer.label || "SPECIAL OFFER"
+            );
+
+            const targetUrl = safeTargetUrl(
+                offer.targetUrl
+            );
+
+            const icon = escapeHtml(
+                offer.icon || "bi-gift"
+            );
+
+            let imageHtml = `
+
+                <div class="offer-image-fallback">
+                    <i class="bi ${icon}"></i>
+                </div>
+
+            `;
+
+            if (
+                typeof offer.imagePath === "string" &&
+                offer.imagePath.trim() !== ""
+            ) {
+
+                const imagePath = escapeHtml(
+                    offer.imagePath
+                );
+
+                imageHtml = `
+
+                    <img
+                        src="${imagePath}"
+                        alt="${title}"
+                        class="offer-product-image"
+                        loading="lazy"
+                        onerror="this.style.display='none';">
+
+                `;
+
+            }
+
+            let couponHtml;
+
+            if (offer.offerCode) {
+
+                couponHtml = `
+
+                    <div class="coupon-box">
+
+                        <div class="coupon-info">
+
+                            <small>OFFER CODE</small>
+
+                            <span class="coupon-code">
+                                ${offerCode}
+                            </span>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="copy-code-btn"
+                            data-code="${offerCode}"
+                            onclick="copyOfferCode(this)">
+
+                            <i class="bi bi-copy"></i>
+                            Copy
+
+                        </button>
+
+                    </div>
+
+                `;
+
+            } else {
+
+                couponHtml = `
+
+                    <div class="coupon-box">
+
+                        <div class="coupon-info">
+
+                            <small>SPECIAL DEAL</small>
+
+                            <span class="coupon-code">
+                                ${displayText}
+                            </span>
+
+                        </div>
+
+                        <i
+                            class="bi bi-stars"
+                            style="font-size:20px;color:#B88945;">
+                        </i>
+
+                    </div>
+
+                `;
+
+            }
+
+            const safeId = escapeHtml(id);
+
+            return `
+
+                <article class="offer-card">
+
+                    <div class="offer-image-wrap">
+
+                        ${imageHtml}
+
+                        <span class="offer-label">
+                            ${label}
+                        </span>
+
+                        <span class="discount-badge">
+                            <i class="bi bi-stars"></i>
+                            ${displayText}
+                        </span>
+
+                    </div>
+
+                    <div class="offer-card-body">
+
+                        <div class="offer-category">
+                            EXCLUSIVE FOR YOU
+                        </div>
+
+                        <h3>
+                            ${title}
+                        </h3>
+
+                        <p class="offer-description">
+                            ${description}
+                        </p>
+
+                        ${couponHtml}
+
+                        <div class="offer-card-actions">
+
+                            <a
+                                href="${targetUrl}"
+                                class="shop-offer-btn">
+
+                                Explore Offer
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                            <button
+                                type="button"
+                                class="save-offer-btn"
+                                data-offer-id="${safeId}"
+                                aria-label="Save offer"
+                                onclick="toggleSavedOffer(this, this.dataset.offerId)">
+
+                                <i class="bi bi-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }
+
+        /* =====================================================
+           LOAD OFFERS FROM ADMIN DATABASE
+        ===================================================== */
+
+        async function loadCustomerOffers() {
+
+            const offersGrid = document.getElementById("offersGrid");
+
+            try {
+
+                const response = await fetch(
+                    "/api/customer-offers",
+                    {
+                        method: "GET",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load offers from server.");
+                }
+
+                const data = await response.json();
+
+                const databaseOffers = Array.isArray(data)
+                    ? data
+                    : Array.isArray(data.offers)
+                        ? data.offers
+                        : [];
+
+                const activeOffers = databaseOffers.filter(
+                    function (offer) {
+
+                        return offer.active !== false &&
+                               offer.active !== "false";
+
+                    }
+                );
+
+                if (activeOffers.length > 0) {
+
+                    offersGrid.innerHTML = activeOffers
+                        .map(function (offer) {
+                            return renderOfferCard(offer);
+                        })
+                        .join("");
+
+                } else {
+
+                    offersGrid.innerHTML = defaultOffers
+                        .map(function (offer) {
+                            return renderOfferCard(offer);
+                        })
+                        .join("");
+
+                }
+
+                restoreSavedOffers();
+
+            } catch (error) {
+
+                offersGrid.innerHTML = defaultOffers
+                    .map(function (offer) {
+                        return renderOfferCard(offer);
+                    })
+                    .join("");
+
+                restoreSavedOffers();
+
+                console.info(
+                    "Showing default offers because the API could not be reached."
+                );
+
+            }
+
+        }
+
+        /* =====================================================
+           NOTIFICATION DROPDOWN
+        ===================================================== */
+
+        const notificationButton =
+            document.getElementById("notificationButton");
+
+        const notificationPanel =
+            document.getElementById("notificationPanel");
+
+        // Notification dropdown is optional on this page.
+        if (notificationButton && notificationPanel) {
+
+            notificationButton.addEventListener("click", function (event) {
+                event.stopPropagation();
+                const isOpen = notificationPanel.classList.toggle("open");
+                notificationButton.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            notificationPanel.addEventListener("click", function (event) {
+                event.stopPropagation();
+            });
+
+            document.addEventListener("click", function () {
+                notificationPanel.classList.remove("open");
+                notificationButton.setAttribute("aria-expanded", "false");
+            });
+
+        }
+
+        /* =====================================================
+           LOAD CUSTOMER NOTIFICATIONS
+        ===================================================== */
+
+        function renderNotifications(notifications) {
+
+            const notificationList =
+                document.getElementById("notificationList");
+
+            if (
+                !Array.isArray(notifications) ||
+                notifications.length === 0
+            ) {
+
+                notificationList.innerHTML = `
+
+                    <div class="notification-empty">
+
+                        <i class="bi bi-bell"></i>
+
+                        You are all caught up!
+
+                        <br>
+
+                        New offer notifications will appear here.
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+            notificationList.innerHTML =
+
+                notifications.map(function (notification) {
+
+                    const id = Number(notification.id);
+
+                    const title = escapeHtml(
+                        notification.title || "New Offer"
+                    );
+
+                    const message = escapeHtml(
+                        notification.message ||
+                        "A special offer is available for you."
+                    );
+
+                    const isRead =
+                        notification.read === true ||
+                        notification.read === "true";
+
+                    return `
+
+                        <div class="notification-item ${isRead ? "" : "unread"}">
+
+                            <div class="notification-icon">
+                                <i class="bi bi-gift"></i>
+                            </div>
+
+                            <div class="notification-content">
+
+                                <strong>
+                                    ${title}
+                                </strong>
+
+                                <p>
+                                    ${message}
+                                </p>
+
+                                ${
+                                    !isRead
+                                    ? `
+
+                                        <button
+                                            type="button"
+                                            class="mark-read-btn"
+                                            onclick="markNotificationRead(${id})">
+
+                                            Mark as read
+
+                                        </button>
+
+                                    `
+                                    : ""
+                                }
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }).join("");
+
+        }
+
+        async function loadCustomerNotifications() {
+
+            try {
+
+                const response = await fetch(
+                    "/api/customer-notifications",
+                    {
+                        method: "GET",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    return;
+                }
+
+                const data = await response.json();
+
+                const unreadCount = Number(
+                    data.unreadCount || 0
+                );
+
+                const badge =
+                    document.getElementById("notificationBadge");
+
+                badge.textContent =
+                    unreadCount > 99
+                        ? "99+"
+                        : String(unreadCount);
+
+                badge.classList.toggle(
+                    "show",
+                    unreadCount > 0
+                );
+
+                document.getElementById(
+                    "notificationSummary"
+                ).textContent =
+                    unreadCount > 0
+                        ? unreadCount + " unread"
+                        : "All caught up";
+
+                renderNotifications(
+                    data.notifications || []
+                );
+
+            } catch (error) {
+
+                console.info(
+                    "Customer notifications are unavailable."
+                );
+
+            }
+
+        }
+
+        /* =====================================================
+           MARK NOTIFICATION AS READ
+        ===================================================== */
+
+        async function markNotificationRead(id) {
+
+            try {
+
+                const response = await fetch(
+                    "/api/customer-notifications/" +
+                    encodeURIComponent(id) +
+                    "/read",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+
+                    showOfferToast(
+                        "Unable to update this notification."
+                    );
+
+                    return;
+
+                }
+
+                await loadCustomerNotifications();
+
+                showOfferToast(
+                    "Notification marked as read."
+                );
+
+            } catch (error) {
+
+                showOfferToast(
+                    "Unable to update this notification."
+                );
+
+            }
+
+        }
+
+        /* =====================================================
+           INITIALIZE PAGE
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                loadCustomerOffers();
+
+                loadCustomerNotifications();
+
+                restoreSavedOffers();
+
+                setInterval(
+                    function () {
+                        loadCustomerNotifications();
+                    },
+                    30000
+                );
+
+            }
+        );
+
+    </script>
+
+    <!-- BOOTSTRAP JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

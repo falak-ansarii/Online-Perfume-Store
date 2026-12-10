@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Online Perfume & Gifting Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        :root {
+            --wine: #35171d;
+            --wine-dark: #241014;
+            --wine-light: #582a34;
+            --cream: #fff6ed;
+            --cream-dark: #f1dfd0;
+            --gold: #c99a58;
+            --gold-light: #e7c99a;
+            --text: #f7e9dc;
+            --muted: #c8aeb0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f8f2ee;
+            color: #332126;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 255px;
+            background: linear-gradient(180deg, var(--wine), var(--wine-dark));
+            color: var(--text);
+            padding: 27px 17px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 5px 0 25px rgba(36, 16, 20, 0.1);
+        }
+
+        .brand {
+            padding: 0 12px 26px;
+            border-bottom: 1px solid rgba(231, 201, 154, 0.2);
+            margin-bottom: 25px;
+        }
+
+        .brand h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 20px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            margin-top: 7px;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .menu-label {
+            color: #bd9ca2;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            padding: 0 12px;
+            margin: 23px 0 11px;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 13px;
+            margin: 5px 0;
+            color: #e8d6d3;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 12px;
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .side-link i {
+            font-size: 17px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .side-link.active,
+        .side-link:hover {
+            background: rgba(201, 154, 88, 0.17);
+            color: var(--gold-light);
+            transform: translateX(2px);
+        }
+
+        .sidebar-bottom {
+            border-top: 1px solid rgba(231, 201, 154, 0.18);
+            margin-top: 28px;
+            padding-top: 18px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 255px;
+            padding: 28px 32px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .topbar h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 27px;
+            color: var(--wine);
+            margin: 0 0 7px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #8c7074;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        .admin-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 30px;
+            box-shadow: 0 5px 20px rgba(53, 23, 29, 0.06);
+            border: 1px solid #f0e3dc;
+            font-size: 12px;
+        }
+
+        .admin-avatar {
+            height: 37px;
+            width: 37px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--wine);
+            color: var(--gold-light);
+            font-size: 17px;
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome-banner {
+            background: linear-gradient(120deg, #3b1921, #6b343e);
+            border-radius: 17px;
+            padding: 31px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 27px;
+            box-shadow: 0 12px 30px rgba(53, 23, 29, 0.08);
+        }
+
+        .welcome-banner::after {
+            content: '';
+            position: absolute;
+            height: 230px;
+            width: 230px;
+            right: -55px;
+            top: -100px;
+            border: 1px solid rgba(231, 201, 154, 0.24);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            height: 170px;
+            width: 170px;
+            right: -25px;
+            top: -70px;
+            border: 1px solid rgba(231, 201, 154, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .welcome-banner h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            color: var(--gold-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-banner p {
+            color: #e7d6d5;
+            font-size: 12px;
+            line-height: 1.9;
+            max-width: 650px;
+            position: relative;
+            z-index: 1;
+            margin: 10px 0 20px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #2f161b;
+            border: 1px solid var(--gold);
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            position: relative;
+            z-index: 1;
+            transition: 0.25s;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            color: #2f161b;
+            transform: translateY(-2px);
+        }
+
+        /* SECTION TITLE */
+
+        .section-title {
+            font-size: 17px;
+            color: var(--wine);
+            font-weight: 600;
+            margin-bottom: 17px;
+        }
+
+        /* STAT CARDS */
+
+        .stat-card {
+            height: 100%;
+            background: white;
+            border: 1px solid #f0e3dc;
+            padding: 23px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(53, 23, 29, 0.035);
+            transition: 0.25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(53, 23, 29, 0.07);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: #f5e8e2;
+            color: var(--wine);
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .stat-number {
+            font-size: 25px;
+            font-weight: 700;
+            color: var(--wine);
+            margin: 21px 0 4px;
+        }
+
+        .stat-label {
+            color: #8f7779;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .stat-link {
+            display: block;
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* MANAGEMENT CARDS */
+
+        .management-card {
+            background: white;
+            border: 1px solid #f0e3dc;
+            border-radius: 13px;
+            padding: 21px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: 0.25s;
+        }
+
+        .management-card:hover {
+            transform: translateY(-4px);
+            border-color: #e4c9a9;
+            box-shadow: 0 12px 25px rgba(53, 23, 29, 0.065);
+        }
+
+        .management-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 11px;
+            background: #f5e8e2;
+            color: var(--wine);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .management-card h6 {
+            color: var(--wine);
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .management-card p {
+            color: #927d7e;
+            font-size: 11px;
+            line-height: 1.8;
+            flex-grow: 1;
+            margin-bottom: 17px;
+        }
+
+        .management-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #8c4e59;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .management-link:hover {
+            color: var(--wine);
+            gap: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #a18a8b;
+            font-size: 10px;
+            border-top: 1px solid #eadbd5;
+            padding-top: 20px;
+            margin-top: 35px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+
+            .sidebar {
+                width: 220px;
+            }
+
+            .main-content {
+                margin-left: 220px;
+                padding: 25px 20px;
+            }
+
+        }
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 75px;
+                padding: 20px 10px;
+            }
+
+            .brand {
+                padding: 0 0 20px;
+                text-align: center;
+            }
+
+            .brand h4 {
+                font-size: 12px;
+            }
+
+            .brand small,
+            .side-link span,
+            .menu-label {
+                display: none;
+            }
+
+            .side-link {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .side-link i {
+                font-size: 21px;
+            }
+
+            .main-content {
+                margin-left: 75px;
+                padding: 23px 18px;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .main-content {
+                padding: 17px 12px;
+            }
+
+            .welcome-banner {
+                padding: 23px;
+            }
+
+            .welcome-banner h3 {
+                font-size: 21px;
+                line-height: 1.5;
+            }
+
+            .topbar h2 {
+                font-size: 23px;
+            }
+
+            .stat-card {
+                padding: 18px;
+            }
+
+            .management-card {
+                padding: 18px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <h4>
+            Perfume &<br>
+            Gifting Hub
+        </h4>
+
+        <small>ADMINISTRATION PANEL</small>
+
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <a th:href="@{/admin}" class="side-link active">
+        <i class="bi bi-grid-1x2"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a th:href="@{/admin/users}" class="side-link">
+        <i class="bi bi-people"></i>
+        <span>User Management</span>
+    </a>
+
+    <div class="menu-label">STORE MANAGEMENT</div>
+
+    <a th:href="@{/admin/perfumes}" class="side-link">
+        <i class="bi bi-droplet"></i>
+        <span>Perfume Management</span>
+    </a>
+
+    <a th:href="@{/admin/gifts}" class="side-link">
+        <i class="bi bi-gift"></i>
+        <span>Gift Management</span>
+    </a>
+
+    <a th:href="@{/admin/offers}" class="side-link">
+        <i class="bi bi-tags"></i>
+        <span>Offers Management</span>
+    </a>
+
+    <div class="menu-label">ORDERS & PAYMENTS</div>
+
+    <a th:href="@{/admin/orders}" class="side-link">
+        <i class="bi bi-box-seam"></i>
+        <span>Order Management</span>
+    </a>
+
+    <a th:href="@{/admin/track-orders}" class="side-link">
+        <i class="bi bi-geo-alt"></i>
+        <span>Track Orders</span>
+    </a>
+
+    <a th:href="@{/admin/payments}" class="side-link">
+        <i class="bi bi-credit-card"></i>
+        <span>Payment Management</span>
+    </a>
+
+    <a th:href="@{/admin/ingredients}" class="side-link">
+        <i class="bi bi-flask"></i>
+        <span>Ingredient Management</span>
+    </a>
+
+    <div class="sidebar-bottom">
+
+        <a th:href="@{/logout}" class="side-link">
+            <i class="bi bi-box-arrow-left"></i>
+            <span>Logout</span>
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>Admin Dashboard</h2>
+
+            <p class="subtitle">
+                Manage your Online Perfume & Gifting Hub.
+            </p>
+
+        </div>
+
+        <div class="admin-pill">
+
+            <div class="admin-avatar">
+                <i class="bi bi-person-fill-gear"></i>
+            </div>
+
+            <div>
+
+                <div class="fw-semibold"
+                     th:text="${adminName}">
+                    Admin
+                </div>
+
+                <small class="text-secondary">
+                    Administrator
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME BANNER -->
+
+    <section class="welcome-banner">
+
+        <h3>Welcome to Your Admin Panel</h3>
+
+        <p>
+            Manage customer accounts, perfume products, gifting
+            collections, orders, payments and ingredient information
+            from one place.
+        </p>
+
+        <a th:href="@{/admin/users}" class="btn-gold">
+            <i class="bi bi-people"></i>
+            Manage Customers
+        </a>
+
+        <a th:href="@{/admin/perfumes}" class="btn-gold ms-2">
+            <i class="bi bi-droplet-half"></i>
+            Manage Perfumes
+        </a>
+
+        <a th:href="@{/admin/orders}" class="btn-gold ms-2">
+            <i class="bi bi-box-seam"></i>
+            View Orders
+        </a>
+
+    </section>
+
+
+    <!-- OVERVIEW -->
+
+    <h5 class="section-title">
+        Overview
+    </h5>
+
+    <div class="row g-3 mb-4">
+
+        <!-- CUSTOMERS -->
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <a th:href="@{/admin/users}" class="stat-link">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Registered Customers
+                        </span>
+
+                        <div class="stat-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number"
+                         th:text="${totalUsers}">
+                        0
+                    </div>
+
+                    <div class="stat-label">
+                        Customer accounts in the database.
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- PERFUMES -->
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <a th:href="@{/admin/perfumes}" class="stat-link">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Perfume Management
+                        </span>
+
+                        <div class="stat-icon">
+                            <i class="bi bi-droplet-half"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number">
+                        <i class="bi bi-arrow-up-right-circle"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Click to manage perfume products.
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- ORDERS -->
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <a th:href="@{/admin/orders}" class="stat-link">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Order Management
+                        </span>
+
+                        <div class="stat-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number">
+                        <i class="bi bi-arrow-up-right-circle"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        View and manage customer orders.
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- PAYMENTS -->
+
+        <div class="col-12 col-sm-6 col-xl-3">
+
+            <a th:href="@{/admin/payments}" class="stat-link">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-label">
+                            Payment Management
+                        </span>
+
+                        <div class="stat-icon">
+                            <i class="bi bi-credit-card"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number">
+                        <i class="bi bi-arrow-up-right-circle"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        View and manage payment records.
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MANAGEMENT MODULES -->
+
+    <h5 class="section-title">
+        Management Modules
+    </h5>
+
+    <div class="row g-3">
+
+
+        <!-- USER MANAGEMENT -->
+
+        <div class="col-12 col-sm-6 col-xl-4">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <h6>User Management</h6>
+
+                <p>
+                    View customer records, manage customer accounts
+                    and update customer information.
+                </p>
+
+                <a th:href="@{/admin/users}"
+                   class="management-link">
+
+                    Open User Management
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PERFUME MANAGEMENT -->
+
+        <div class="col-12 col-sm-6 col-xl-4">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    <i class="bi bi-droplet-half"></i>
+                </div>
+
+                <h6>Perfume Management</h6>
+
+                <p>
+                    Add perfumes, upload product images, manage prices,
+                    categories, stock and product details.
+                </p>
+
+                <a th:href="@{/admin/perfumes}"
+                   class="management-link">
+
+                    Open Perfume Management
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- GIFT MANAGEMENT -->
+
+        <div class="col-12 col-sm-6 col-xl-4">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    <i class="bi bi-gift"></i>
+                </div>
+
+                <h6>Gift Management</h6>
+
+                <p>
+                    Add, edit and delete gifting products.
+                    Manage gift images, prices, categories and stock.
+                </p>
+
+                <a th:href="@{/admin/gifts}"
+                   class="management-link">
+
+                    Open Gift Management
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- OFFERS MANAGEMENT -->
+
+        <div class="col-12 col-sm-6 col-xl-4">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    <i class="bi bi-tags"></i>
+                </div>
+
+                <h6>Offers Management</h6>
+
+                <p>
+                    Create and manage promotional offers,
+                    discounts and special deals.
+                </p>
+
+                <a th:href="@{/admin/offers}"
+                   class="management-link">
+
+                    Open Offers Management
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDER MANAGEMENT -->
+
+        <div class="col-12 col-sm-6 col-xl-4">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+
+                <h6>Order Management</h6>
+
+                <p>
+                    View customer orders, check order details,
+                    update order status and manage deliveries.
+                </p>
+
+                <a th:href="@{/admin/orders}"
+                   class="management-link">
+
+                    Open Order Management
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- TRACK ORDERS -->
+
+        <div class="col-12 col-sm-6 col-xl-4">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    <i class="bi bi-geo-alt"></i>
+                </div>
+
+                <h6>Track Orders</h6>
+
+                <p>
+                    Track customer orders, monitor delivery progress
+                    and update shipping status from placed to delivered.
+                </p>
+
+                <a th:href="@{/admin/track-orders}"
+                   class="management-link">
+
+                    Open Order Tracking
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAYMENT MANAGEMENT -->
+
+        <div class="col-12 col-sm-6 col-xl-4">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    <i class="bi bi-credit-card"></i>
+                </div>
+
+                <h6>Payment Management</h6>
+
+                <p>
+                    View order payments, check payment methods
+                    and update payment status.
+                </p>
+
+                <a th:href="@{/admin/payments}"
+                   class="management-link">
+
+                    Open Payment Management
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- INGREDIENT MANAGEMENT -->
+
+        <div class="col-12 col-sm-6 col-xl-4">
+
+            <div class="management-card">
+
+                <div class="management-icon">
+                    <i class="bi bi-flask"></i>
+                </div>
+
+                <h6>Ingredient Management</h6>
+
+                <p>
+                    Add, edit and delete perfume ingredients,
+                    fragrance notes and allergen information.
+                </p>
+
+                <a th:href="@{/admin/ingredients}"
+                   class="management-link">
+
+                    Open Ingredient Management
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        Online Perfume & Gifting Hub &copy; 2026
+
+        <div class="mt-2">
+            Elegant Experiences. Thoughtful Gifting.
+        </div>
+
+    </div>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+</script>
+
+    <script th:src="@{/js/admin-common.js(v=20261103)}"></script>
+</body>
+</html>

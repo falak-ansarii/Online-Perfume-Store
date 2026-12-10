@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Management | Online Perfume Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #F3E5D4;
+            color: #542A35;
+        }
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background: #682F3D;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 28px 18px;
+            z-index: 1000;
+        }
+
+        .brand {
+            color: #F3E5D4;
+            font-size: 19px;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,.2);
+        }
+
+        .brand small {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            margin-top: 5px;
+            color: #EBD5C5;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #F3E5D4;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #8B5360;
+            color: #FFF9F0;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #682F3D;
+        }
+
+        .page-subtitle {
+            color: #94717A;
+            font-size: 13px;
+        }
+
+        .admin-badge {
+            background: #FFF9F0;
+            border: 1px solid #D9BFAF;
+            padding: 10px 16px;
+            border-radius: 25px;
+            color: #682F3D;
+            font-size: 12px;
+        }
+
+        .panel {
+            background: #FFF9F0;
+            border: 1px solid #E5D0C1;
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 25px;
+            box-shadow: 0 5px 18px rgba(104,47,61,.06);
+        }
+
+        .form-control,
+        .form-select {
+            background: #FFFDF9;
+            border: 1px solid #D9BFAF;
+            color: #542A35;
+            border-radius: 8px;
+            font-size: 12px;
+            padding: 11px 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #A87842;
+            box-shadow: 0 0 0 .15rem rgba(168,120,66,.15);
+        }
+
+        .btn-maroon {
+            background: #682F3D;
+            color: #FFF9F0;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 17px;
+            font-size: 12px;
+        }
+
+        .btn-maroon:hover {
+            background: #8B5360;
+            color: white;
+        }
+
+        .table {
+            color: #542A35;
+            font-size: 12px;
+            vertical-align: middle;
+            min-width: 950px;
+        }
+
+        .table thead th {
+            background: #F0DFD0;
+            color: #682F3D;
+            padding: 15px 12px;
+            border-bottom: 1px solid #D9BFAF;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 14px 12px;
+            border-color: #EADBD0;
+        }
+
+        .table tbody tr:hover {
+            background: #FFF3E8;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .pending {
+            background: #FFF0CE;
+            color: #98651E;
+        }
+
+        .success {
+            background: #DCEEDC;
+            color: #347044;
+        }
+
+        .failed {
+            background: #F8DDDA;
+            color: #A33F39;
+        }
+
+        .refunded {
+            background: #E8DDF2;
+            color: #704C91;
+        }
+
+        .method {
+            background: #F0DFD0;
+            color: #682F3D;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 11px;
+        }
+
+        .amount {
+            font-weight: 700;
+            color: #682F3D;
+        }
+
+        .small-label {
+            font-size: 10px;
+            color: #94717A;
+        }
+
+        .alert {
+            font-size: 13px;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 75px;
+                padding: 20px 9px;
+            }
+
+            .brand {
+                font-size: 0;
+            }
+
+            .brand small {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                font-size: 0;
+                padding: 14px 5px;
+            }
+
+            .sidebar a i {
+                font-size: 19px;
+            }
+
+            .main {
+                margin-left: 75px;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        PERFUME HUB
+        <small>ADMIN PANEL</small>
+    </div>
+
+    <a href="/admin">
+        <i class="bi bi-grid"></i> Dashboard
+    </a>
+
+    <a href="/admin/users">
+        <i class="bi bi-people"></i> Customers
+    </a>
+
+    <a href="/admin/perfumes">
+        <i class="bi bi-droplet"></i> Perfumes
+    </a>
+
+    <a href="/admin/gifts">
+        <i class="bi bi-gift"></i> Gifts
+    </a>
+
+    <a href="/admin/orders">
+        <i class="bi bi-bag-check"></i> Orders
+    </a>
+
+    <a href="/admin/payments" class="active">
+        <i class="bi bi-credit-card"></i> Payments
+    </a>
+
+    <a href="/admin/offers">
+        <i class="bi bi-tags"></i> Offers
+    </a>
+
+    <a href="/admin/ingredients">
+        <i class="bi bi-flower1"></i> Ingredients
+    </a>
+
+    <a href="/logout">
+        <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+
+</aside>
+
+<main class="main">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+            <h1 class="page-title">Payment Management</h1>
+            <p class="page-subtitle">
+                View and manage customer payment information.
+            </p>
+        </div>
+
+        <div class="admin-badge">
+            <i class="bi bi-person-circle"></i>
+            <span th:text="${admin != null ? admin.fullName : 'Admin'}">
+                Admin
+            </span>
+        </div>
+
+    </div>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success mt-3"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger mt-3"
+         th:text="${errorMessage}">
+    </div>
+
+    <section class="panel">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-semibold mb-0">
+                <i class="bi bi-credit-card me-2"></i>
+                Payment Records
+            </h5>
+
+            <span class="small-label">
+                Total Records:
+                <strong th:text="${totalPayments}">0</strong>
+            </span>
+        </div>
+
+        <form method="get"
+              action="/admin/payments"
+              class="row g-2 mb-4">
+
+            <div class="col-md-6">
+                <input type="text"
+                       name="q"
+                       class="form-control"
+                       placeholder="Search order ID, customer, email..."
+                       th:value="${q}">
+            </div>
+
+            <div class="col-md-3">
+                <select name="status" class="form-select">
+
+                    <option value="">All Payment Status</option>
+
+                    <option value="PENDING"
+                            th:selected="${selectedStatus == 'PENDING'}">
+                        Pending
+                    </option>
+
+                    <option value="SUCCESS"
+                            th:selected="${selectedStatus == 'SUCCESS'}">
+                        Success
+                    </option>
+
+                    <option value="FAILED"
+                            th:selected="${selectedStatus == 'FAILED'}">
+                        Failed
+                    </option>
+
+                    <option value="REFUNDED"
+                            th:selected="${selectedStatus == 'REFUNDED'}">
+                        Refunded
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-maroon w-100">
+                    <i class="bi bi-search"></i> Search
+                </button>
+
+                <a href="/admin/payments"
+                   class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-clockwise"></i>
+                </a>
+            </div>
+
+        </form>
+
+        <div class="table-responsive">
+
+            <table class="table">
+
+                <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Payment Method</th>
+                    <th>Amount</th>
+                    <th>Payment Status</th>
+                    <th>Update Status</th>
+                    <th>Order Details</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="payment : ${payments}">
+
+                    <td>
+                        <strong th:text="'#' + ${payment.id}">
+                            #1
+                        </strong>
+                    </td>
+
+                    <td th:text="${payment.customerName}">
+                        Customer
+                    </td>
+
+                    <td th:text="${payment.email}">
+                        customer@gmail.com
+                    </td>
+
+                    <td>
+                        <span class="method"
+                              th:text="${payment.paymentMethod}">
+                            UPI
+                        </span>
+                    </td>
+
+                    <td class="amount"
+                        th:text="'₹' + ${#numbers.formatDecimal(payment.totalAmount, 1, 2)}">
+                        ₹0.00
+                    </td>
+
+                    <td>
+
+                        <span class="status pending"
+                              th:if="${payment.paymentStatus == null or payment.paymentStatus.equalsIgnoreCase('PENDING')}">
+                            PENDING
+                        </span>
+
+                        <span class="status success"
+                              th:if="${payment.paymentStatus != null and (payment.paymentStatus.equalsIgnoreCase('SUCCESS') or payment.paymentStatus.equalsIgnoreCase('PAID'))}">
+                            SUCCESS
+                        </span>
+
+                        <span class="status failed"
+                              th:if="${payment.paymentStatus != null and payment.paymentStatus.equalsIgnoreCase('FAILED')}">
+                            FAILED
+                        </span>
+
+                        <span class="status refunded"
+                              th:if="${payment.paymentStatus != null and payment.paymentStatus.equalsIgnoreCase('REFUNDED')}">
+                            REFUNDED
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <form method="post"
+                              th:action="@{/admin/payments/{id}/status(id=${payment.id})}"
+                              class="d-flex gap-2">
+
+                            <select name="paymentStatus"
+                                    class="form-select"
+                                    style="min-width:115px"
+                                    required>
+
+                                <option value="PENDING"
+                                        th:selected="${payment.paymentStatus == 'PENDING'}">
+                                    Pending
+                                </option>
+
+                                <option value="SUCCESS"
+                                        th:selected="${payment.paymentStatus == 'SUCCESS'}">
+                                    Success
+                                </option>
+
+                                <option value="FAILED"
+                                        th:selected="${payment.paymentStatus == 'FAILED'}">
+                                    Failed
+                                </option>
+
+                                <option value="REFUNDED"
+                                        th:selected="${payment.paymentStatus == 'REFUNDED'}">
+                                    Refunded
+                                </option>
+
+                            </select>
+
+                            <button type="submit"
+                                    class="btn btn-maroon btn-sm">
+                                Save
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                    <td>
+                        <a th:href="@{/admin/orders/{id}(id=${payment.id})}"
+                           class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-eye"></i> View
+                        </a>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(payments)}">
+                    <td colspan="8"
+                        class="text-center py-5">
+                        <i class="bi bi-credit-card fs-2 d-block mb-2"></i>
+                        No payment records found.
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+    <script th:src="@{/js/admin-common.js(v=20261104)}"></script>
+</body>
+</html>
